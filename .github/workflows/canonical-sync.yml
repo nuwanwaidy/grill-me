@@ -1,0 +1,162 @@
+# .github/workflows/canonical-sync.yml
+# ─────────────────────────────────────────────────────────────────────────────
+# Pulls the governance canonical from madgicx-governance-hub into this repo.
+#
+# Direction is deliberate. This repo READS gov-hub with a read-only deploy key,
+# then writes to ITSELF with the built-in GITHUB_TOKEN. No cross-repo write
+# credential exists in either direction.
+#
+# Validation is NOT repeated here. gov-hub's CI gate validates the canonical
+# against its schema before it is ever committed, so anything on gov-hub main
+# has already passed. Re-validating would duplicate that and couple this repo
+# to gov-hub's internal test layout.
+#
+# Required secret:
+#   GOV_HUB_DEPLOY_KEY — private half of a READ-ONLY deploy key registered on
+#                        Madgicx/madgicx-governance-hub
+#
+# Merging the PR this opens triggers publish-skill.yml, which rebuilds
+# dist/grill-me-engdocs.zip.
+#
+# NOTE: the env block below is deliberately parameterised. When a second
+#       consumer appears this becomes a `workflow_call` reusable workflow in
+#       gov-hub and these become inputs — a move, not a rewrite.
+# ─────────────────────────────────────────────────────────────────────────────
+
+name: Sync canonical from gov-hub
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Reason for manual sync'
+        required: false
+        default: 'manual sync'
+  # Enable once a manual run is proven green:
+  # schedule:
+  #   - cron: '0 6 * * *'   # 06:00 UTC daily
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  SOURCE_REPO: Madgicx/madgicx-governance-hub
+  SOURCE_PATH: _context/governance-canonical.md
+  TARGET_PATH: _context/governance-canonical.md
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout this repo
+        uses: actions/checkout@v4
+
+      - name: Checkout gov-hub (read-only deploy key)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ssh-key: ${{ secrets.GOV_HUB_DEPLOY_KEY }}
+          path: .gov-hub
+          sparse-checkout: ${{ env.SOURCE_PATH }}
+          sparse-checkout-cone-mode: false
+
+      # Content-only comparison. The canonical header carries `Generated:` and
+      # `Commit:`, which change on every regeneration even when the vocabulary
+      # is byte-identical. On a cron trigger a naive diff would open a PR daily
+      # regardless of whether anything meaningful moved.
+      - name: Compare against our copy
+        id: compare
+        run: |
+          NEW=".gov-hub/${SOURCE_PATH}"
+          OURS="${TARGET_PATH}"
+
+          if [ ! -f "$NEW" ]; then
+            echo "::error::Source file not found at $NEW — check SOURCE_PATH and deploy key access."
+            exit 1
+          fi
+
+          if [ ! -f "$OURS" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "summary=no local copy — first sync" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if diff -q <(grep -v '^<!--' "$NEW") <(grep -v '^<!--' "$OURS") >/dev/null; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Canonical content identical — nothing to sync."
+          else
+            ADDED=$(diff <(grep -v '^<!--' "$OURS") <(grep -v '^<!--' "$NEW") | grep -c '^>' || true)
+            REMOVED=$(diff <(grep -v '^<!--' "$OURS") <(grep -v '^<!--' "$NEW") | grep -c '^<' || true)
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "summary=+${ADDED} / -${REMOVED} lines" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Capture source provenance
+        if: steps.compare.outputs.changed == 'true'
+        id: provenance
+        run: |
+          cd .gov-hub
+          echo "sha=$(git rev-parse HEAD)"         >> "$GITHUB_OUTPUT"
+          echo "short=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          cd - >/dev/null
+          VERSION=$(grep -m1 'Glossary:' ".gov-hub/${SOURCE_PATH}" | sed 's/<!-- *//; s/ *-->//')
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Copy canonical into place
+        if: steps.compare.outputs.changed == 'true'
+        run: cp ".gov-hub/${SOURCE_PATH}" "${TARGET_PATH}"
+
+      # .gov-hub is a checkout artefact, not content. Remove it before the PR is
+      # created or the whole checkout lands in the diff.
+      - name: Remove gov-hub checkout
+        if: steps.compare.outputs.changed == 'true'
+        run: rm -rf .gov-hub
+
+      - name: Open PR
+        if: steps.compare.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: sync governance-canonical from gov-hub@${{ steps.provenance.outputs.short }}"
+          branch: canonical-sync/gov-hub-${{ steps.provenance.outputs.short }}
+          delete-branch: true
+          title: "chore: sync governance-canonical from gov-hub@${{ steps.provenance.outputs.short }}"
+          body: |
+            ## Canonical sync
+
+            Pulled from `${{ env.SOURCE_REPO }}` — read-only, one file.
+
+            | | |
+            |---|---|
+            | **Source commit** | [`${{ steps.provenance.outputs.sha }}`](https://github.com/${{ env.SOURCE_REPO }}/commit/${{ steps.provenance.outputs.sha }}) |
+            | **Version** | `${{ steps.provenance.outputs.version }}` |
+            | **Diff** | ${{ steps.compare.outputs.summary }} |
+            | **Triggered by** | ${{ github.event.inputs.reason || 'schedule' }} |
+
+            ### Before you review
+
+            This is a **generated build artefact**. It is produced deterministically
+            from YAML in gov-hub and validated there against
+            `canonical_schema.yaml` before it is ever committed — so the content
+            has already passed its schema gate.
+
+            - **Do not edit this file here.** Edits are overwritten on the next
+              sync and put this repo in violation of `SEC-STD-S10`.
+            - **Do not resolve conflicts by merging.** If this PR conflicts, the
+              branch has aged — close it and re-run the sync. Line-merging a
+              generated file produces a document that reproduces from neither
+              source.
+            - Fix content by changing the YAML in gov-hub, not by editing here.
+
+            Merging triggers `publish-skill.yml`, which rebuilds
+            `dist/grill-me-engdocs.zip`.
+          labels: |
+            canonical-sync
+            auto-generated
+
+      - name: Nothing to do
+        if: steps.compare.outputs.changed == 'false'
+        run: echo "::notice title=Canonical current::No content change since the last sync — no PR opened."
