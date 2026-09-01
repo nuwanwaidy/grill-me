@@ -1,8 +1,8 @@
 <!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
-<!-- Source: mdx-gov-hub canonical/ and data/ directories -->
-<!-- Generated: 2026-07-01 13:45 UTC -->
-<!-- Commit: 64ea91c82f82a821020f4abd71ee222d92b7e967 -->
-<!-- Glossary: v0.3 | Domains: v0.3 -->
+<!-- Source: madgicx-governance-hub canonical/ and data/ directories -->
+<!-- Generated: 2026-08-26 13:11 UTC -->
+<!-- Commit: 1a7082f890275c37d67b39ba94ba7149278663a6 -->
+<!-- Glossary: v0.4 | Domains: v0.3 -->
 
 # Madgicx Governance Canonical
 
@@ -11,7 +11,7 @@ Every initiative brief, epic, feature spec, and PRD must align to the
 terminology, value streams, and architecture documented here.
 
 Generated deterministically from:
-- `canonical/business/business.yaml` (v0.3)
+- `canonical/business/business.yaml` (v0.4)
 - `data/domains/domains.yaml` (v0.3)
 - `data/assets/assets.yaml`
 - `data/tags/technical_tags.yaml`
@@ -70,6 +70,12 @@ These rules are invariants. Violation is a hard stop in any review.
    CustomerX and OperX both run on.
 10. `grill-me-engdocs` docs must reference at least one `BusinessGoals` term,
     one `ValueStreams` term, and one `Workflows` term per initiative.
+11. Any document asserting a **control loop** must cite a `ControlLoops` term
+    (`CL1`–`CL9`) that it can actually sense. Claiming all nine is not a sensing
+    claim. Governance documents declare this via the `applies_to_loops` property.
+12. A clause describing target rather than current operational state must say so
+    inline and name the blocking gap. An unannotated aspirational control is a
+    governance defect, not a roadmap entry.
 
 
 ## Platform Capabilities
@@ -90,13 +96,15 @@ Reference PLAT-CAP IDs in initiative briefs when a capability is in scope.
 
 ### AIIntelligence
 
-- **PLAT-CAP-10 AICopilot** — PLAT-CAP-10. User-facing conversational AI — natural language query and recommendation. The CustomerX Chat with Data workflow surface. Powered by Clau…
+- **PLAT-CAP-10 AICopilot** — PLAT-CAP-10. User-facing conversational AI — natural language query and recommendation. The CustomerX Chat with Data workflow surface. Runs on an appr…
 - **PLAT-CAP-11 ClaudeSkills** — PLAT-CAP-11. Structured prompt playbooks — documentation and structured output generation. Skills encode governance rules, output formats, and domain …
 - **PLAT-CAP-12 PredictiveModels** — PLAT-CAP-12. Trained predictive and classification models. Covers fatigue scoring, churn prediction, bid optimisation, and signal detection. Consume f…
 - **PLAT-CAP-13 PrescriptiveModels** — PLAT-CAP-13. Optimisation models that recommend or autonomously execute the best next action — budget reallocation, bid adjustment, audience expansion…
 - **PLAT-CAP-14 DescriptiveModels** — PLAT-CAP-14. Summarise what has happened — aggregating performance history, spend patterns, and engagement trends into interpretable metrics and basel…
 - **PLAT-CAP-15 DiagnosticModels** — PLAT-CAP-15. Identify why something happened — root cause analysis, anomaly attribution, and correlation detection across campaign, creative, audience…
 - **PLAT-CAP-16 LangfuseTracing** ⚑ TrustX — PLAT-CAP-16. AI observability — traces, evaluations, latency, and quality monitoring per agent run. Every AgentForge execution produces a Langfuse tra…
+- **PLAT-CAP-29 KnowledgeRetrieval** — PLAT-CAP-29. Retrieval-augmented generation over internal documentation, code, and governance content — chunking, embedding, vector indexing, and sema…
+- **PLAT-CAP-30 AIEvaluation** ⚑ TrustX — PLAT-CAP-30. Scoring, validation, and guardrail enforcement on AI outputs — offline evaluation of prompt and model changes before release, and online …
 
 ### DataStorage
 
@@ -110,6 +118,7 @@ Reference PLAT-CAP IDs in initiative briefs when a capability is in scope.
 - **PLAT-CAP-21 DataHubGovernance** — PLAT-CAP-21. Metadata catalogue, lineage, ownership, and policy enforcement. DataHub OSS 0.13.1 is the governance backbone — every dataset, canonical …
 - **PLAT-CAP-22 DataQualityEngine** — PLAT-CAP-22. Automated schema, freshness, and anomaly checks on pipeline outputs. Runs after each L2→L3 promotion step. Checks: schema drift, null rat…
 - **PLAT-CAP-23 PolicyTagEnforcement** — PLAT-CAP-23. Runtime access control tied to DataHub policy tag classifications. Sensitivity and PII tags applied in DataHub propagate to BigQuery IAM …
+- **PLAT-CAP-31 AdminControlPlane** ⚑ TrustX — PLAT-CAP-31. Operator surface for administering the platform itself — provisioning and revoking access, managing agent registration and autonomy level…
 
 ### Serving
 
@@ -252,7 +261,7 @@ The Trusted AI & Data Foundation. Not a value stream beside the others — Trust
 - *Process Governance:* datahub_catalogue, CODEOWNERS, gitops, initiative_lifecycle
 - *Compliance:* GDPR, CCPA, data_classification, retention_tiers
 
-**Workflows:** TrackingAndAttribution, DataClassification, ActivityLog
+**Workflows:** TrackingAndAttribution, DataClassification, ActivityLog, CL1, CL3, CL5, CL6, CL9
 
 
 ## Business Goals
@@ -371,91 +380,423 @@ Engineering Documentation Management [engdocs]. AI-governed documentation co-pil
 *Objectives: OperationalEfficiency, ProcessOptimisation, RiskMitigation*
 
 
+## Control Loops
+
+The nine Supervisory-MRAC observability loops that monitor Madgicx platform steady state. A Model Reference Adaptive Controller operating as a supervisory controller compares observed platform behaviour against a reference model and emits adaptation signals; each loop is one closed comparison over a distinct concern. Signal flows in one direction: eight sensor clusters emit into the Behavioral Signal Layer (certified, quality-validated, lineage-tracked L3 tables in the activity_logs domain), the controller reads that layer, and each loop raises a steady-state gap on its own concern. Loops are cross-cutting — they are referenced by security policies, PRISM certification gates, theta-Cortex automation, and MadgicxBI, and they span all three value streams, which is why they are homed here beside ValueStreams and Workflows rather than inside any one consuming family. A governance document declares which loops it senses via the applies_to_loops custom property; claiming all nine is not a sensing claim. Loop-to-workflow binding is incomplete for CL2, CL4, CL7 and CL8 — tracked as open gap OG-ALS-16, owned by the Data Platform Owner. The MRAC controller and the Behavioral Signal Layer are architecture rather than vocabulary and carry no terms of their own; the eight sensor clusters are modelled as SensorClusters terms because the sensor-to-loop edge must be referenceable.
+
+### Loops
+
+**CL-1 CL1**  
+**Value stream:** TrustX  
+**Sensor clusters:** C5  
+**Alert channels:** signals_and_alerts__prism_pipeline_alerts, signals_and_alerts__cortex_data_quality_alerts  
+
+Data trust and pipeline integrity. Senses whether certified data arrived complete, on time, and lineage-registered — pipeline throughput, quality validation outcomes, freshness against SLA, and stage-boundary registration across L1 to L2 to L3. A gap here invalidates every downstream loop, because every other loop reads the Behavioral Signal Layer this loop guards.
+
+**CL-2 CL2**  
+**Value stream:** CustomerX  
+**Sensor clusters:** C1, C2  
+**Alert channels:** signals_and_alerts__ad_performance_alerts  
+
+Ad performance and creative health. Senses whether advertising outcomes and creative assets are behaving within expectation — spend, ROAS and click behaviour against benchmark, plus creative fatigue progression. Customer-facing rather than governance-facing: a gap here means the product is underperforming for a media buyer, not that a control has failed.
+
+**CL-3 CL3**  
+**Value stream:** TrustX  
+**Sensor clusters:** C4  
+**Alert channels:** none_yet  
+**Open gap:** no_alert_channel  
+
+Agent permission and boundary integrity. Senses whether AI agents are acting inside their declared authority — tool calls attempted against tool calls permitted, autonomy level observed against autonomy level granted, and boundary violations at the point of execution. The primary sensing loop for SEC-POL-P07 and the evalTools gate in SEC-STD-S11.
+
+**CL-4 CL4**  
+**Value stream:** OperX  
+**Sensor clusters:** C8  
+**Alert channels:** none_yet  
+**Open gap:** no_alert_channel  
+
+Release health and adoption outcomes. Senses whether shipped change is landing well — release health signals (NMRR, CSD, ORR) and downstream adoption of what was shipped. Governed by SEC-STD-S6 change management, which is the one security document that legitimately senses this loop.
+
+**CL-5 CL5**  
+**Value stream:** TrustX  
+**Sensor clusters:** C7  
+**Alert channels:** none_yet  
+**Open gap:** no_alert_channel  
+
+Security posture and incident response. Senses the security state of the platform and the effectiveness of response to it — detection coverage, incident detection and containment and recovery timings, and control drift. The dominant loop across the security canonical: 28 of 36 security terms sense it.
+
+**CL-6 CL6**  
+**Value stream:** TrustX  
+**Sensor clusters:** none_yet  
+**Alert channels:** none_yet  
+**Open gap:** no_sensor_cluster_and_no_alert_channel  
+
+Governance canonical integrity. Senses whether the governed vocabulary is internally consistent and whether every consumer is reading the current canonical — schema conformance of the generated document, drift between the canonical and its downstream copies, and staleness at the consumer. This repository is the loop: SEC-STD-S10 and the sync-canonical CI workflow are its enforcement point. It currently has no sensor cluster of its own, which is an unclosed architectural gap rather than an oversight in this definition.
+
+**CL-7 CL7**  
+**Value stream:** CustomerX  
+**Sensor clusters:** none_yet  
+**Alert channels:** none_yet  
+**Open gap:** no_alert_channel  
+
+Financial health and revenue anomaly. Senses subscription and revenue behaviour for anomaly — billing events, revenue movement against expectation, and classification of financial signal. Binds to a domain rather than to a product workflow: no finance or billing workflow exists among the sixteen, and that asymmetry is deliberate rather than a missing mapping.
+
+**CL-8 CL8**  
+**Value stream:** CustomerX  
+**Sensor clusters:** C8  
+**Alert channels:** none_yet  
+**Open gap:** no_alert_channel  
+
+Onboarding and first time-to-value. Senses whether new accounts reach first value and how quickly — onboarding progression, session behaviour through first-value milestones, and time-to-value against benchmark.
+
+**CL-9 CL9**  
+**Value stream:** TrustX  
+**Sensor clusters:** C3  
+**Alert channels:** signals_and_alerts__ai_langfuse_alerts  
+**Open gap:** no_behavioural_baseline_OG_ALS_05  
+
+Model and AI/ML integrity. Senses whether models and agents behave as they did at qualification — behavioural deviation from a pre-deployment baseline, output quality and evaluation scores, and autonomous decision rate. The >20% deviation threshold in SEC-POL-P05 is this loop, and it is currently inoperative: no behavioural baseline exists for any production AgentForge agent (OG-ALS-05).
+
+### Sensor Clusters
+
+The eight sensor clusters that emit into the Behavioral Signal Layer. Each cluster is a class of observed platform event; together they are the only input to the Supervisory-MRAC controller, so a cluster that stops emitting blinds every loop that reads it. Seven of the eight correspond one-to-one with an activity_logs sub-domain; the eighth, ad performance, is sourced from the social_marketing domain instead — the counts were never meant to match. Modelled as terms so the sensor-to-loop edge is referenceable from both directions.
+
+- **C1 AdPerformance** — source: `social_marketing`, feeds: CL-2
+- **C2 MediaBuyerBehaviour** — source: `activity_logs__ad_provider_activity_logs`, feeds: CL-2
+- **C3 AIModelTraces** — source: `activity_logs__ai_langfuse_traces`, feeds: CL-9
+- **C4 AgentExecution** — source: `activity_logs__ad_action_execution`, feeds: CL-3
+- **C5 DataPipelineEvents** — source: `activity_logs__prism_pipeline_activity`, feeds: CL-1
+- **C6 AutomationActivity** — source: `activity_logs__cortex_automation_activity`, feeds: none_yet
+- **C7 OperationalActions** — source: `activity_logs__ops_action_execution`, feeds: CL-5
+- **C8 UserSessions** — source: `activity_logs__fe_fullstory_traces`, feeds: CL-4, CL-8
+
+## Workflow Dependency Map
+
+Derived from each workflow's `depends_on` property — not hand-maintained.
+
+### Independent (no upstream workflow)
+
+- **ActivityLog** `[activity]`
+- **ChatWithData** `[chatwdata]`
+- **DataClassification** `[classification]`
+- **EngineeringDocumentation** `[engdocs]`
+- **Onboarding** `[onboarding]`
+- **TrackingAndAttribution** `[tracking]`
+
+### Dependent
+
+- **AICommenter** `[commenter]` depends on `CreativeAnalysis`
+- **AdAccountRestructuring** `[restructuring]` depends on `CreatingCampaigns`, `BudgetManagement`
+- **AdQueueManagement** `[adqueue]` depends on `MakingAds`, `CreatingCampaigns`
+- **BudgetManagement** `[budget]` depends on `TrackingAndAttribution`, `CreatingCampaigns`
+- **CreatingCampaigns** `[campaigns]` depends on `DataClassification`, `BudgetManagement`
+- **CreativeAnalysis** `[creatives]` depends on `DataClassification`
+- **MadgicxBI** `[madgicxbi]` depends on `Reporting`, `TrackingAndAttribution`
+- **MakingAds** `[makeads]` depends on `DataClassification`, `CreativeAnalysis`
+- **Reporting** `[reporting]` depends on `TrackingAndAttribution`
+- **ScalingAndExpanding** `[scaling]` depends on `CreativeAnalysis`, `TrackingAndAttribution`
+
+## Initiative Lifecycle
+
+The end-to-end progression of a strategic initiative from ideation through delivery. Stages: IDEATION -> PLANNING -> IN_PROGRESS -> REVIEW -> COMPLETED -> ARCHIVED. Each stage gate requires sign-off from the initiative owner before progression.
+
+| Stage | Gate condition | Artefacts |
+| --- | --- | --- |
+| `IDEATION` | initiative_identified | default-brief |
+| `PLANNING` | brief_approved | default-prd, default-epic, default-feature |
+| `IN_PROGRESS` | prd_approved | default-user-story, default-tech-story |
+| `REVIEW` | stories_completed | default-release-note |
+| `COMPLETED` | release_reviewed | default-white-paper |
+| `ARCHIVED` | — | — |
+
+**Handoff chain:** brief→prd→epic+feature→user-story+tech-story→release-note→white-paper
+
+## TrustX Trust Contract
+
+The Trusted AI & Data Foundation. Not a value stream beside the others — TrustX is the governed base that CustomerX and OperX both run on. It is the cross-cutting quality contract covering: trusted data (governed pipelines, freshness SLAs, lineage), trusted AI (agent auditability, explainability, hallucination controls), process governance (DataHub catalogue, CODEOWNERS, GitOps), and compliance (GDPR, CCPA, data classification). QoS is where TrustX and CustomerX meet — it is the measurable expression of trust experienced by the customer.
+
+- **Trusted data** — `governed_pipelines`, `freshness_SLAs`, `lineage`, `domain_ownership`
+- **Trusted AI** — `agent_auditability`, `explainability`, `hallucination_controls`, `langfuse_tracing`
+- **Process governance** — `datahub_catalogue`, `CODEOWNERS`, `gitops`, `initiative_lifecycle`
+- **Compliance** — `GDPR`, `CCPA`, `data_classification`, `retention_tiers`
+
+**Enforcement points:** `Workflows.TrackingAndAttribution`, `Workflows.DataClassification`, `Workflows.ActivityLog`, `ControlLoops.CL1`, `ControlLoops.CL3`, `ControlLoops.CL5`, `ControlLoops.CL6`, `ControlLoops.CL9`
+
 ## Security Incident Event Management
 
-> Organisational-wide security policies, runbooks, standards, and SOPs governing incident response, data access, and AI agent boundaries. Every AI agent action traceable through Langfuse must be auditable against at least one entry in this section. Applies to all nine observer-controller loops.
+> Madgicx Tier 1–3 security and AI governance framework (P1–P7). Covers information security, risk management, access control, logging/monitoring/detection, incident response, and AI/agentic governance. Every AI agent action traceable through Langfuse must be auditable against at least one entry in this section. Applies to all nine observer-controller loops.
 
 ### Policies
 
-Organisational-wide security and incident response policies governing how Madgicx detects, escalates, responds to, and recovers from security incidents, data breaches, and agentic AI boundary violations. Every AI agent action that triggers a kill switch or permission boundary must be traceable to a policy in this node. Applies to all nine observer-controller loops.
+Madgicx Tier 1 security and AI governance policies. Each term maps one-to-one onto a numbered Tier 1 policy in the live ClickUp framework — P1, P2, P4, P5, P6, P7. P3 (Data Protection Policy) is not yet authored and therefore has no term; its absence is deliberate, not an omission. Sub-sections of a policy are not modelled as separate terms — they are cited inline as, for example, SEC-POL-P06 §4.3. Every AI agent action, access decision, and incident response step at Madgicx must be traceable to a term in this node. Applies to all nine observer-controller loops.
 
-#### IncidentClassificationPolicy
-**ID:** `SEC-POL-001`  
-**Applies to loops:** CL-1,CL-2,CL-3,CL-5,CL-6,CL-9  
+#### InformationSecurityPolicy
+**ID:** `SEC-POL-P01`  
+**Applies to loops:** CL-1,CL-2,CL-3,CL-4,CL-5,CL-6,CL-7,CL-8,CL-9  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-241438  
 
-Defines the four severity tiers (P0–P3) for security and data incidents at Madgicx. P0: platform-wide data breach or agentic AI unrecoverable action (e.g. irreversible ad spend). P1: partial data loss or agent boundary violation with recoverable impact. P2: degraded service or policy deviation detected and contained. P3: anomaly detected, no confirmed impact. All incidents must be classified within 15 minutes of detection.
+P1 umbrella policy covering CIA triad (Confidentiality, Integrity, Availability) plus Accountability and AI Trustworthiness for all Madgicx systems. Every subordinate policy and standard derives its authority from P1, and no subordinate document may contradict it. Scope covers people (employees, contractors, consultants, and third-party vendors), systems, and data. Systems in scope: GCP infrastructure and services, Google Workspace, all SaaS platforms, internal applications and admin panels and APIs and databases, the BigQuery warehouse and DataHub lineage platform as designated critical information assets, end-user devices, internal AI agents and agentic workflows and model API integrations, and public-facing MCP servers (Facebook Ads MCP, Google Ads MCP, and any subsequently published server) which are explicitly in scope because they carry third-party customer data. Rather than enumerating vendors, P1 sets the standing rule that all SaaS tools are treated as in-scope and assumed to process Confidential information unless explicitly assessed and categorised otherwise; the authoritative tool estate is the Tools & Access List governed by SEC-STD-S3, and a formal tool audit is conducted periodically. AI and agentic risk is co-equal with general information security, not an extension of it. Defines the five AGT-RISK categories: 001 autonomous drift, 002 prompt injection, 003 goal misalignment, 004 multi-agent cascading failure, 005 agent boundary violation. Alert triage SLAs: CRITICAL=30 min, HIGH=2 hr, MEDIUM=8 hr, LOW=24 hr. Containment SLAs: CRITICAL=1 hr, HIGH=4 hr, MEDIUM=24 hr, LOW=72 hr. Vulnerability remediation SLAs are not restated here — P1 delegates them to SEC-STD-S1 §5, which is the single authority for those windows. Any confirmed or suspected customer data breach is automatically CRITICAL and triggers Security co-ownership regardless of origin; no employee, contractor, or vendor may conceal a suspected incident or delay reporting. Quarterly access reviews by system and data owners are logged in ClickUp. Maintains the Known Gaps register recording every clause that describes target rather than current operational state, reviewed quarterly. Owner: Sridar Balasubramaniam (Security); Co-owner: Indika Maligaspe (CIO). CEO approval required.
 
-#### DataAccessControlPolicy
-**ID:** `SEC-POL-002`  
-**Applies to loops:** CL-3,CL-5,CL-6  
+#### RiskManagementPolicy
+**ID:** `SEC-POL-P02`  
+**Applies to loops:** CL-3,CL-5,CL-9  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-241478  
 
-Governs who may read, write, or delete data assets within the Madgicx platform. All BigQuery datasets, GCS buckets, and API credentials must be provisioned via IAM through Serhii/Indika — no ad hoc access grants. Service accounts for AI agents must be scoped to minimum required permissions and reviewed quarterly. Violations trigger CL-3 and CL-5.
+P2 risk management framework governing how Madgicx identifies, scores, treats, and monitors information security and AI/agentic risks. Weighted scoring model (effective July 2026): (Likelihood × 0.30) + (Business Impact × 0.40) + (Exposure × 0.20) + (Detectability × 0.10), scale 1–10. Risk appetite: Critical (>8.0) = unacceptable, CEO notified within 24 hr; High (6.0–8.0) = CEO approval required; Medium (3.5–6.0) = documented treatment plan; Low (<3.5) = monitor. AGT-RISK register reviewed monthly by AI Risk Working Group, quarterly by AI Governance Council. Pre-deployment AGT-RISK assessment required for every AI agent before production.
 
-#### AgentBoundaryPolicy
-**ID:** `SEC-POL-003`  
+#### AccessControlPolicy
+**ID:** `SEC-POL-P04`  
+**Applies to loops:** CL-3,CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-241498  
+
+P4 identity and access governance policy. Principles: least privilege, RBAC, separation of duties, default deny, zero trust, accountability. Google Workspace is the primary Identity Provider (IdP). Every AI agent must have a dedicated GCP service account declared in permissions/ai/agents.yaml — no shared identities. MFA mandatory for GCP, Workspace, GitHub, ClickUp, Slack, Intercom, Stripe, Chargebee. JML controls: access provisioned before day one (Joiner), adjusted within 24 hr of role change (Mover), revoked immediately on departure (Leaver). Agent service accounts rotated within 24 hr of owner departure. Critical system access (GCP, GitHub, Workspace Super Admin) reviewed quarterly.
+
+#### LoggingMonitoringDetectionPolicy
+**ID:** `SEC-POL-P05`  
+**Applies to loops:** CL-1,CL-3,CL-5,CL-9  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-241518  
+
+P5 three-pillar policy: logging + monitoring + detection. ELK stack (Elasticsearch/Logstash/Kibana) is the SIEM; Langfuse is the AI interaction system of record for all agent prompts, tool invocations, and decision traces (PII redacted before ingestion). Mandatory log categories: identity/access, GCP platform, application/API, network/WAF, CI/CD, AI agent and MCP. Behavioral baseline required for all deployed agents — deviation >20% on autonomous decision rate, error rate, or tool invocation patterns triggers review. TARGET STATE — no behavioural baseline exists for any production AgentForge agent (blocked on OG-ALS-05, owner AI Risk WG, target Q3 2026), so CL-9 drift detection is inoperative and the >20% threshold has nothing to measure against. The requirement stands; the control is not yet live. Log retention: identity/access logs 12 months, security audit logs 24 months, AI interaction logs 90 days (operational) / 12 months (compliance audit). Owner: Sridar; Co-owner: Indika. Data platform owner (Nuwan) maintains the centralised OTEL/Logstash pipeline.
+
+#### IncidentResponsePolicy
+**ID:** `SEC-POL-P06`  
+**Applies to loops:** CL-1,CL-3,CL-5,CL-9  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-241558  
+
+P6 incident response policy aligned to NIST SP 800-61 six-phase lifecycle: Preparation → Detection & Analysis → Containment → Eradication → Recovery → Post-Incident Review. Severity tiers: Critical (active breach or AI agent causing live financial harm), High (confirmed incident, significant impact), Medium (suspected or limited scope), Low (minor violation). Customer data breach is automatically Critical regardless of initial scope assessment. Command authority: Security owner (Sri) = Incident Commander for all general incidents; AI Governance Council leads pure AGT-RISK incidents; Sri takes co-lead on any AGT-RISK incident where customer data breach is confirmed or suspected — GDPR clock (72 hr for Controller; DPA timeline for Processor) starts at that moment. Alert triage SLAs: CRITICAL=30 min, HIGH=2 hr, MEDIUM=8 hr, LOW=24 hr; containment begins CRITICAL=1 hr, HIGH=4 hr, MEDIUM=24 hr, LOW=72 hr. Every incident is assigned a category at declaration per §4.4 — category and severity together select the runbook and the notification tier. Twelve categories follow the NIST 800-61 attack-vector taxonomy plus two Madgicx additions (model theft, Shadow AI); each maps to a SecurityRunbooks term via its incident_category property, and four categories have no runbook yet (KG-P6-01). Tabletop exercises semi-annually; at least one AI/agentic scenario per year.
+
+#### AIAgenticGovernancePolicy
+**ID:** `SEC-POL-P07`  
 **Applies to loops:** CL-3,CL-9  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-241538  
 
-Defines the permissible action envelope for all AgentForge AI agents. Agents must not execute write operations to Facebook Ads, Google Ads, or any external ad platform without explicit human approval via the two-step confirmation gate. In-flight MCP tool calls cannot be recalled once fired (gap KG-P7-07) — this policy mandates pre-flight validation via evalTools (promptGuardrail, toolPolicyCheck, schemaValidator) before any irreversible action is dispatched. Kill switch authority: Nuwan (AI Governance Council representative).
+P7 governance framework for all Madgicx AI agents and agentic systems — internal tools, customer-facing product agents (campaign optimizer, bid optimization, AI Commenter), external MCP servers (Facebook Ads, Google Ads), and orchestration layers (AURORA, θCortex).
+
+WHAT P7 OWNS. Autonomy levels: L1 advisory, L2 human-approved execution, L3 bounded autonomy, L4 full autonomy with monitoring (Low-risk only). Risk tiers: Low 1.0–3.5, Medium 3.5–6.5, High 6.5–10.0. Kill switch types: graceful stop (LangGraph Cancel() for ReAct agents) and hard stop (service account revocation plus MCP disablement for deterministic agents). AI Governance Council composition: CTO (Sponsor), Security owner, Head of Engineering, Head of Product, Head of Data. P7 is the single authority for each of these; no other document may restate them.
+
+WHAT P7 DOES NOT OWN, AND MUST NOT RESTATE. The five AGT-RISK categories are defined in InformationSecurityPolicy (SEC-POL-P01) — cite the category ID. Risk scoring and register cadence belong to RiskManagementPolicy (SEC-POL-P02). The behavioural baseline and its >20% deviation threshold belong to LoggingMonitoringDetectionPolicy (SEC-POL-P05). Incident command authority belongs to IncidentResponsePolicy (SEC-POL-P06). The evalTools pre-dispatch gate belongs to MCPToolCallValidationStandard (SEC-STD-S11). Agent identity and service-account rules belong to AccessControlPolicy (SEC-POL-P04) and IAMProvisioningStandard (SEC-STD-S9).
+
+AUTONOMY ENVELOPE — RULES OVER GOVERNED IDENTIFIERS. P7 does not restate the data taxonomy; it constrains agent authority by reference to it. Domain and sub-domain IDs come from data/domains/domains.yaml, policy tags from data/tags/policy_tags.yaml, owning groups from data/groups/groups.yaml. (1) An agent with write access to any asset tagged pii__DIRECT_IDENTIFIER or pii__FINANCIAL_SENSITIVE is capped at L2 and requires AI Governance Council approval before production; L3 and L4 are not available regardless of risk tier. (2) An agent operating on any asset tagged criticality__HIGH is capped at L3 and requires a named Agent Owner in the owning group. (3) An agent may read sub-domains outside its declared scope only where the asset is tagged sensitivity__INTERNAL_USE_ONLY or sensitivity__PUBLIC; anything tagged sensitivity__CONFIDENTIAL_OPERATIONAL or sensitivity__CONFIDENTIAL_SOURCE_SYSTEM requires the scope to be declared explicitly at registration. (4) Write authority is bounded by the owning group of the target domain: an agent may not write to a domain owned by a group other than the one its Agent Owner belongs to, without Council approval. (5) Executor-enforced envelope: where an agent changes an advertising parameter, the permitted change per action is bounded and enforced at the executor rather than at the agent — the bound is sensed from activity_logs__ad_action_execution, not asserted by the agent. The specific bound is not yet ratified and must not be cited as active until it is.
+
+SENSING. P7 is sensed by ControlLoops.CL3 (agent permission and boundary integrity) and ControlLoops.CL9 (model and AI/ML integrity). It does not sense release health, ad performance, revenue, or onboarding — those loops belong to other documents.
+
+REGISTRATION. Every agent must be registered before production deployment, carrying: autonomy level, risk tier, Agent Owner, declared domain and sub-domain scope, and the policy tags it may touch. TARGET STATE — the registry path named in earlier revisions of this policy (permissions/ai/agents.yaml) does not exist in madgicx-governance-hub, so the registration requirement is currently unbacked and cannot be evidenced.
+
+TARGET STATE — KILL SWITCH. Not yet implemented (blocked on OG-ALS-09, owner MCP Endpoint Authority plus Security Owner, target Q4 2026); kill_switch_active_at is always NULL, so no kill-switch audit trail exists. The taxonomy above defines intended behaviour, not a control that can be exercised or evidenced today. The ClickUp Kill Switch Directory is a derived view of this clause, not an independent source, and must not diverge from it. There are exactly two types — the evalTools hard-fail gate in SEC-STD-S11 is NOT a third kill switch type. That gate blocks an MCP tool call before dispatch; a kill switch halts an agent already running. Do not merge the two mechanisms. In-flight Facebook and Google Ads MCP tool calls cannot be recalled once dispatched (known gap KG-P7-09) — this is the single statement of that gap; runbooks cite it rather than restating it.
 
 ### Runbooks
 
-Step-by-step operational runbooks for responding to security incidents, data quality failures, and agentic AI boundary violations. Runbooks are the executable layer beneath policies — they tell the on-call engineer exactly what to do, in what order, and who to notify. Each runbook maps to one or more observer-controller loops and must reference the applicable policy (SEC-POL-*).
-
-#### DataBreachResponseRunbook
-**ID:** `SEC-RB-001`  
-**Applies to loops:** CL-1,CL-5  
-
-On-call procedure for a confirmed or suspected data breach. Step 1: Classify severity (SEC-POL-001). Step 2: Isolate affected service account or dataset via GCP IAM revocation (Serhii/Indika). Step 3: Notify AI Governance Council (Nuwan) within 30 minutes. Step 4: Preserve audit logs in activity-logs-production before any remediation. Step 5: Open P0/P1 ClickUp incident task with timeline. Step 6: Post-incident review within 48 hours. Applies to CL-1, CL-5.
+Step-by-step operational runbooks for responding to security incidents, data quality failures, and agentic AI boundary violations. Runbooks are the executable layer beneath policies — they tell the on-call engineer exactly what to do, in what order, and who to notify. Each runbook maps to one or more observer-controller loops and must reference the applicable policy (SEC-POL-*). All runbook actions must be documented in the ClickUp incident ticket in real time. Runbook selection is driven by the incident category assigned at declaration per SEC-POL-P06 §4.4: the incident_category property carries the category a runbook is the primary procedure for, and interim_category carries categories it covers provisionally until a dedicated runbook is authored (KG-P6-01). The ir_phase property places each runbook in the NIST SP 800-61 lifecycle — detection_analysis, containment, eradication, or recovery. Four categories have no runbook at all: malware, third_party_supply_chain, and the two Q4-scoped additions model_theft (AI layer covered by SEC-RB-011) and shadow_ai.
 
 #### AgentKillSwitchRunbook
 **ID:** `SEC-RB-002`  
 **Applies to loops:** CL-3,CL-9  
 
-Procedure for activating a kill switch on a rogue or boundary-violating AI agent. Graceful stop: invoke LangGraph Cancel() on the active run — halts new tool dispatches, allows in-flight Temporal activities to drain. Hard stop: revoke the agent service account via GCP IAM (Serhii/Indika) or disable the Kong MCP endpoint (Sri). Note gap KG-P7-07: in-flight Facebook Ads and Google Ads MCP tool calls cannot be recalled once fired — monitor platform dashboards for 15 minutes post-kill. Notify Lior/Yuval if ad spend is affected. Log incident in Langfuse trace. Applies to CL-3.
+Procedure for activating a kill switch on a rogue or boundary-violating AI agent. Graceful stop: invoke LangGraph Cancel() on the active run — halts new tool dispatches, allows in-flight Temporal activities to drain. Hard stop: revoke the agent service account via GCP IAM (Serhii/Indika) or disable the Kong MCP endpoint (Sri). Known gap KG-P7-09 applies — see SEC-POL-P07 for the statement; operationally: monitor platform dashboards for 15 minutes post-kill. Notify Lior/Yuval if ad spend is affected. Log incident in Langfuse trace. Kill switch activation authority is set by the risk-tier × switch-type matrix in SEC-POL-P07 §4.7, not by this runbook. WIP: no approved standalone runbook page exists yet — the live Kill Switch Directory is parked, so P7 §4.7 is the operative reference until one is authored. Applies to CL-3.
+
+#### EvidenceCollectionRunbook
+**ID:** `SEC-RB-003`  
+**Applies to loops:** CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-242078  
+
+Chain-of-custody procedure for capturing and storing incident evidence. Evidence must be preserved from the moment an incident is suspected — before containment where possible; if a containment action would destroy evidence, the Incident Commander documents the trade-off in the ClickUp ticket within 30 minutes. Storage: ClickUp incident ticket is primary (all evidence by default); Google Drive /Security/Incidents/YYYY/INC-YYYY-NNN/ is secondary for large or forensic files (packet captures, disk images, log exports) — SHA-256 hash required for all secondary artefacts. Access restricted to active response team. All evidence retained 3 years post-closure (GDPR + audit requirements). File naming convention: YYYY-MM-DD_HHMM_[source]-[description].
+
+#### NetworkAttackContainmentRunbook
+**ID:** `SEC-RB-004`  
+**Applies to loops:** CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244278  
+
+Response procedure for confirmed or suspected unauthorised access to Madgicx GCP infrastructure or lateral movement across services. Trigger conditions: anomalous GCP audit log activity from unexpected principal/IP, SCC high/critical finding, GKE pod behaving abnormally, Cloud Armor logs showing sustained attack traffic reaching backends, lateral movement indicators. Key constraint: Madgicx runs Cloud Armor Standard tier — no adaptive protection or auto-mitigation. All containment actions are manual. Containment steps: block suspicious IPs at WAF/Cloud Armor, isolate compromised service accounts via IAM revocation (Serhii), review all IAM bindings in affected project, network-isolate impacted GKE nodes where evidence permits. Preserve GCP audit logs and SCC findings before any remediation. Escalate to Sri within 15 minutes of confirmation.
+
+#### CustomerDataBreachRunbook
+**ID:** `SEC-RB-005`  
+**Applies to loops:** CL-1,CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244258  
+
+Response procedure for a confirmed or suspected breach of Madgicx customer personal data. Automatically Critical severity regardless of initial scope assessment. GDPR clock starts at awareness — when there is reasonable certainty personal data has been compromised. As Controller: notify EU supervisory authority within 72 hours (GDPR Art. 33). As Processor: notify affected customer (Controller) per applicable DPA timeline — Sri confirms DPA terms at incident declaration. Legal (Lior) activated immediately on confirmation of personal data involvement. No external communications without Incident Commander + CEO authorisation. Customer notification template (Processor and Controller versions) stored in jump kit. Sri leads investigation; Indika co-leads; Serhii provides technical support.
+
+#### CredentialCompromiseRunbook
+**ID:** `SEC-RB-006`  
+**Applies to loops:** CL-3,CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244218  
+
+Response procedure for confirmed or suspected credential theft, account takeover, or credential stuffing. Immediate actions: revoke active sessions for the compromised identity, enforce MFA re-enrollment, rotate all API keys and OAuth tokens associated with the compromised account. For AI agent service accounts: revoke GCP service account and rotate all associated secrets within 24 hours. All secrets are stored in HashiCorp Vault — no hardcoded credentials exist to be manually invalidated. Preserve GCP IAM audit trail and Workspace login history. Check for credential reuse across other systems (GitHub, ClickUp, Slack) and revoke proactively. Notify Sri and Indika within 1 hour of confirmation.
+
+#### AIAgentCriticalContainmentRunbook
+**ID:** `SEC-RB-007`  
+**Applies to loops:** CL-3,CL-9  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244598  
+
+Response procedure for a Critical or High AI/agentic incident (AGT-RISK-001 through AGT-RISK-005). Command authority follows the two-path model defined in IncidentResponsePolicy (SEC-POL-P06) and detailed in IRRolesResponsibilitiesSOP — not restated here. Containment sequence: (1) Assess whether graceful stop (LangGraph Cancel()) is sufficient — preferred for lower blast radius. (2) If drift continues or boundary is violated, escalate to hard stop: revoke agent service account (Serhii/Indika) or disable MCP endpoint (Sri). (3) Known gap KG-P7-09 applies — see SEC-POL-P07 for the statement; operationally: monitor ad platform dashboards for 15 minutes post-kill, notify Lior/Yuval if ad spend is affected. (4) Restrict agent to read-only pending root cause resolution. Agent must not restart without AI Governance Council review (High-risk) or Agent Owner sign-off + CIO notification (Low/Medium).
+
+#### MCPExploitationRunbook
+**ID:** `SEC-RB-008`  
+**Applies to loops:** CL-3,CL-5,CL-9  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244738  
+
+Response procedure for confirmed or suspected exploitation of a Madgicx MCP server. Known security gap KG-P7-04: MCP servers do not currently enforce OAuth scopes at tool-call time. Trigger conditions: OAuth scope anomaly detected, cross-server token reuse, unauthorised tool invocation, Dynamic Client Registration abuse. Immediate containment: disable affected MCP server connection (Sri/Serhii); block suspicious OAuth tokens at the identity provider. Investigation: review Langfuse tool invocation logs for scope violations and full tool call context, check for cross-server token reuse patterns. Escalate to AI Governance Council if any customer data was exposed or if agent actions were performed outside declared task set. Applies to CL-3, CL-9.
+
+#### MaliciousArtefactRemovalRunbook
+**ID:** `SEC-RB-009`  
+**Applies to loops:** CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244338  
+
+Eradication procedure for removing malware, malicious scripts, or persistence mechanisms from Madgicx infrastructure. Eradication actions: remove persistence mechanisms from affected GKE pods and container images, patch or reconfigure the exploited entry vector, rotate all credentials used on the affected workload, rebuild affected containers from clean base images. All eradication actions documented in the ClickUp incident ticket before execution — do not take undocumented remediation steps. Verify eradication via re-scan (SCC or container image scan) before proceeding to recovery. Owner: Serhii Kolomoiets (technical execution); Sri (oversight and approval). Eradication findings feed into VulnerabilityManagementStandard (SEC-STD-S1) risk register.
+
+#### CredentialRotationRunbook
+**ID:** `SEC-RB-010`  
+**Applies to loops:** CL-3,CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244238  
+
+Procedure for rotating credentials post-incident or on scheduled cadence. Scheduled cadence per P4: model provider API keys every 90 days, OAuth tokens every 30 days. All secrets stored in HashiCorp Vault — no hardcoded credentials in code, environment variables, ClickUp, or Slack. Post-incident rotation: all credentials used on the compromised workload must be rotated before the system returns to production. Break-glass credentials must be rotated after every use. Rotation steps: (1) Generate new credential in Vault, (2) Update dependent services and agent configurations, (3) Verify all dependent services are operational, (4) Revoke old credential, (5) Confirm revocation in GCP audit logs. Owner: Serhii (GCP infra); Sri (oversight).
+
+#### AIAgentRootCauseRemediationRunbook
+**ID:** `SEC-RB-011`  
+**Applies to loops:** CL-3,CL-9  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244758  
+
+Post-containment root cause analysis and remediation for AI/agentic incidents. Root cause is classified against the five AGT-RISK categories, which are defined once in InformationSecurityPolicy (SEC-POL-P01) and are not restated here — cite the category ID, do not re-enumerate the list. Remediation steps: (1) Identify exact root cause from Langfuse decision traces and tool invocation logs, (2) Close the injection vector or boundary gap, (3) Update behavioral baseline to reflect post-remediation expected behavior, (4) File AGT-RISK reclassification assessment if root cause suggests a tier change, (5) AI Governance Council approves restart for High-risk agents; Agent Owner sign-off + CIO notification for Low/Medium. Post-mortem required within 5 business days for CRITICAL/HIGH.
+
+#### SystemRecoveryRunbook
+**ID:** `SEC-RB-012`  
+**Applies to loops:** CL-1,CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244398  
+
+Post-eradication system restoration procedure aligned to BackupAndRecoveryStandard (SEC-STD-S2). Restore sequence: (1) databases and data stores first, (2) backend services, (3) AI agents and MCP servers — AI Governance Council gate applies before agent restart, (4) frontend and customer-facing services. Before using any backup: verify it was created before T0 (incident awareness time), was not modified since creation, and has been restore-tested within the last quarter. Record backup ID, creation timestamp, and integrity confirmation in the ClickUp incident ticket. Validate service health before proceeding to next layer. Enhanced monitoring (at heightened alert sensitivity) maintained for a minimum 48 hours post-recovery. Full return to normal operations requires Incident Commander authorisation. RTO targets: Tier 0 systems 1 hr, Tier 1 systems 4 hr.
 
 ### SOPs
 
-Standard Operating Procedures for routine security, governance, and compliance operations at Madgicx. SOPs are the day-to-day operational layer — repeated, scheduled tasks that maintain platform security posture between incidents. Each SOP has a defined owner, cadence, and checklist.
+Standard Operating Procedures for routine security, governance, and compliance operations at Madgicx. SOPs are the day-to-day operational layer — repeated, scheduled tasks that maintain platform security posture between incidents. Each SOP has a defined owner, cadence, and checklist. SOPs operate under the authority of the policies (SEC-POL-P*) and reference the runbooks (SEC-RB-*) for incident escalation steps.
 
 #### QuarterlyIAMAuditSOP
 **ID:** `SEC-SOP-001`  
-**Applies to loops:** CL-5  
+**Applies to loops:** CL-3,CL-5  
 
-Quarterly review of all GCP service account permissions, BigQuery dataset ACLs, and GCS bucket policies. Checklist: (1) Export IAM bindings for madgicx-development and madgicx-data projects. (2) Cross-reference against approved grants in mdx-gov-hub data/users/ and data/groups/. (3) Flag any service account with roles beyond the IAMProvisioningStandard (SEC-STD-001) baseline. (4) Revoke unapproved grants via Serhii/Indika within 5 business days. (5) Log findings in the ClickUp security audit task. Applies to CL-5.
+Quarterly review of all GCP service account permissions, BigQuery dataset ACLs, and GCS bucket policies. Checklist: (1) Export IAM bindings for madgicx-development and madgicx-data projects. (2) Cross-reference against approved grants in mdx-gov-hub data/users/ and data/groups/. (3) Flag any service account with roles beyond the IAMProvisioningStandard (SEC-STD-S9) baseline. (4) Revoke unapproved grants via Serhii/Indika within 5 business days. (5) Log findings in the ClickUp security audit task. Applies to CL-5.
 
 #### CanonicalSyncVerificationSOP
 **ID:** `SEC-SOP-002`  
 **Applies to loops:** CL-6  
 
-Weekly check that governance-canonical.md in _context/ matches the deterministic output of generate_canonical.py. Procedure: (1) Run python scripts/build/generate_canonical.py --config-dir . --validate-only. (2) Confirm zero validation errors. (3) Diff output against _context/governance-canonical.md — any divergence means the CI pipeline (sync-canonical.yml) failed silently. (4) If divergence found, trigger manual re-run of sync-canonical workflow and open a P2 incident task. Applies to CL-6.
+Weekly check that governance-canonical.md in _context/ matches the deterministic output of generate_canonical.py. Procedure: (1) Run python scripts/build/generate_canonical.py --config-dir . --validate-only. (2) Confirm zero validation errors. (3) Diff output against _context/governance-canonical.md — any divergence means the CI pipeline (sync-canonical.yml) failed silently. (4) If divergence found, trigger manual re-run of sync-canonical workflow and open a MEDIUM incident task. Applies to CL-6.
 
 #### AgentTraceAuditSOP
 **ID:** `SEC-SOP-003`  
 **Applies to loops:** CL-3,CL-6,CL-9  
 
-Monthly review of Langfuse agent traces to verify traceability chain integrity. Procedure: (1) Pull last 30 days of AgentForge traces from Langfuse. (2) For each trace, verify: run_id → θCortex workflow_id → canonical term → BusinessGoals entry. (3) Flag any trace missing a canonical term reference — this is a CL-9 signal. (4) Spot-check 10% of MCP tool calls against MCPToolCallValidationStandard (SEC-STD-003) pass/fail logs. (5) Report findings to AI Governance Council (Nuwan).
+Monthly review of Langfuse agent traces to verify traceability chain integrity. Procedure: (1) Pull last 30 days of AgentForge traces from Langfuse. (2) For each trace, verify: run_id → θCortex workflow_id → canonical term → BusinessGoals entry. (3) Flag any trace missing a canonical term reference — this is a CL-9 signal. (4) Spot-check 10% of MCP tool calls against MCPToolCallValidationStandard (SEC-STD-S11) pass/fail logs. (5) Report findings to AI Governance Council (Nuwan).
+
+#### BlamelessPostMortemSOP
+**ID:** `SEC-SOP-004`  
+**Applies to loops:** CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244418  
+
+Facilitation procedure for post-incident reviews after CRITICAL and HIGH incidents. Timing: CRITICAL/HIGH post-mortem completed within 5 business days of resolution; AI/agentic incidents reviewed by AI Governance Council. MEDIUM: root cause documented within 10 business days. LOW: resolution documented in incident ticket, reviewed in next sprint retrospective. Post-mortem is blameless — it focuses on systemic improvements, not individual blame. Output: root cause analysis in ClickUp incident ticket, corrective action tasks with named owners and target dates. Recurring Pattern: 3+ incidents with same root cause within 30 days for the same agent triggers mandatory AGT-RISK reclassification review. Metrics from each post-mortem feed into the IncidentMetricsStandard (SEC-STD-S8) quarterly report.
+
+#### EvidenceArchivingSOP
+**ID:** `SEC-SOP-005`  
+**Applies to loops:** CL-5,CL-6  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244438  
+
+Procedure for archiving evidence at incident closure. At closure: (1) Confirm all evidence is attached to the ClickUp incident ticket or linked from the Google Drive secondary folder (if activated). (2) Verify SHA-256 hash is recorded in the ClickUp ticket for any forensic artefacts stored in Google Drive. (3) Restrict ClickUp ticket to read-only for non-Security staff; remove Google Drive edit access from response team. (4) Mark retention end date (3 years from closure) in the ClickUp ticket. (5) No deletion before retention end date without Security owner sign-off. ClickUp is always the system of record and index — Google Drive links must be traceable from the ticket. Applies to all incident loops.
+
+#### TabletopExerciseSOP
+**ID:** `SEC-SOP-006`  
+**Applies to loops:** CL-3,CL-5,CL-9  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244458  
+
+Facilitation procedure for semi-annual incident response tabletop exercises. Cadence: minimum twice per year. Requirements: (1) At least one tabletop per year must include an AI/agentic incident scenario (AGT-RISK category). (2) At least one tabletop per year must test the full communication matrix — including simulated customer notification (Processor and Controller) and GDPR Art. 33 regulatory notification. (3) IR contact directory tested quarterly — all contacts verified as reachable. (4) Runbooks reviewed and updated after every CRITICAL/HIGH incident and at minimum semi-annually. Tabletop outcomes are documented in ClickUp; gaps identified trigger Known Gaps register updates in the applicable policy. Owner: Sri. Scheduling coordinated with AI Governance Council for AI/agentic scenarios.
+
+#### IRRolesResponsibilitiesSOP
+**ID:** `SEC-SOP-007`  
+**Applies to loops:** CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-242158  
+
+Operational reference detailing the two-path command model that IncidentResponsePolicy (SEC-POL-P06) defines. P6 is the authority; this SOP is its operational expansion and must not diverge from it. Security owner (Sri) = default Incident Commander for all general security incidents. AI Governance Council = Incident Commander for pure AGT-RISK incidents (autonomous drift, prompt injection, goal misalignment, multi-agent cascading failure, agent boundary violation) where no customer data breach is confirmed. Handoff rule: when customer data breach is confirmed or suspected in any AGT-RISK incident, Sri takes co-lead and Legal (Lior) is activated simultaneously — GDPR clock starts at that moment. CIO (Indika) co-owns all CRITICAL and HIGH incidents. IR contact directory maintained by Sri and reviewed quarterly — includes: Incident Commander (primary + backup), Security owner, CIO, CEO, Legal counsel, GCP Support escalation, cyber insurance provider, external forensics firm, CERT contact, AI Governance Council members.
+
+#### IncidentCommunicationSOP
+**ID:** `SEC-SOP-008`  
+**Applies to loops:** CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-242138  
+
+Procedure for managing all internal and external communications during an incident. Pre-approved templates (stored in jump kit, reviewed semi-annually): internal incident declaration (Slack), internal status update, customer notification as Processor, customer notification as Controller, GDPR Art. 33 supervisory authority notification, media holding statement. Rules: no external communications without Incident Commander + CEO explicit authorisation; Legal (Lior) must advise before any external data breach communication; no confirmation or denial to media without CEO and Legal approval; default media response is a holding statement only. Update cadence during active incidents: CRITICAL = status update every 30 minutes, HIGH = every 2 hours, MEDIUM/LOW = daily. All communications timestamped, version-controlled, and filed in the ClickUp incident ticket before release.
 
 ### Standards
 
-Technical and architectural security standards that all Madgicx platform components must comply with. Standards define the measurable baseline — they are testable, version-controlled, and reviewed on a defined cadence. Non-compliance with a standard is a P2 incident by default unless the affected loop owner has filed a documented exception.
+Technical and architectural security standards that all Madgicx platform components must comply with. Standards define the measurable baseline — they are testable, version-controlled, and reviewed on a defined cadence. Non-compliance with a standard is a MEDIUM incident by default unless the affected loop owner has filed a documented exception. One continuous S-series covers all eleven: S1 vulnerability management, S2 backup and recovery, S3 vendor and third-party risk, S4 network security, S5 data loss prevention, S6 change management, S7 acceptable use, S8 incident metrics and reporting, S9 IAM provisioning, S10 canonical generation, S11 MCP tool call validation. S1–S7 mirror numbered pages in the live ClickUp framework and their numbers are owned upstream — never renumber them here. S8 has a live page that carries no number upstream. S9–S11 exist only in this canonical and have no live page yet; they continue the same series rather than forming a second scheme, and each is marked with a framework_status property so a consumer can tell which standards are ratified upstream and which are pending promotion.
 
 #### IAMProvisioningStandard
-**ID:** `SEC-STD-001`  
+**ID:** `SEC-STD-S9`  
 **Applies to loops:** CL-3,CL-5  
 
 All GCP IAM grants — service accounts, dataset permissions, bucket ACLs — must be provisioned via the mdx-gov-hub IAM request process through Serhii/Indika. No direct console grants. Service accounts for AI agents must follow least-privilege: roles limited to serviceUsageConsumer, bigquery.dataViewer, bigquery.jobUser unless a documented exception exists. Quarterly audit required. Deviations trigger CL-5.
 
 #### CanonicalGenerationStandard
-**ID:** `SEC-STD-002`  
-**Applies to loops:** CL-1,CL-2,CL-3,CL-4,CL-5,CL-6,CL-7,CL-8,CL-9  
+**ID:** `SEC-STD-S10`  
+**Applies to loops:** CL-6  
 
 The governance-canonical.md must be generated deterministically from mdx-gov-hub YAML via generate_canonical.py. It must never be hand-authored, LLM-generated, or modified outside the CI pipeline (sync-canonical.yml). Any AI consumer (Roocode, grill-me-engdocs, AgentForge agent) that reads from a stale or manually edited canonical is in violation of this standard. Validated on every push to main via the sync-canonical.yml CI workflow. Applies to CL-6 directly; all other loops transitively.
 
 #### MCPToolCallValidationStandard
-**ID:** `SEC-STD-003`  
+**ID:** `SEC-STD-S11`  
 **Applies to loops:** CL-3,CL-9  
 
-All MCP tool calls from AgentForge agents to external ad platforms (Facebook Ads, Google Ads) must pass the evalTools hard-fail gate before dispatch: promptGuardrail, toolPolicyCheck, and schemaValidator must all return pass. Calls that fail validation must be logged in Langfuse with reason code and never silently dropped. Implements the pre-flight gate described in AgentBoundaryPolicy (SEC-POL-003). Applies to CL-3, CL-9.
+All MCP tool calls from AgentForge agents to external ad platforms (Facebook Ads, Google Ads) must pass the evalTools hard-fail gate before dispatch: promptGuardrail, toolPolicyCheck, and schemaValidator must all return pass. TARGET STATE — NOT YET ENFORCEABLE: promptGuardrail has no backing detection. No automated prompt-injection detection exists (blocked on OG-ALS-08, owner CIO + Engineering, target Q4 2026), so the promptGuardrail leg of this gate cannot return a meaningful pass today. toolPolicyCheck and schemaValidator are the only enforceable legs until that gap closes. Do not cite this clause as an active control in an assessment. Calls that fail validation must be logged in Langfuse with reason code and never silently dropped. Operates under AIAgenticGovernancePolicy (SEC-POL-P07 §4.6 application-security controls). The three evalTools components named here are a Madgicx implementation detail not enumerated in P7. Applies to CL-3, CL-9.
+
+#### IncidentMetricsStandard
+**ID:** `SEC-STD-S8`  
+**Applies to loops:** CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244538  
+
+Standard defining consistent measurement of MTTD, MTTC, and MTTR across all incidents. MTTD = earliest log evidence of incident to first human awareness. MTTC = first human awareness to Incident Commander declaring containment. MTTR = first human awareness to incident closed (after 48-hr enhanced monitoring window). All timestamps recorded in UTC in ClickUp custom fields at time of event — not retrospectively. MTTR OKR targets: <4 hr (Q3 2026), <2 hr (Q4 2026). Quarterly report delivered to Indika and Andrew within 10 business days of quarter end: incident summary, MTTD/MTTC/MTTR by severity, SLA compliance rate, recurrence, detection source breakdown, runbook coverage, RTO/RPO performance. Persistent metric worsening over two consecutive quarters triggers a risk register review. Parent policy: P6 §4.12. The live page carries no S-number upstream; S8 is assigned here as the next number in the series so the canonical presents one continuous scheme. Owner: Sri.
+
+#### VulnerabilityManagementStandard
+**ID:** `SEC-STD-S1`  
+**Applies to loops:** CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244498  
+
+S1 standard defining how vulnerabilities are identified, tracked, owned, and remediated across GCP infrastructure, GKE workloads, Madgicx applications, AI agents, MCP servers, SaaS tools, and CI/CD pipelines. Sources: VAPT (Sri), GCP Security Command Center (Serhii), container image scanning (Serhii), responsible disclosure, and incident eradication findings. Remediation SLAs: CRITICAL=24 hr, HIGH=7 days, MEDIUM=30 days, LOW=90 days. SLA clock starts at intake into ClickUp (VULN-YYYY-NNN format), not at discovery. All CRITICAL/HIGH findings automatically create a risk register entry. Owner by layer: GCP infra=Serhii Kolomoiets, Application=Engineering lead, AI agents/MCP=AI Governance Council + Serhii. A CRITICAL breach without 24 hr remediation escalates to CEO and Legal. Parent policy: P6 §4.12.
+
+#### BackupAndRecoveryStandard
+**ID:** `SEC-STD-S2`  
+**Applies to loops:** CL-1,CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-244518  
+
+S2 standard defining backup schedules, retention periods, RTO/RPO targets, and quarterly restore validation for all Madgicx systems. Tier 0 (Critical — customer-facing, personal data): RTO=1 hr, RPO=4 hr. Tier 1 (Important — internal, no personal data): RTO=4 hr, RPO=24 hr. Backup schedule: Cloud SQL (production) daily snapshot 30-day retention; Redis session store daily RDB 7-day retention; BigQuery weekly snapshot 14-day retention; Vault daily snapshot 30-day retention. Quarterly restore test required — failure triggers a HIGH vulnerability per SEC-STD-S1. AI agents and MCP servers require AI Governance Council gate before service restoration. Owner: Sri; Technical owner: Serhii Kolomoiets.
+
+#### VendorAndThirdPartyRiskStandard
+**ID:** `SEC-STD-S3`  
+**Applies to loops:** CL-3,CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-250558  
+
+S3 standard defining how Madgicx assesses and manages the security and privacy risk of third-party vendors, SaaS tools, and contractors that store, process, or access company or customer data, or that sit in a production path. Implements P1 §4.9 and P2 §4.6. The Tools & Access List (ClickUp list 901808562714) is the designated system of record for all tools — every in-scope vendor must have an entry there, and the canonical does not duplicate it. Vendor tiering drives assessment depth and review cadence: CRITICAL (processes customer personal data, holds Confidential/Restricted data, or sits in the production path — GCP, Stripe, Chargebee, Shopify, SendGrid, Firebase, Cloudflare, Anthropic, OpenAI) requires full assessment plus signed DPA, reviewed annually; STANDARD (internal business data only — ClickUp, Slack, Google Workspace, Miro, Grafana, GitHub) requires a lighter assessment, reviewed every two years; LOW (no sensitive data, no production path — Canva, Loom, Vimeo) requires a register entry and minimal check, reviewed on renewal. Assessment checks by tier: data classification declared, SSO/MFA enforcement, signed DPA where personal data is processed, sub-processor identification, breach-notification terms, security posture (SOC 2 / ISO 27001), and a known offboarding and data-deletion path. Model providers (Anthropic, OpenAI, Gemini, OpenRouter) are third-party processors assessed under this standard; P7 §4.6 layers the agentic controls — outbound allow-listing, no personal data in prompts without a DPA, key rotation — on top. Intake for AI and data tools runs through the Tool Review & Approval Gate (Unified Tool Inventory Table §2.4, owned by AI Governance); this standard is the security assessment that runs alongside it. A CRITICAL vendor must not be used in production until its assessment and DPA are complete. Offboarding is triggered when a tool is set to canceled in the Tools & Access List: access must be removed and, for CRITICAL vendors, data deletion confirmed. Complements but does not replace the Finance tool SOPs covering cost, licensing, and renewal. Owner: Sri; Approvers: Nuwan, Indika. Open gaps: re-parenting of the three Finance tool SOPs and retirement of the Unified Tool Inventory Table as a second register remain an open decision (KG-S3-01); model-provider DPAs are not yet confirmed signed for all CRITICAL AI vendors (KG-S3-02, inherited from P1 KG-P1-03); sub-processor lists for CRITICAL vendors are not yet gathered (KG-S3-03).
+
+#### NetworkSecurityStandard
+**ID:** `SEC-STD-S4`  
+**Applies to loops:** CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-251158  
+
+S4 standard defining the preventive network control set — the rules, segmentation, and configuration that keep untrusted traffic out and govern what may talk to what. Implements the network security requirements named in P1. Scope covers the network edge and internal controls: Kong (API gateway), Cloud Armor (WAF), GCP Load Balancer, GCP DNS, VPC configuration and segmentation, firewall rules, and ingress/egress control. Boundary with P5: P5 owns the logging and detection of these sources; S4 owns the controls themselves and references P5 rather than restating it. Boundary with the Network Attack / Lateral Movement Containment Runbook: that runbook is the response procedure once an attack is detected, while S4 is the preventive guardrail set. Network configuration changes are classified by blast radius and run through S6. Outbound allow-listing ties to P7 §4.6 model-provider egress control. Status: scope skeleton at version 0.1 — the detailed control statements require Platform and Engineering input before they can be drafted. Open gaps: the network segmentation model is not yet documented and is the critical outstanding item (KG-S4-01); egress control posture is not yet confirmed (KG-S4-02); Cloud Armor and DNS log flow into the SIEM overlaps open P5 items and needs coverage confirmation (KG-S4-03). Owner: Sri.
+
+#### DataLossPreventionStandard
+**ID:** `SEC-STD-S5`  
+**Applies to loops:** CL-1,CL-3,CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-251178  
+
+S5 standard defining how Madgicx prevents sensitive data — customer personal data, credentials, secrets, and confidential business data — from leaving controlled systems or being exposed. Implements the DLP requirements named in P1 and referenced by P5. Scope covers data classification handling, egress and exfiltration controls, PII handling, DLP tooling, and AI/agent data flows across production systems, SaaS tools, and agent tool calls. Boundary with P5: P5 owns PII redaction before Langfuse ingestion and the logging privacy rules, and feeds S5 as a monitoring input; S5 owns the broader posture of classification, egress control, and detection of data leaving. Boundary with P3: the classification scheme itself belongs to the Data Protection Policy, and S5 applies that classification to control data movement. Status: scope skeleton at version 0.1 with a hard upstream dependency — the classification handling section cannot be drafted until P3 lands, and P3 is on hold pending the GDPR questionnaire (KG-S5-01). Further open gaps: DLP tooling posture is not yet confirmed, including whether native GCP Sensitive Data Protection is in use (KG-S5-02); the PII inventory mapping where customer personal data lives and flows has not yet been produced (KG-S5-03). Owner: Sri.
+
+#### ChangeManagementStandard
+**ID:** `SEC-STD-S6`  
+**Applies to loops:** CL-4,CL-5,CL-6  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-250538  
+
+S6 standard defining one change process for all production systems at Madgicx, so that every change is classified, approved, tested, and recorded before it reaches production. Implements the change-control requirements named in P1 and P2. Scope covers application and code changes (deploys, releases, hotfixes) and infrastructure and configuration changes (GCP, Kong, Vault, DNS, Cloud Armor); it applies to all production systems, not only customer-facing ones. Access changes remain governed by P4, AI and agent changes by P7, and the vendor side of SaaS tool changes by S3 — a new or removed tool is both a vendor action under S3 §5.1 and a change under S6, where S3 assesses the vendor and S6 classifies, approves, and records the change. Local non-production developer environments with no path to production data are out of scope. Change types: STANDARD (low-risk, routine, 1 approver, approved before release), NORMAL (medium or high impact, 2 approvers, approved before release), and EMERGENCY (urgent fix to restore service or close an active security gap — ship first, retro-approval within 24 hours). Code changes are classified by semantic version bump: patch is STANDARD with 1 approver, minor is NORMAL with 2, major is NORMAL with 2 plus a stakeholder heads-up. Infrastructure and configuration changes carry no version number and are classified by blast radius instead: a single internal non-critical service is STANDARD, a shared service or production path or customer-facing change is NORMAL, and an active incident fix is EMERGENCY. Code process: pull request in GitHub, approvals per the semver table, a human-in-the-loop merge with a required comment as the review-and-record gate, CI/CD via GitHub Actions, promotion staging to dev to prod, with production deploys approved and run by Oleksii or Serhii. Rollback method is redeploy of the previous known-good version; feature-flag rollback is not the current method, and every NORMAL and EMERGENCY change must have a known rollback step before it ships. Every change must have a record showing what changed, who approved it, who made it, when, and its type. Owner: Sri; production deploy authority: Oleksii and Serhii. Open gaps: infrastructure and configuration changes made directly in GCP have no review-and-record gate equivalent to the code merge, and this remains the main outstanding item for Engineering (KG-S6-01); CI/CD compliance automation per P1 KG-P1-04 is not yet in place, so parts of the code pipeline describe target state (KG-S6-02).
+
+#### AcceptableUseStandard
+**ID:** `SEC-STD-S7`  
+**Applies to loops:** CL-3,CL-5  
+**ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-251138  
+
+S7 standard setting the rules for acceptable use of Madgicx systems, tools, data, and AI capabilities by staff and contractors. Carries the Acceptable Use content that P4 §4.7 explicitly moved out to a standard, closing the dangling reference in P4. Boundary with P4: P4 owns who gets access through RBAC, joiner-mover-leaver controls, and least privilege, while S7 owns how that access may be used once granted — P4 grants, S7 governs conduct. Scope covers acceptable use of accounts and devices, use of approved SaaS tools only as listed in the S3 Tools & Access List with no unapproved shadow tools, acceptable use of AI and agent tools including the prohibition on pasting sensitive or customer data into external AI tools without a DPA and the Shadow AI prohibition tied to P7 §4.6, prohibited use, personal use, and the monitoring and privacy notice that makes P5 monitoring lawful. Status: scope skeleton at version 0.1 — the AI tool use section is the highest-value section given the existing organisational AI-use instruction and should be aligned to it rather than written fresh. Note that the standard declares P4 as its parent policy while being filed under P1 in the live document tree. Open gaps: the device and BYOD position is not yet confirmed (KG-S7-01); the monitoring notice wording requires Legal sign-off for GDPR and employment law before it is valid (KG-S7-02); the staff acknowledgement and sign-off process is not yet defined (KG-S7-03). Owner: Sri.
 
 ## Domain Taxonomy
 
@@ -686,6 +1027,31 @@ The three value streams that define how Madgicx delivers value to its stakeholde
 - `ValueStreams.OperX` — The Operational Excellence Value Stream. The internal-facing product surface — every AI & Data product that makes Madgic…
 - `ValueStreams.TrustX` — The Trusted AI & Data Foundation. Not a value stream beside the others — TrustX is the governed base that CustomerX and …
 
+### ControlLoops
+The nine Supervisory-MRAC observability loops that monitor Madgicx platform steady state. A Model Reference Adaptive Controller operating as a supervisory controller compares observed platform behavio…
+
+- `ControlLoops.CL1` — Data trust and pipeline integrity. Senses whether certified data arrived complete, on time, and lineage-registered — pip…
+- `ControlLoops.CL2` — Ad performance and creative health. Senses whether advertising outcomes and creative assets are behaving within expectat…
+- `ControlLoops.CL3` — Agent permission and boundary integrity. Senses whether AI agents are acting inside their declared authority — tool call…
+- `ControlLoops.CL4` — Release health and adoption outcomes. Senses whether shipped change is landing well — release health signals (NMRR, CSD,…
+- `ControlLoops.CL5` — Security posture and incident response. Senses the security state of the platform and the effectiveness of response to i…
+- `ControlLoops.CL6` — Governance canonical integrity. Senses whether the governed vocabulary is internally consistent and whether every consum…
+- `ControlLoops.CL7` — Financial health and revenue anomaly. Senses subscription and revenue behaviour for anomaly — billing events, revenue mo…
+- `ControlLoops.CL8` — Onboarding and first time-to-value. Senses whether new accounts reach first value and how quickly — onboarding progressi…
+- `ControlLoops.CL9` — Model and AI/ML integrity. Senses whether models and agents behave as they did at qualification — behavioural deviation …
+
+### SensorClusters
+The eight sensor clusters that emit into the Behavioral Signal Layer. Each cluster is a class of observed platform event; together they are the only input to the Supervisory-MRAC controller, so a clus…
+
+- `SensorClusters.AdPerformance` — Cluster C1. Advertising outcome events — spend, ROAS, clicks and impressions. The one cluster sourced outside Activity L…
+- `SensorClusters.MediaBuyerBehaviour` — Cluster C2. Actions taken by media buyers and ROI patterns, including changes made outside the Madgicx platform, which i…
+- `SensorClusters.AIModelTraces` — Cluster C3. Every model call logged — prompts, tool invocations, decision traces and evaluation scores, captured in Lang…
+- `SensorClusters.AgentExecution` — Cluster C4. Agent actions captured before they fire, carrying the two-timestamp kill-switch pattern: dispatched_at and c…
+- `SensorClusters.DataPipelineEvents` — Cluster C5. Pipeline throughput and data quality events across the PRISM certification path, carrying source_subdomain s…
+- `SensorClusters.AutomationActivity` — Cluster C6. Orchestration events from theta-Cortex automation — Temporal workflow and saga activity. Emits no loop signa…
+- `SensorClusters.OperationalActions` — Cluster C7. Platform operational events — the sub-domain omitted from the activity_logs prose description in domains.yam…
+- `SensorClusters.UserSessions` — Cluster C8. Frontend session behaviour including onboarding progression and first-value outcomes, captured via FullStory…
+
 ### Workflows
 The primary product workflows fulfilling Madgicx 2.0 software services, bound by business value objectives. All 14 currently defined workflows belong to the CustomerX value stream. Three workflows (Tr…
 
@@ -750,6 +1116,8 @@ Platform capabilities delivering AI-powered intelligence to users and internal s
 - `PlatformCapabilities.AIIntelligence.DescriptiveModels` — PLAT-CAP-14. Summarise what has happened — aggregating performance history, spend patterns, and engagement trends into i…
 - `PlatformCapabilities.AIIntelligence.DiagnosticModels` — PLAT-CAP-15. Identify why something happened — root cause analysis, anomaly attribution, and correlation detection acros…
 - `PlatformCapabilities.AIIntelligence.LangfuseTracing` — PLAT-CAP-16. AI observability — traces, evaluations, latency, and quality monitoring per agent run. Every AgentForge exe…
+- `PlatformCapabilities.AIIntelligence.KnowledgeRetrieval` — PLAT-CAP-29. Retrieval-augmented generation over internal documentation, code, and governance content — chunking, embedd…
+- `PlatformCapabilities.AIIntelligence.AIEvaluation` — PLAT-CAP-30. Scoring, validation, and guardrail enforcement on AI outputs — offline evaluation of prompt and model chang…
 
 #### DataStorage
 Platform capabilities defining how and where data is stored across the Madgicx stack. Covers the central data warehouse, subdomain data marts, ML feature store, and semantic layer. Each capability map…
@@ -765,6 +1133,7 @@ Platform capabilities enforcing data governance, quality, and access control acr
 - `PlatformCapabilities.Governance.DataHubGovernance` — PLAT-CAP-21. Metadata catalogue, lineage, ownership, and policy enforcement. DataHub OSS 0.13.1 is the governance backbo…
 - `PlatformCapabilities.Governance.DataQualityEngine` — PLAT-CAP-22. Automated schema, freshness, and anomaly checks on pipeline outputs. Runs after each L2→L3 promotion step. …
 - `PlatformCapabilities.Governance.PolicyTagEnforcement` — PLAT-CAP-23. Runtime access control tied to DataHub policy tag classifications. Sensitivity and PII tags applied in Data…
+- `PlatformCapabilities.Governance.AdminControlPlane` — PLAT-CAP-31. Operator surface for administering the platform itself — provisioning and revoking access, managing agent r…
 
 #### Serving
 Platform capabilities that deliver data, insights, and actions to end users and downstream systems. Covers self-serve analytics, frontend widgets, the Data API, alerting, and omnichannel delivery.
@@ -776,18 +1145,30 @@ Platform capabilities that deliver data, insights, and actions to end users and 
 - `PlatformCapabilities.Serving.Omnichannel` — PLAT-CAP-28. Unified delivery of alerts, insights, and recommendations across all customer touchpoints — in-app, email, …
 
 
-### IncidentResponsePolicies
-Organisational-wide security and incident response policies governing how Madgicx detects, escalates, responds to, and recovers from security incidents, data breaches, and agentic AI boundary violatio…
+### SecurityPolicies
+Madgicx Tier 1 security and AI governance policies. Each term maps one-to-one onto a numbered Tier 1 policy in the live ClickUp framework — P1, P2, P4, P5, P6, P7. P3 (Data Protection Policy) is not y…
 
-- `IncidentResponsePolicies.IncidentClassificationPolicy` — Defines the four severity tiers (P0–P3) for security and data incidents at Madgicx. P0: platform-wide data breach or age…
-- `IncidentResponsePolicies.DataAccessControlPolicy` — Governs who may read, write, or delete data assets within the Madgicx platform. All BigQuery datasets, GCS buckets, and …
-- `IncidentResponsePolicies.AgentBoundaryPolicy` — Defines the permissible action envelope for all AgentForge AI agents. Agents must not execute write operations to Facebo…
+- `SecurityPolicies.InformationSecurityPolicy` — P1 umbrella policy covering CIA triad (Confidentiality, Integrity, Availability) plus Accountability and AI Trustworthin…
+- `SecurityPolicies.RiskManagementPolicy` — P2 risk management framework governing how Madgicx identifies, scores, treats, and monitors information security and AI/…
+- `SecurityPolicies.AccessControlPolicy` — P4 identity and access governance policy. Principles: least privilege, RBAC, separation of duties, default deny, zero tr…
+- `SecurityPolicies.LoggingMonitoringDetectionPolicy` — P5 three-pillar policy: logging + monitoring + detection. ELK stack (Elasticsearch/Logstash/Kibana) is the SIEM; Langfus…
+- `SecurityPolicies.IncidentResponsePolicy` — P6 incident response policy aligned to NIST SP 800-61 six-phase lifecycle: Preparation → Detection & Analysis → Containm…
+- `SecurityPolicies.AIAgenticGovernancePolicy` — P7 governance framework for all Madgicx AI agents and agentic systems — internal tools, customer-facing product agents (…
 
-### IncidentResponseRunbooks
+### SecurityRunbooks
 Step-by-step operational runbooks for responding to security incidents, data quality failures, and agentic AI boundary violations. Runbooks are the executable layer beneath policies — they tell the on…
 
-- `IncidentResponseRunbooks.DataBreachResponseRunbook` — On-call procedure for a confirmed or suspected data breach. Step 1: Classify severity (SEC-POL-001). Step 2: Isolate aff…
-- `IncidentResponseRunbooks.AgentKillSwitchRunbook` — Procedure for activating a kill switch on a rogue or boundary-violating AI agent. Graceful stop: invoke LangGraph Cancel…
+- `SecurityRunbooks.AgentKillSwitchRunbook` — Procedure for activating a kill switch on a rogue or boundary-violating AI agent. Graceful stop: invoke LangGraph Cancel…
+- `SecurityRunbooks.EvidenceCollectionRunbook` — Chain-of-custody procedure for capturing and storing incident evidence. Evidence must be preserved from the moment an in…
+- `SecurityRunbooks.NetworkAttackContainmentRunbook` — Response procedure for confirmed or suspected unauthorised access to Madgicx GCP infrastructure or lateral movement acro…
+- `SecurityRunbooks.CustomerDataBreachRunbook` — Response procedure for a confirmed or suspected breach of Madgicx customer personal data. Automatically Critical severit…
+- `SecurityRunbooks.CredentialCompromiseRunbook` — Response procedure for confirmed or suspected credential theft, account takeover, or credential stuffing. Immediate acti…
+- `SecurityRunbooks.AIAgentCriticalContainmentRunbook` — Response procedure for a Critical or High AI/agentic incident (AGT-RISK-001 through AGT-RISK-005). Command authority fol…
+- `SecurityRunbooks.MCPExploitationRunbook` — Response procedure for confirmed or suspected exploitation of a Madgicx MCP server. Known security gap KG-P7-04: MCP ser…
+- `SecurityRunbooks.MaliciousArtefactRemovalRunbook` — Eradication procedure for removing malware, malicious scripts, or persistence mechanisms from Madgicx infrastructure. Er…
+- `SecurityRunbooks.CredentialRotationRunbook` — Procedure for rotating credentials post-incident or on scheduled cadence. Scheduled cadence per P4: model provider API k…
+- `SecurityRunbooks.AIAgentRootCauseRemediationRunbook` — Post-containment root cause analysis and remediation for AI/agentic incidents. Root cause is classified against the five…
+- `SecurityRunbooks.SystemRecoveryRunbook` — Post-eradication system restoration procedure aligned to BackupAndRecoveryStandard (SEC-STD-S2). Restore sequence: (1) d…
 
 ### SecuritySOPs
 Standard Operating Procedures for routine security, governance, and compliance operations at Madgicx. SOPs are the day-to-day operational layer — repeated, scheduled tasks that maintain platform secur…
@@ -795,6 +1176,11 @@ Standard Operating Procedures for routine security, governance, and compliance o
 - `SecuritySOPs.QuarterlyIAMAuditSOP` — Quarterly review of all GCP service account permissions, BigQuery dataset ACLs, and GCS bucket policies. Checklist: (1) …
 - `SecuritySOPs.CanonicalSyncVerificationSOP` — Weekly check that governance-canonical.md in _context/ matches the deterministic output of generate_canonical.py. Proced…
 - `SecuritySOPs.AgentTraceAuditSOP` — Monthly review of Langfuse agent traces to verify traceability chain integrity. Procedure: (1) Pull last 30 days of Agen…
+- `SecuritySOPs.BlamelessPostMortemSOP` — Facilitation procedure for post-incident reviews after CRITICAL and HIGH incidents. Timing: CRITICAL/HIGH post-mortem co…
+- `SecuritySOPs.EvidenceArchivingSOP` — Procedure for archiving evidence at incident closure. At closure: (1) Confirm all evidence is attached to the ClickUp in…
+- `SecuritySOPs.TabletopExerciseSOP` — Facilitation procedure for semi-annual incident response tabletop exercises. Cadence: minimum twice per year. Requiremen…
+- `SecuritySOPs.IRRolesResponsibilitiesSOP` — Operational reference detailing the two-path command model that IncidentResponsePolicy (SEC-POL-P06) defines. P6 is the …
+- `SecuritySOPs.IncidentCommunicationSOP` — Procedure for managing all internal and external communications during an incident. Pre-approved templates (stored in ju…
 
 ### SecurityStandards
 Technical and architectural security standards that all Madgicx platform components must comply with. Standards define the measurable baseline — they are testable, version-controlled, and reviewed on …
@@ -802,6 +1188,14 @@ Technical and architectural security standards that all Madgicx platform compone
 - `SecurityStandards.IAMProvisioningStandard` — All GCP IAM grants — service accounts, dataset permissions, bucket ACLs — must be provisioned via the mdx-gov-hub IAM re…
 - `SecurityStandards.CanonicalGenerationStandard` — The governance-canonical.md must be generated deterministically from mdx-gov-hub YAML via generate_canonical.py. It must…
 - `SecurityStandards.MCPToolCallValidationStandard` — All MCP tool calls from AgentForge agents to external ad platforms (Facebook Ads, Google Ads) must pass the evalTools ha…
+- `SecurityStandards.IncidentMetricsStandard` — Standard defining consistent measurement of MTTD, MTTC, and MTTR across all incidents. MTTD = earliest log evidence of i…
+- `SecurityStandards.VulnerabilityManagementStandard` — S1 standard defining how vulnerabilities are identified, tracked, owned, and remediated across GCP infrastructure, GKE w…
+- `SecurityStandards.BackupAndRecoveryStandard` — S2 standard defining backup schedules, retention periods, RTO/RPO targets, and quarterly restore validation for all Madg…
+- `SecurityStandards.VendorAndThirdPartyRiskStandard` — S3 standard defining how Madgicx assesses and manages the security and privacy risk of third-party vendors, SaaS tools, …
+- `SecurityStandards.NetworkSecurityStandard` — S4 standard defining the preventive network control set — the rules, segmentation, and configuration that keep untrusted…
+- `SecurityStandards.DataLossPreventionStandard` — S5 standard defining how Madgicx prevents sensitive data — customer personal data, credentials, secrets, and confidentia…
+- `SecurityStandards.ChangeManagementStandard` — S6 standard defining one change process for all production systems at Madgicx, so that every change is classified, appro…
+- `SecurityStandards.AcceptableUseStandard` — S7 standard setting the rules for acceptable use of Madgicx systems, tools, data, and AI capabilities by staff and contr…
 
 ### DataGovernance
 Terms related to data quality, pipeline reliability, ingestion health, and attribution governance for the Madgicx data platform. These concepts are the basis for the alerts and signals produced in the…
