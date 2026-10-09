@@ -304,9 +304,9 @@ Once all anchors are strong, say:
 
 ---
 
-## SIEM Policy Reference (F5)
+## Security Policy Reference (F5)
 
-Every epic output must cite at least one applicable SIEM policy term.
+Every epic output must cite at least one applicable security policy term.
 Reference from `canonical/siem/`:
 
 | Term ID | Name | Why applicable |
@@ -366,7 +366,7 @@ If any check fails, resolve the gap before finalising.
 | 5 | Out of Scope section present | Yes |
 | 6 | At least one `BusinessGoals.*` term named | Yes |
 | 7 | At least one Workflow ID named | Yes |
-| 8 | At least one SIEM policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
+| 8 | At least one Security policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
 | 9 | RICE score computed (all four components present) | Yes |
 | 10 | Wiegers value score computed (all four dimensions present, 1–5 scale) | Yes |
 | 11 | Sequence diagram section present | Yes |

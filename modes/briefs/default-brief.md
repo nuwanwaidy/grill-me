@@ -256,9 +256,9 @@ Produce the document in this format — then append the Handoff block.
 
 ---
 
-## SIEM Policy Reference (F5)
+## Security Policy Reference (F5)
 
-Every brief output must cite at least one applicable SIEM policy term.
+Every brief output must cite at least one applicable security policy term.
 Reference from `canonical/siem/`:
 
 | Term ID | Name | Why applicable |
@@ -300,7 +300,7 @@ If any check fails, resolve the gap before finalising.
 | 4 | Out of Scope section present | Yes |
 | 5 | At least one `BusinessGoals.*` term named | Yes |
 | 6 | At least one Workflow ID named | Yes |
-| 7 | At least one SIEM policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
+| 7 | At least one Security policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
 | 8 | RICE score computed (all four components present) | Yes |
 | 9 | Wiegers value score computed (all four dimensions present, 1–5 scale) | Yes |
 | 10 | Handoff block present with all fields populated | Yes |

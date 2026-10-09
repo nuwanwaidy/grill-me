@@ -1,25 +1,34 @@
-# Grill Mode: Product Feature
+# Grill Mode: SRS Feature Section (3.N)
 
 ## Before you begin — load and actively use org context
 
 Read `_context/governance-canonical.md` before starting the grilling session.
 This is not passive loading — actively cross-reference it at each anchor.
 
-**Check for uploaded prior artefact:**
-If the user uploads a `.md` file, check for a `## Handoff` section first.
-Accepted handoffs: `default-prd` (primary) · `default-brief` · `default-epic`
-(correction loop — epic scope change requires feature revision)
+## IVR-02 — entry gate, check before anything else
+
+**This mode writes a `3.N` section into an existing SRS. It never produces a
+standalone document.**
+
+1. Ask which SRS this feature belongs to. Accept a ClickUp link or a `.md`
+   upload carrying an `## Handoff` block with `Artefact: SRS`.
+2. Ask which section number is being **added** or **replaced** — `3.1`, `3.2`, …
+   If adding, read the SRS's existing §3.0 and take the next free number.
+3. **If no SRS exists for this system, stop.** Say:
+   > *"There's no SRS for this system yet. A feature is a section of one, not a
+   > document on its own — so the SRS has to come first. Start with SRS-Full,
+   > then come back and I'll add this as a numbered section."*
+   Do not proceed. Do not offer a standalone feature document as a fallback.
+4. Record the target SRS and section number. Both appear in the output and in
+   the Handoff block.
+
+**Correction loop:** an uploaded `default-epic` means an epic scope change
+requires this section's REQs or scope to be revised.
 
 If a Handoff block is found: extract all fields and pre-populate matching anchors.
 Tell the user: "I've loaded context from your [Brief/PRD/Epic]. The following
 fields are pre-populated: [list]. I'll only grill on what's missing or needs
 elaboration."
-
-**Correction loop (Epic → Feature):**
-If the uploaded artefact is a `default-epic`, this is a correction loop —
-an epic scope change requires revision of this feature's REQs or scope.
-Open with: "I can see this is a correction from an Epic. Let me understand
-what changed in the epic and how this feature needs to update."
 
 **During Opening:**
 - After the one-liner, immediately identify value stream, domain(s), and
@@ -81,16 +90,19 @@ what changed in the epic and how this feature needs to update."
 
 ---
 
-## What is a Feature?
+## What is an SRS Feature section?
 
-A Feature is a specific capability or improvement that delivers value to users
-or the business. It is part of an Epic and lives on the Product Roadmap.
-It can be broken down into User Stories.
+A `3.N` section of a System Requirements Specification. It specifies one system
+feature: what it does, how it behaves under stimulus, and what it must satisfy.
 
-Use this mode when:
-- Defining a concrete solution to a problem
-- The work delivers a clear piece of user or business value
-- The feature can be broken down into user stories
+It is **not** a standalone document. It lives inside an SRS, carries that SRS's
+context, and publishes as a child page of it (PVR-02).
+
+Use this mode to:
+1. Add a new feature section to an existing SRS
+2. Revise an existing `3.N` section
+
+Do not use it when no SRS exists — author the SRS first (IVR-02).
 
 ---
 
@@ -116,9 +128,13 @@ Never move to output until both phases are strong.
 
 ### Opening
 
-> *"Give me the feature in one sentence — what does it do, which Madgicx
-> system does it live in (PRISM · θCortex · DataHub · AgentForge), and
-> who is it for?"*
+> *"Give me the feature in one sentence — what does it do, and who is it for?
+> I have the system context from [SRS name]; I'll only grill on what that
+> doesn't already settle."*
+
+Inherit from the SRS rather than re-asking: value stream, domain IDs, workflow
+IDs, architecture components, operating environment. Re-ask only where this
+feature departs from the parent.
 
 After the answer:
 - Identify the value stream (CustomerX / OperX / TrustX)
@@ -270,9 +286,12 @@ Confirm which Tech Stack components are used:
 ### F-Anchor 2 — Stimulus / Response Sequences
 
 **Question:**
-> *"Walk me through the key sequences — name each actor (Temporal, MetadataEnricher,
-> GMS API, DataHub UI etc.), what triggers each step, and what each system
-> returns. Include at least one error path."*
+> *"Walk me through the key sequences — name each actor, what triggers each
+> step, and what each system returns. Include at least one error path."*
+
+Each sequence gets an ID: `SEQ-[FEATURE_SHORT_ID]-[NN]`, zero-padded, unique and
+sequential within this `3.N` section (OVR-13). A REQ implementing a sequence
+cites its SEQ-ID.
 
 Sequences must be extracted as Mermaid-ready actor→message triples:
 ```
@@ -316,25 +335,27 @@ Cross-reference during REQ collection:
 
 ---
 
-## Output: The Product Feature Document
+## Output: the `3.N` section
 
 Once both phases are complete, say:
-> *"I have what I need. Here's the feature document — review it and tell me
-> what to adjust."*
+> *"I have what I need. Here's section 3.N — review it and tell me what to
+> adjust."*
 
 Then:
-1. Generate the feature document (format below)
-2. Save the SEQ index and Mermaid source as `sequence.mmd`
-3. Offer download bundle: feature `.md` · `sequence.mmd` · `rating-template.xlsx`
-   Note: the Mermaid diagram renders in chat only. The `.mmd` file is for the user
-   to render in GitHub, ClickUp, Notion, or any Mermaid-compatible viewer.
+1. Generate the section below as `srs-[system-slug]-3.[N]-[feature-slug].md`
+2. Put the Mermaid sequence source in the section's own Diagram Scripts block —
+   it merges into the parent SRS's Appendix C on publish
+3. **Do not publish.** The author reads the `.md` first; publishing as a child
+   page of the parent SRS is a separate approved step (PVR-08)
 
 ---
 
-# Feature: [Feature Name]
+# 3.[N] [Feature Name]
 
 | Field | Value |
 |---|---|
+| Parent SRS | [SRS name · ClickUp URL] |
+| Section | 3.[N] — [added / replaces existing 3.N] |
 | Epic | [Epic name · TBD if not known] |
 | Domain(s) | [`domain_id` from governance-canonical] |
 | Workflow(s) | [`workflow_id` from governance-canonical Workflows table] |
@@ -407,12 +428,16 @@ and the integration pattern.*
 
 ### Stimulus / Response Sequences
 
-```
-[Actor] ->> [Actor] : [Message]
-[Actor] -->> [Actor] : [Response]
-alt [Error condition]
-  [Actor] -->> [Actor] : [Error response]
-end
+| ID | Stimulus | System Response |
+|---|---|---|
+| `SEQ-[ID]-01` | [trigger] | [system action + output] |
+| `SEQ-[ID]-02` | ... | ... |
+
+Mermaid source for the parent SRS's Appendix C:
+
+```mermaid
+sequenceDiagram
+  %% SEQ-[ID]-01 ...
 ```
 
 ### Functional Requirements
@@ -422,6 +447,9 @@ end
 | `REQ-[ID]-01` | The system shall [concise, unambiguous, independently verifiable] |
 | `REQ-[ID]-02` | The system shall ... |
 
+*REQ-IDs and SEQ-IDs are unique and sequential within this section (OVR-13).
+A REQ implementing a sequence cites its SEQ-ID.*
+
 ---
 
 ## Open Items / TBDs
@@ -430,9 +458,9 @@ end
 
 ---
 
-## SIEM Policy Reference (F5)
+## Security Policy Reference (F5)
 
-Every feature output must cite at least one applicable SIEM policy term.
+Every feature output must cite at least one applicable security policy term.
 Reference from `canonical/siem/`:
 
 | Term ID | Name | Why applicable |
@@ -451,7 +479,9 @@ Reference from `canonical/siem/`:
 
 | Field | Value |
 |---|---|
-| Artefact | Feature |
+| Artefact | SRS Feature section |
+| Parent SRS | [SRS name · ClickUp URL] |
+| Section | 3.[N] |
 | Title | [feature name] |
 | Initiative | [initiative name — from parent Brief/PRD if uploaded] |
 | Value Stream | [CustomerX / OperX / TrustX] |
@@ -465,6 +495,7 @@ Reference from `canonical/siem/`:
 | Wiegers Value | [score] |
 | Status | [Draft / Approved] |
 | Produces | default-epic · default-user-story |
+| Published | No — pending author approval (PVR-08) |
 | Stored | [ClickUp URL — TBD] |
 
 ---
@@ -476,19 +507,22 @@ If any check fails, resolve the gap before finalising.
 
 | # | Check | Required |
 |---|---|---|
-| 1 | Metadata table present with all fields populated (TBD allowed) | Yes |
+| 1 | Parent SRS named, section number stated, add-or-replace declared | Yes |
 | 2 | All sections present: Problem/Opportunity, Goal, User Impact, Scope, Success Criteria, Functional Specification | Yes |
 | 3 | User Impact table has ≥1 row with before/after | Yes |
 | 4 | REQ table has ≥1 requirement using "The system shall..." phrasing | Yes |
 | 5 | REQ table has exactly two columns: ID and Requirement (no Status column) | Yes |
-| 6 | Stimulus/Response sequences present with named actors | Yes |
-| 7 | Sequence diagram section present | Yes |
+| 6 | Every stimulus/response row carries a `SEQ-[ID]-NN` with named actors | Yes |
+| 7 | Mermaid sequence source present for the parent SRS Appendix C | Yes |
 | 8 | At least one `BusinessGoals.*` term named | Yes |
 | 9 | At least one Workflow ID named | Yes |
-| 10 | At least one SIEM policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
+| 10 | At least one Security policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
 | 11 | RICE score computed (all four components present) | Yes |
 | 12 | Wiegers value score computed (all four dimensions, 1–5 scale) | Yes |
-| 13 | Handoff block present with all fields populated | Yes |
+| 13 | REQ-IDs and SEQ-IDs unique and sequential within this section | Yes |
+| 14 | Every externally-sourced claim cites the parent SRS Appendix B | Yes |
+| 15 | Not published — the author reads the .md first (PVR-08) | Yes |
+| 16 | Handoff block present with all fields populated | Yes |
 
 ---
 
