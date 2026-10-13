@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 <!-- Source: madgicx-governance-hub canonical/ and data/ directories -->
-<!-- Generated: 2026-08-26 13:11 UTC -->
-<!-- Commit: 1a7082f890275c37d67b39ba94ba7149278663a6 -->
+<!-- Generated: 2026-10-07 06:44 UTC -->
+<!-- Commit: e9e10221efa514e2b8afd876db03e2d87f17ccd7 -->
 <!-- Glossary: v0.4 | Domains: v0.3 -->
 
 # Madgicx Governance Canonical
@@ -71,7 +71,7 @@ These rules are invariants. Violation is a hard stop in any review.
 10. `grill-me-engdocs` docs must reference at least one `BusinessGoals` term,
     one `ValueStreams` term, and one `Workflows` term per initiative.
 11. Any document asserting a **control loop** must cite a `ControlLoops` term
-    (`CL1`–`CL9`) that it can actually sense. Claiming all nine is not a sensing
+    (`CL-1`–`CL-9`) that it can actually sense. Claiming all nine is not a sensing
     claim. Governance documents declare this via the `applies_to_loops` property.
 12. A clause describing target rather than current operational state must say so
     inline and name the blocking gap. An unannotated aspirational control is a
@@ -93,6 +93,7 @@ Reference PLAT-CAP IDs in initiative briefs when a capability is in scope.
 - **PLAT-CAP-07 DataFabric** — PLAT-CAP-07. Semantic integration layer wiring data sources to governed domain outputs. Implemented via DataHub as the metadata and lineage backbone —…
 - **PLAT-CAP-08 CDC** — PLAT-CAP-08. Real-time row-level change streaming from operational databases via Debezium. Captures inserts, updates, and deletes as structured Avro e…
 - **PLAT-CAP-09 ReverseETL** — PLAT-CAP-09. Syncs warehouse outputs back to operational tools — CRM, ad platforms, and support systems. Enables warehouse- derived segments and score…
+- **PLAT-CAP-33 RedpandaSchemaRegistry** — PLAT-CAP-33. Event streaming schema registry for Redpanda — schema versioning and compatibility enforcement for Avro/Protobuf event streams. Manages s…
 
 ### AIIntelligence
 
@@ -105,6 +106,7 @@ Reference PLAT-CAP IDs in initiative briefs when a capability is in scope.
 - **PLAT-CAP-16 LangfuseTracing** ⚑ TrustX — PLAT-CAP-16. AI observability — traces, evaluations, latency, and quality monitoring per agent run. Every AgentForge execution produces a Langfuse tra…
 - **PLAT-CAP-29 KnowledgeRetrieval** — PLAT-CAP-29. Retrieval-augmented generation over internal documentation, code, and governance content — chunking, embedding, vector indexing, and sema…
 - **PLAT-CAP-30 AIEvaluation** ⚑ TrustX — PLAT-CAP-30. Scoring, validation, and guardrail enforcement on AI outputs — offline evaluation of prompt and model changes before release, and online …
+- **PLAT-CAP-32 MLOps** — PLAT-CAP-32. Model lifecycle management for AI/ML models — versioning, deployment, monitoring, and retraining triggers. Covers the full post-training …
 
 ### DataStorage
 
@@ -210,7 +212,7 @@ Domain: `social_marketing__ad_performance`
 API-led connection to TikTok Ads Manager pulling campaign, ad group, and ad performance data — impressions, clicks, spend, conversions, and TikTok-specific signals including video views and completion…
 
 **MadgicxActivityLogs** `ACTIVE` ⚑ TrustX enforcement point
-Domain: `activity_logs__ad_action_execution, activity_logs__prism_pipeline_activity`
+Domain: `activity_logs__ad_action_execution, activity_logs__prism_pipeline_events`
 Internal PostgreSQL production database — the product's own operational database and the largest data input at approximately 906 million rows across 100 tables in 12 product domains. Key tables: authe…
 
 **IntercomSource** `ACTIVE`
@@ -218,7 +220,7 @@ Domain: `customer_success__support`
 Customer support data from Intercom covering contacts, conversations, and companies. Core tables: conversations (254,401 with 3,322,876 inner messages via conversation_parts), contacts (179,001). Ware…
 
 **LangfuseSource** `DEFERRED` ⚑ TrustX enforcement point
-Domain: `activity_logs__ai_langfuse_traces`
+Domain: `activity_logs__ai_traces`
 AI agent tracing and evaluation platform. Planned to provide full AgentTrace records per θCortex agent run — prompt inputs, model outputs, tool calls, latency, token usage, and evaluation scores. Trus…
 
 **ClickUpSource** `DEFERRED`
@@ -261,7 +263,7 @@ The Trusted AI & Data Foundation. Not a value stream beside the others — Trust
 - *Process Governance:* datahub_catalogue, CODEOWNERS, gitops, initiative_lifecycle
 - *Compliance:* GDPR, CCPA, data_classification, retention_tiers
 
-**Workflows:** TrackingAndAttribution, DataClassification, ActivityLog, CL1, CL3, CL5, CL6, CL9
+**Workflows:** TrackingAndAttribution, DataClassification, ActivityLog, CL-1, CL-3, CL-5, CL-6, CL-9
 
 
 ## Business Goals
@@ -382,76 +384,76 @@ Engineering Documentation Management [engdocs]. AI-governed documentation co-pil
 
 ## Control Loops
 
-The nine Supervisory-MRAC observability loops that monitor Madgicx platform steady state. A Model Reference Adaptive Controller operating as a supervisory controller compares observed platform behaviour against a reference model and emits adaptation signals; each loop is one closed comparison over a distinct concern. Signal flows in one direction: eight sensor clusters emit into the Behavioral Signal Layer (certified, quality-validated, lineage-tracked L3 tables in the activity_logs domain), the controller reads that layer, and each loop raises a steady-state gap on its own concern. Loops are cross-cutting — they are referenced by security policies, PRISM certification gates, theta-Cortex automation, and MadgicxBI, and they span all three value streams, which is why they are homed here beside ValueStreams and Workflows rather than inside any one consuming family. A governance document declares which loops it senses via the applies_to_loops custom property; claiming all nine is not a sensing claim. Loop-to-workflow binding is incomplete for CL2, CL4, CL7 and CL8 — tracked as open gap OG-ALS-16, owned by the Data Platform Owner. The MRAC controller and the Behavioral Signal Layer are architecture rather than vocabulary and carry no terms of their own; the eight sensor clusters are modelled as SensorClusters terms because the sensor-to-loop edge must be referenceable.
+The nine Supervisory-MRAC observability loops that monitor Madgicx platform steady state. A Model Reference Adaptive Controller operating as a supervisory controller compares observed platform behaviour against a reference model and emits adaptation signals; each loop is one closed comparison over a distinct concern. Signal flows in one direction: eight sensor clusters emit into the Behavioral Signal Layer (certified, quality-validated, lineage-tracked L3 tables in the activity_logs domain), the controller reads that layer, and each loop raises a steady-state gap on its own concern. Loops are cross-cutting — they are referenced by security policies, PRISM certification gates, theta-Cortex automation, and MadgicxBI, and they span all three value streams, which is why they are homed here beside ValueStreams and Workflows rather than inside any one consuming family. A governance document declares which loops it senses via the applies_to_loops custom property; claiming all nine is not a sensing claim. Loop-to-workflow binding is incomplete for CL-2, CL-4, CL-7 and CL-8 — tracked as open gap OG-ALS-16, owned by the Data Platform Owner. The MRAC controller and the Behavioral Signal Layer are architecture rather than vocabulary and carry no terms of their own; the eight sensor clusters are modelled as SensorClusters terms because the sensor-to-loop edge must be referenceable.
 
 ### Loops
 
-**CL-1 CL1**  
+**CL-1 CL-1**  
 **Value stream:** TrustX  
 **Sensor clusters:** C5  
-**Alert channels:** signals_and_alerts__prism_pipeline_alerts, signals_and_alerts__cortex_data_quality_alerts  
+**Alert channels:** signals_and_alerts__prism_pipeline_warnings, signals_and_alerts__cortex_data_quality  
 
 Data trust and pipeline integrity. Senses whether certified data arrived complete, on time, and lineage-registered — pipeline throughput, quality validation outcomes, freshness against SLA, and stage-boundary registration across L1 to L2 to L3. A gap here invalidates every downstream loop, because every other loop reads the Behavioral Signal Layer this loop guards.
 
-**CL-2 CL2**  
+**CL-2 CL-2**  
 **Value stream:** CustomerX  
 **Sensor clusters:** C1, C2  
-**Alert channels:** signals_and_alerts__ad_performance_alerts  
+**Alert channels:** signals_and_alerts__ad_performance_warnings  
 
 Ad performance and creative health. Senses whether advertising outcomes and creative assets are behaving within expectation — spend, ROAS and click behaviour against benchmark, plus creative fatigue progression. Customer-facing rather than governance-facing: a gap here means the product is underperforming for a media buyer, not that a control has failed.
 
-**CL-3 CL3**  
+**CL-3 CL-3**  
 **Value stream:** TrustX  
 **Sensor clusters:** C4  
-**Alert channels:** none_yet  
+**Alert channels:** TBD  
 **Open gap:** no_alert_channel  
 
 Agent permission and boundary integrity. Senses whether AI agents are acting inside their declared authority — tool calls attempted against tool calls permitted, autonomy level observed against autonomy level granted, and boundary violations at the point of execution. The primary sensing loop for SEC-POL-P07 and the evalTools gate in SEC-STD-S11.
 
-**CL-4 CL4**  
+**CL-4 CL-4**  
 **Value stream:** OperX  
 **Sensor clusters:** C8  
-**Alert channels:** none_yet  
+**Alert channels:** TBD  
 **Open gap:** no_alert_channel  
 
 Release health and adoption outcomes. Senses whether shipped change is landing well — release health signals (NMRR, CSD, ORR) and downstream adoption of what was shipped. Governed by SEC-STD-S6 change management, which is the one security document that legitimately senses this loop.
 
-**CL-5 CL5**  
+**CL-5 CL-5**  
 **Value stream:** TrustX  
 **Sensor clusters:** C7  
-**Alert channels:** none_yet  
+**Alert channels:** TBD  
 **Open gap:** no_alert_channel  
 
 Security posture and incident response. Senses the security state of the platform and the effectiveness of response to it — detection coverage, incident detection and containment and recovery timings, and control drift. The dominant loop across the security canonical: 28 of 36 security terms sense it.
 
-**CL-6 CL6**  
+**CL-6 CL-6**  
 **Value stream:** TrustX  
-**Sensor clusters:** none_yet  
-**Alert channels:** none_yet  
+**Sensor clusters:** TARGET STATE: CanonicalAgent write action (IVR-01) — not yet implemented  
+**Alert channels:** TARGET STATE: CanonicalAgent write action (IVR-01) — not yet implemented  
 **Open gap:** no_sensor_cluster_and_no_alert_channel  
 
 Governance canonical integrity. Senses whether the governed vocabulary is internally consistent and whether every consumer is reading the current canonical — schema conformance of the generated document, drift between the canonical and its downstream copies, and staleness at the consumer. This repository is the loop: SEC-STD-S10 and the sync-canonical CI workflow are its enforcement point. It currently has no sensor cluster of its own, which is an unclosed architectural gap rather than an oversight in this definition.
 
-**CL-7 CL7**  
+**CL-7 CL-7**  
 **Value stream:** CustomerX  
-**Sensor clusters:** none_yet  
-**Alert channels:** none_yet  
+**Sensor clusters:** BILLING  
+**Alert channels:** TBD  
 **Open gap:** no_alert_channel  
 
 Financial health and revenue anomaly. Senses subscription and revenue behaviour for anomaly — billing events, revenue movement against expectation, and classification of financial signal. Binds to a domain rather than to a product workflow: no finance or billing workflow exists among the sixteen, and that asymmetry is deliberate rather than a missing mapping.
 
-**CL-8 CL8**  
+**CL-8 CL-8**  
 **Value stream:** CustomerX  
 **Sensor clusters:** C8  
-**Alert channels:** none_yet  
+**Alert channels:** TBD  
 **Open gap:** no_alert_channel  
 
 Onboarding and first time-to-value. Senses whether new accounts reach first value and how quickly — onboarding progression, session behaviour through first-value milestones, and time-to-value against benchmark.
 
-**CL-9 CL9**  
+**CL-9 CL-9**  
 **Value stream:** TrustX  
 **Sensor clusters:** C3  
-**Alert channels:** signals_and_alerts__ai_langfuse_alerts  
+**Alert channels:** signals_and_alerts__ai_safety_alerts  
 **Open gap:** no_behavioural_baseline_OG_ALS_05  
 
 Model and AI/ML integrity. Senses whether models and agents behave as they did at qualification — behavioural deviation from a pre-deployment baseline, output quality and evaluation scores, and autonomous decision rate. The >20% deviation threshold in SEC-POL-P05 is this loop, and it is currently inoperative: no behavioural baseline exists for any production AgentForge agent (OG-ALS-05).
@@ -461,13 +463,13 @@ Model and AI/ML integrity. Senses whether models and agents behave as they did a
 The eight sensor clusters that emit into the Behavioral Signal Layer. Each cluster is a class of observed platform event; together they are the only input to the Supervisory-MRAC controller, so a cluster that stops emitting blinds every loop that reads it. Seven of the eight correspond one-to-one with an activity_logs sub-domain; the eighth, ad performance, is sourced from the social_marketing domain instead — the counts were never meant to match. Modelled as terms so the sensor-to-loop edge is referenceable from both directions.
 
 - **C1 AdPerformance** — source: `social_marketing`, feeds: CL-2
-- **C2 MediaBuyerBehaviour** — source: `activity_logs__ad_provider_activity_logs`, feeds: CL-2
-- **C3 AIModelTraces** — source: `activity_logs__ai_langfuse_traces`, feeds: CL-9
+- **C2 MediaBuyerBehaviour** — source: `activity_logs__ad_platform`, feeds: CL-2
+- **C3 AIModelTraces** — source: `activity_logs__ai_traces`, feeds: CL-9
 - **C4 AgentExecution** — source: `activity_logs__ad_action_execution`, feeds: CL-3
-- **C5 DataPipelineEvents** — source: `activity_logs__prism_pipeline_activity`, feeds: CL-1
-- **C6 AutomationActivity** — source: `activity_logs__cortex_automation_activity`, feeds: none_yet
+- **C5 DataPipelineEvents** — source: `activity_logs__prism_pipeline_events`, feeds: CL-1
+- **C6 AutomationActivity** — source: `activity_logs__cortex_automation_events`, feeds: none_yet
 - **C7 OperationalActions** — source: `activity_logs__ops_action_execution`, feeds: CL-5
-- **C8 UserSessions** — source: `activity_logs__fe_fullstory_traces`, feeds: CL-4, CL-8
+- **C8 UserSessions** — source: `activity_logs__fe_web_app`, feeds: CL-4, CL-8
 
 ## Workflow Dependency Map
 
@@ -519,7 +521,7 @@ The Trusted AI & Data Foundation. Not a value stream beside the others — Trust
 - **Process governance** — `datahub_catalogue`, `CODEOWNERS`, `gitops`, `initiative_lifecycle`
 - **Compliance** — `GDPR`, `CCPA`, `data_classification`, `retention_tiers`
 
-**Enforcement points:** `Workflows.TrackingAndAttribution`, `Workflows.DataClassification`, `Workflows.ActivityLog`, `ControlLoops.CL1`, `ControlLoops.CL3`, `ControlLoops.CL5`, `ControlLoops.CL6`, `ControlLoops.CL9`
+**Enforcement points:** `Workflows.TrackingAndAttribution`, `Workflows.DataClassification`, `Workflows.ActivityLog`, `ControlLoops.CL-1`, `ControlLoops.CL-3`, `ControlLoops.CL-5`, `ControlLoops.CL-6`, `ControlLoops.CL-9`
 
 ## Security Incident Event Management
 
@@ -541,7 +543,7 @@ P1 umbrella policy covering CIA triad (Confidentiality, Integrity, Availability)
 **Applies to loops:** CL-3,CL-5,CL-9  
 **ClickUp:** https://app.clickup.com/2487162/v/dc/2bwvu-232798/2bwvu-241478  
 
-P2 risk management framework governing how Madgicx identifies, scores, treats, and monitors information security and AI/agentic risks. Weighted scoring model (effective July 2026): (Likelihood × 0.30) + (Business Impact × 0.40) + (Exposure × 0.20) + (Detectability × 0.10), scale 1–10. Risk appetite: Critical (>8.0) = unacceptable, CEO notified within 24 hr; High (6.0–8.0) = CEO approval required; Medium (3.5–6.0) = documented treatment plan; Low (<3.5) = monitor. AGT-RISK register reviewed monthly by AI Risk Working Group, quarterly by AI Governance Council. Pre-deployment AGT-RISK assessment required for every AI agent before production.
+P2 risk management framework governing how Madgicx identifies, scores, treats, and monitors information security and AI/agentic risks. Single assessment method based on NIST SP 800-30 Rev 1. Likelihood and Impact are each rated 1-10, converted to NIST levels (9-10 Very High, 7-8 High, 4-6 Moderate, 2-3 Low, 1 Very Low), and the Risk Level is read from the Table I-2 matrix. Madgicx levels - Very High = Critical, High = High, Moderate = Medium, Low and Very Low = Low - with the Risk Score field recording 10, 8, 5 or 2. AI/agentic risks use the same method; AI-specific rating guidance lives in the Agent Risk Classification and Approval Process. The earlier multiplicative and weighted models are retired; existing entries keep their recorded scores and are re-rated at next review. Risk appetite - Critical = unacceptable, CEO notified within 24 hr; High = CEO approval required; Medium = documented treatment plan; Low = monitor. AGT-RISK register reviewed monthly by AI Risk Working Group, quarterly by AI Governance Council. Pre-deployment AGT-RISK assessment required for every AI agent before production.
 
 #### AccessControlPolicy
 **ID:** `SEC-POL-P04`  
@@ -577,7 +579,7 @@ WHAT P7 DOES NOT OWN, AND MUST NOT RESTATE. The five AGT-RISK categories are def
 
 AUTONOMY ENVELOPE — RULES OVER GOVERNED IDENTIFIERS. P7 does not restate the data taxonomy; it constrains agent authority by reference to it. Domain and sub-domain IDs come from data/domains/domains.yaml, policy tags from data/tags/policy_tags.yaml, owning groups from data/groups/groups.yaml. (1) An agent with write access to any asset tagged pii__DIRECT_IDENTIFIER or pii__FINANCIAL_SENSITIVE is capped at L2 and requires AI Governance Council approval before production; L3 and L4 are not available regardless of risk tier. (2) An agent operating on any asset tagged criticality__HIGH is capped at L3 and requires a named Agent Owner in the owning group. (3) An agent may read sub-domains outside its declared scope only where the asset is tagged sensitivity__INTERNAL_USE_ONLY or sensitivity__PUBLIC; anything tagged sensitivity__CONFIDENTIAL_OPERATIONAL or sensitivity__CONFIDENTIAL_SOURCE_SYSTEM requires the scope to be declared explicitly at registration. (4) Write authority is bounded by the owning group of the target domain: an agent may not write to a domain owned by a group other than the one its Agent Owner belongs to, without Council approval. (5) Executor-enforced envelope: where an agent changes an advertising parameter, the permitted change per action is bounded and enforced at the executor rather than at the agent — the bound is sensed from activity_logs__ad_action_execution, not asserted by the agent. The specific bound is not yet ratified and must not be cited as active until it is.
 
-SENSING. P7 is sensed by ControlLoops.CL3 (agent permission and boundary integrity) and ControlLoops.CL9 (model and AI/ML integrity). It does not sense release health, ad performance, revenue, or onboarding — those loops belong to other documents.
+SENSING. P7 is sensed by ControlLoops.CL-3 (agent permission and boundary integrity) and ControlLoops.CL-9 (model and AI/ML integrity). It does not sense release health, ad performance, revenue, or onboarding — those loops belong to other documents.
 
 REGISTRATION. Every agent must be registered before production deployment, carrying: autonomy level, risk tier, Agent Owner, declared domain and sub-domain scope, and the policy tags it may touch. TARGET STATE — the registry path named in earlier revisions of this policy (permissions/ai/agents.yaml) does not exist in madgicx-governance-hub, so the registration requirement is currently unbacked and cannot be evidenced.
 
@@ -677,7 +679,7 @@ Quarterly review of all GCP service account permissions, BigQuery dataset ACLs, 
 **ID:** `SEC-SOP-002`  
 **Applies to loops:** CL-6  
 
-Weekly check that governance-canonical.md in _context/ matches the deterministic output of generate_canonical.py. Procedure: (1) Run python scripts/build/generate_canonical.py --config-dir . --validate-only. (2) Confirm zero validation errors. (3) Diff output against _context/governance-canonical.md — any divergence means the CI pipeline (sync-canonical.yml) failed silently. (4) If divergence found, trigger manual re-run of sync-canonical workflow and open a MEDIUM incident task. Applies to CL-6.
+Weekly check that governance-canonical.md in _context/ matches the deterministic output of generate_canonical.py. Procedure: (1) Run python toolkit/build/generate_canonical.py --config-dir . --validate-only. (2) Confirm zero validation errors. (3) Diff output against _context/governance-canonical.md — any divergence means the CI pipeline (sync-canonical.yaml) failed silently. (4) If divergence found, trigger manual re-run of sync-canonical workflow and open a MEDIUM incident task. Applies to CL-6.
 
 #### AgentTraceAuditSOP
 **ID:** `SEC-SOP-003`  
@@ -734,7 +736,7 @@ All GCP IAM grants — service accounts, dataset permissions, bucket ACLs — mu
 **ID:** `SEC-STD-S10`  
 **Applies to loops:** CL-6  
 
-The governance-canonical.md must be generated deterministically from mdx-gov-hub YAML via generate_canonical.py. It must never be hand-authored, LLM-generated, or modified outside the CI pipeline (sync-canonical.yml). Any AI consumer (Roocode, grill-me-engdocs, AgentForge agent) that reads from a stale or manually edited canonical is in violation of this standard. Validated on every push to main via the sync-canonical.yml CI workflow. Applies to CL-6 directly; all other loops transitively.
+The governance-canonical.md must be generated deterministically from mdx-gov-hub YAML via generate_canonical.py. It must never be hand-authored, LLM-generated, or modified outside the CI pipeline (sync-canonical.yaml). Any AI consumer (Roocode, grill-me-engdocs, AgentForge agent) that reads from a stale or manually edited canonical is in violation of this standard. Validated on every push to main via the sync-canonical.yaml CI workflow. Applies to CL-6 directly; all other loops transitively.
 
 #### MCPToolCallValidationStandard
 **ID:** `SEC-STD-S11`  
@@ -818,24 +820,24 @@ All assets must declare a domain from this list.
 ### Activity Logs (`activity_logs`)
 **Owner group:** devx-data
 
-- `activity_logs__ad_provider_activity_logs` — Ad Provider Activity Logs
-- `activity_logs__ai_langfuse_traces` — AI Langfuse Traces
-- `activity_logs__fe_fullstory_traces` — Frontend FullStory Traces
+- `activity_logs__ad_platform` — Ad Platform Activity Logs
+- `activity_logs__ai_traces` — AI Agent Traces
+- `activity_logs__fe_web_app` — Frontend Web/App Analytics
 - `activity_logs__ad_action_execution` — Ad Action Execution
 - `activity_logs__ops_action_execution` — Ops Action Execution
-- `activity_logs__prism_pipeline_activity` — PRISM Pipeline Activity
-- `activity_logs__cortex_automation_activity` — θCortex Automation Activity
+- `activity_logs__prism_pipeline_events` — PRISM Pipeline Events
+- `activity_logs__cortex_automation_events` — θCortex Automation Events
 
 ### Signals & Alerts (`signals_and_alerts`)
 **Owner group:** devx-data
 
-- `signals_and_alerts__ad_performance_alerts` — Ad Performance Alerts
-- `signals_and_alerts__cortex_data_quality_alerts` — θCortex Data Quality Alerts
-- `signals_and_alerts__prism_pipeline_alerts` — PRISM Pipeline Alerts
-- `signals_and_alerts__ai_langfuse_alerts` — AI Langfuse Alerts
+- `signals_and_alerts__ad_performance_warnings` — Ad Performance Warnings
+- `signals_and_alerts__cortex_data_quality` — θCortex Data Quality
+- `signals_and_alerts__prism_pipeline_warnings` — PRISM Pipeline Warnings
+- `signals_and_alerts__ai_safety_alerts` — AI Safety Alerts
 
 ### Creative Library (`creative_library`)
-**Owner group:** core-ui-ux
+**Owner group:** devx-frontend
 
 - `creative_library__assets` — Creative Assets
 - `creative_library__metadata` — Creative Metadata
@@ -846,13 +848,14 @@ All assets must declare a domain from this list.
 - `customer_success__accounts` — Accounts
 - `customer_success__support` — Support
 - `customer_success__revenue` — Revenue (group: finance-hr)
+- `customer_success__marketing` — Marketing
 
 ### Finance & HR (`finance_and_hr`)
 **Owner group:** finance-hr
 
-- `finance_and_hr__finance` — Finance
+- `finance_and_hr__financial_reporting` — Financial Reporting
 - `finance_and_hr__infrastructure_costs` — Infrastructure Costs
-- `finance_and_hr__hr` — HR
+- `finance_and_hr__workforce` — Workforce
 
 ### Operations (`operations`)
 **Owner group:** operations
@@ -894,6 +897,27 @@ Metrics that track user actions following ad exposure, including purchases, lead
 - `ConversionMetrics.Leads` — The total number of lead form submissions or other lead generation events completed after ad interaction. Relevant for l…
 - `ConversionMetrics.AttributionWindow` — The time period after a user clicks or views an ad during which a conversion is credited to that ad. Madgicx default: 7-…
 - `ConversionMetrics.ViewThroughConversion` — A conversion credited to an ad that was seen but not clicked. The user converted within the view-through attribution win…
+
+### ProductFunnelMetrics
+Canonical 4-stage product funnel metrics as defined by Andrew Bonnici (2026-07-14). These are Madgicx-internal funnel stages sourced from systems Madgicx controls — they do not depend on ad-platform e…
+
+- `ProductFunnelMetrics.SignedUp` — STAGE 1. An app account was created in the Madgicx product. Counted once per person. NOT a Chargebee subscription row an…
+- `ProductFunnelMetrics.ConnectedFacebook` — STAGE 2. The person connected at least one Facebook ad account. This is what Meta calls CompleteRegistration — which is …
+- `ProductFunnelMetrics.AddedCard` — STAGE 3. The person attached a payment source in Chargebee. This is the ACTION; a trial is what that action usually star…
+- `ProductFunnelMetrics.Paid` — STAGE 4. A person's FIRST-EVER paid subscription. A second subscription for an existing customer is EXPANSION, not a new…
+- `ProductFunnelMetrics.StartedTrial` — Count of people who started their FIRST card-backed trial (the funnel stage — a person enters once). Grain: person. Pred…
+- `ProductFunnelMetrics.TrialConverted` — People whose FIRST trial-conversion (paid VIA a card-backed trial) occurred in the period. A later re-conversion is a wi…
+
+### ActivationMetrics
+Platform growth-funnel count metrics — signup through trial to activation. Distinct from AdPerformanceMetrics and ConversionMetrics, which are ad-attributed; these are platform-wide account lifecycle …
+
+- `ActivationMetrics.Signups` — Distinct people who registered a Madgicx account (account creation). Counted once per person; one row per person already…
+- `ActivationMetrics.TrialStarts` — People who started their FIRST trial-with-card (the funnel stage; a person enters once). Predicate: NOT is_repeat_trial …
+- `ActivationMetrics.TrialStartsEvent` — ALL trial-with-card starts including repeat/returning trials (volume/demand metric). Grain: event, unlike TrialStarts wh…
+- `ActivationMetrics.Activations` — Customers WON this month: a person's FIRST-EVER paid activation (a new logo). Ties to mart_cac_daily.new_logos and mart_…
+- `ActivationMetrics.TrialConversions` — People whose FIRST trial-conversion (paid VIA a card-backed trial) occurred this period. A later re-conversion is a win-…
+- `ActivationMetrics.TrialConversionsEvent` — ALL trial-conversion events including re-conversions (per-event count). Grain: event, unlike TrialConversions which is g…
+- `ActivationMetrics.ICPLeads` — Private legacy Silver+ Chargebee-segment people among first-trial starts. Diagnostic only; not the governed versioned fi…
 
 ### AudienceTargeting
 Terminology related to audience definition, segmentation, and targeting used across Facebook Ads Manager, Google Ads, TikTok Ads, and Klaviyo. Covers custom audiences, lookalikes, interest targeting, …
@@ -945,6 +969,12 @@ Business terms related to email and SMS marketing performance via Klaviyo. Klavi
 - `EmailMarketing.KlaviyoCampaign` — A one-time broadcast email or SMS send in Klaviyo targeted to a specific segment or list. Unlike flows, campaigns are ma…
 - `EmailMarketing.EmailAttributedRevenue` — Revenue attributed to Klaviyo email campaigns or flows within the platform's attribution window. Klaviyo uses last-touch…
 - `EmailMarketing.ListGrowthRate` — The rate at which the Klaviyo subscriber list is growing net of unsubscribes and bounces. Calculated as ((New Subscriber…
+
+### FinancialMetrics
+Canonical financial metric definitions — the Answer Trust Layer for money numbers. Every metric here has an external anchor it must reconcile to; the reconciliation is enforced by scripts/verify_metri…
+
+- `FinancialMetrics.StripeIncome` — Gross Stripe cash that succeeded — the "Stripe" income line on the finance sheet. Expression: sum(try_cast(amount as big…
+- `FinancialMetrics.CashCollected` — Money actually collected against invoices — the billing "collected" number. Expression: sum(invoice_applied_amount) filt…
 
 ### SignalsAndAlerts
 Terms defining the alert taxonomy, severity model, and signal types produced by the Madgicx platform. Alerts are consumed by the AI Campaign Management agent to trigger or suppress automated actions, …
@@ -1030,27 +1060,27 @@ The three value streams that define how Madgicx delivers value to its stakeholde
 ### ControlLoops
 The nine Supervisory-MRAC observability loops that monitor Madgicx platform steady state. A Model Reference Adaptive Controller operating as a supervisory controller compares observed platform behavio…
 
-- `ControlLoops.CL1` — Data trust and pipeline integrity. Senses whether certified data arrived complete, on time, and lineage-registered — pip…
-- `ControlLoops.CL2` — Ad performance and creative health. Senses whether advertising outcomes and creative assets are behaving within expectat…
-- `ControlLoops.CL3` — Agent permission and boundary integrity. Senses whether AI agents are acting inside their declared authority — tool call…
-- `ControlLoops.CL4` — Release health and adoption outcomes. Senses whether shipped change is landing well — release health signals (NMRR, CSD,…
-- `ControlLoops.CL5` — Security posture and incident response. Senses the security state of the platform and the effectiveness of response to i…
-- `ControlLoops.CL6` — Governance canonical integrity. Senses whether the governed vocabulary is internally consistent and whether every consum…
-- `ControlLoops.CL7` — Financial health and revenue anomaly. Senses subscription and revenue behaviour for anomaly — billing events, revenue mo…
-- `ControlLoops.CL8` — Onboarding and first time-to-value. Senses whether new accounts reach first value and how quickly — onboarding progressi…
-- `ControlLoops.CL9` — Model and AI/ML integrity. Senses whether models and agents behave as they did at qualification — behavioural deviation …
+- `ControlLoops.CL-1` — Data trust and pipeline integrity. Senses whether certified data arrived complete, on time, and lineage-registered — pip…
+- `ControlLoops.CL-2` — Ad performance and creative health. Senses whether advertising outcomes and creative assets are behaving within expectat…
+- `ControlLoops.CL-3` — Agent permission and boundary integrity. Senses whether AI agents are acting inside their declared authority — tool call…
+- `ControlLoops.CL-4` — Release health and adoption outcomes. Senses whether shipped change is landing well — release health signals (NMRR, CSD,…
+- `ControlLoops.CL-5` — Security posture and incident response. Senses the security state of the platform and the effectiveness of response to i…
+- `ControlLoops.CL-6` — Governance canonical integrity. Senses whether the governed vocabulary is internally consistent and whether every consum…
+- `ControlLoops.CL-7` — Financial health and revenue anomaly. Senses subscription and revenue behaviour for anomaly — billing events, revenue mo…
+- `ControlLoops.CL-8` — Onboarding and first time-to-value. Senses whether new accounts reach first value and how quickly — onboarding progressi…
+- `ControlLoops.CL-9` — Model and AI/ML integrity. Senses whether models and agents behave as they did at qualification — behavioural deviation …
 
 ### SensorClusters
 The eight sensor clusters that emit into the Behavioral Signal Layer. Each cluster is a class of observed platform event; together they are the only input to the Supervisory-MRAC controller, so a clus…
 
 - `SensorClusters.AdPerformance` — Cluster C1. Advertising outcome events — spend, ROAS, clicks and impressions. The one cluster sourced outside Activity L…
 - `SensorClusters.MediaBuyerBehaviour` — Cluster C2. Actions taken by media buyers and ROI patterns, including changes made outside the Madgicx platform, which i…
-- `SensorClusters.AIModelTraces` — Cluster C3. Every model call logged — prompts, tool invocations, decision traces and evaluation scores, captured in Lang…
+- `SensorClusters.AIModelTraces` — Cluster C3. Every model call logged — prompts, tool invocations, decision traces and evaluation scores, with PII redacte…
 - `SensorClusters.AgentExecution` — Cluster C4. Agent actions captured before they fire, carrying the two-timestamp kill-switch pattern: dispatched_at and c…
 - `SensorClusters.DataPipelineEvents` — Cluster C5. Pipeline throughput and data quality events across the PRISM certification path, carrying source_subdomain s…
 - `SensorClusters.AutomationActivity` — Cluster C6. Orchestration events from theta-Cortex automation — Temporal workflow and saga activity. Emits no loop signa…
 - `SensorClusters.OperationalActions` — Cluster C7. Platform operational events — the sub-domain omitted from the activity_logs prose description in domains.yam…
-- `SensorClusters.UserSessions` — Cluster C8. Frontend session behaviour including onboarding progression and first-value outcomes, captured via FullStory…
+- `SensorClusters.UserSessions` — Cluster C8. Frontend session behaviour including onboarding progression and first-value outcomes, captured via web/app a…
 
 ### Workflows
 The primary product workflows fulfilling Madgicx 2.0 software services, bound by business value objectives. All 14 currently defined workflows belong to the CustomerX value stream. Three workflows (Tr…
@@ -1097,6 +1127,7 @@ The canonical catalogue of all Madgicx platform capabilities. Each term maps to 
 Platform capabilities responsible for sequencing, executing, and routing work across services, pipelines, and external APIs. Covers agent orchestration, durable workflow execution, API gateway, data i…
 
 - `PlatformCapabilities.Orchestration.AgentForge` — PLAT-CAP-01. Multi-step AI agent orchestration — sequencing, memory, and compound workflows. The runtime that executes θ…
+  > Depends on: `['PlatformCapabilities.AIIntelligence.LangfuseTracing']`
 - `PlatformCapabilities.Orchestration.TemporalOrchestration` — PLAT-CAP-02. Durable workflow execution — long-running, retryable, stateful process pipelines. Powers PRISM sagas (L0→L3…
 - `PlatformCapabilities.Orchestration.KongAPIGateway` — PLAT-CAP-03. API traffic management, authentication, and rate limiting between Madgicx services and external providers. …
 - `PlatformCapabilities.Orchestration.MCPTool` — PLAT-CAP-04. Model Context Protocol tool. Connects Claude to live Madgicx or third-party data at runtime during agent ex…
@@ -1105,6 +1136,7 @@ Platform capabilities responsible for sequencing, executing, and routing work ac
 - `PlatformCapabilities.Orchestration.DataFabric` — PLAT-CAP-07. Semantic integration layer wiring data sources to governed domain outputs. Implemented via DataHub as the m…
 - `PlatformCapabilities.Orchestration.CDC` — PLAT-CAP-08. Real-time row-level change streaming from operational databases via Debezium. Captures inserts, updates, an…
 - `PlatformCapabilities.Orchestration.ReverseETL` — PLAT-CAP-09. Syncs warehouse outputs back to operational tools — CRM, ad platforms, and support systems. Enables warehou…
+- `PlatformCapabilities.Orchestration.RedpandaSchemaRegistry` — PLAT-CAP-33. Event streaming schema registry for Redpanda — schema versioning and compatibility enforcement for Avro/Pro…
 
 #### AIIntelligence
 Platform capabilities delivering AI-powered intelligence to users and internal systems. Covers conversational AI, Claude skills, and the four ML model types (predictive, prescriptive, descriptive, dia…
@@ -1112,12 +1144,14 @@ Platform capabilities delivering AI-powered intelligence to users and internal s
 - `PlatformCapabilities.AIIntelligence.AICopilot` — PLAT-CAP-10. User-facing conversational AI — natural language query and recommendation. The CustomerX Chat with Data wor…
 - `PlatformCapabilities.AIIntelligence.ClaudeSkills` — PLAT-CAP-11. Structured prompt playbooks — documentation and structured output generation. Skills encode governance rule…
 - `PlatformCapabilities.AIIntelligence.PredictiveModels` — PLAT-CAP-12. Trained predictive and classification models. Covers fatigue scoring, churn prediction, bid optimisation, a…
+  > Depends on: `['PlatformCapabilities.DataStorage.FeatureStore']`
 - `PlatformCapabilities.AIIntelligence.PrescriptiveModels` — PLAT-CAP-13. Optimisation models that recommend or autonomously execute the best next action — budget reallocation, bid …
 - `PlatformCapabilities.AIIntelligence.DescriptiveModels` — PLAT-CAP-14. Summarise what has happened — aggregating performance history, spend patterns, and engagement trends into i…
 - `PlatformCapabilities.AIIntelligence.DiagnosticModels` — PLAT-CAP-15. Identify why something happened — root cause analysis, anomaly attribution, and correlation detection acros…
 - `PlatformCapabilities.AIIntelligence.LangfuseTracing` — PLAT-CAP-16. AI observability — traces, evaluations, latency, and quality monitoring per agent run. Every AgentForge exe…
 - `PlatformCapabilities.AIIntelligence.KnowledgeRetrieval` — PLAT-CAP-29. Retrieval-augmented generation over internal documentation, code, and governance content — chunking, embedd…
 - `PlatformCapabilities.AIIntelligence.AIEvaluation` — PLAT-CAP-30. Scoring, validation, and guardrail enforcement on AI outputs — offline evaluation of prompt and model chang…
+- `PlatformCapabilities.AIIntelligence.MLOps` — PLAT-CAP-32. Model lifecycle management for AI/ML models — versioning, deployment, monitoring, and retraining triggers. …
 
 #### DataStorage
 Platform capabilities defining how and where data is stored across the Madgicx stack. Covers the central data warehouse, subdomain data marts, ML feature store, and semantic layer. Each capability map…
@@ -1133,6 +1167,7 @@ Platform capabilities enforcing data governance, quality, and access control acr
 - `PlatformCapabilities.Governance.DataHubGovernance` — PLAT-CAP-21. Metadata catalogue, lineage, ownership, and policy enforcement. DataHub OSS 0.13.1 is the governance backbo…
 - `PlatformCapabilities.Governance.DataQualityEngine` — PLAT-CAP-22. Automated schema, freshness, and anomaly checks on pipeline outputs. Runs after each L2→L3 promotion step. …
 - `PlatformCapabilities.Governance.PolicyTagEnforcement` — PLAT-CAP-23. Runtime access control tied to DataHub policy tag classifications. Sensitivity and PII tags applied in Data…
+  > Depends on: `['PlatformCapabilities.Governance.DataHubGovernance']`
 - `PlatformCapabilities.Governance.AdminControlPlane` — PLAT-CAP-31. Operator surface for administering the platform itself — provisioning and revoking access, managing agent r…
 
 #### Serving
@@ -1278,6 +1313,14 @@ The CustomerX Feature Store — curated ML-ready feature sets serving low-latenc
 - `DataWarehouseArchitecture.CustomerXFeatureStore.CreativeFatigueFeatures` — Feature set: creative-level fatigue signals for the fatigue scoring model. Covers frequency progression, CTR decay rate …
 
 
+### NamingConventions
+Mandatory naming rules for all BigQuery datasets, GCS-backed BigLake tables, and BigQuery projects within the θCortex data fabric. These conventions govern the physical naming of all L1–L3 data assets…
+
+- `NamingConventions.DatasetNamingPattern` — The universal dataset naming pattern is <layer_prefix>_<domain>. The domain segment must be derived from the governed su…
+- `NamingConventions.LayerPrefixes` — Dataset-level prefix conventions by storage tier and processing stage. biglake_<prov>_<domain>_{staged|standardized|norm…
+- `NamingConventions.TableNamingPrefixes` — Standard table prefix conventions governing physical table naming within any warehouse dataset. fact_ — event-grain or t…
+- `NamingConventions.BQProjectConventions` — BigQuery project assignment by environment and data certification tier. madgicx-development — all development and stagin…
+
 
 ## Asset Registry
 
@@ -1289,14 +1332,14 @@ Real confirmed BigQuery tables in governed scope. L0 excluded by policy.
 
 **`activity-logs-staging.activity_log_events`**
 URN: `urn:li:dataset:(urn:li:dataPlatform:bigquery,madgicx-development.activity-logs-staging.activity_log_events,PROD)`
-Domain: `activity_logs__ad_provider_activity_logs` | Tier: L1_STANDARDIZED | Env: STAGE
+Domain: `activity_logs__ad_platform` | Tier: L1_STANDARDIZED | Env: STAGE
 L1 standardised activity log events from the Meta Ads API activity log endpoint. Records platform-side events including campaign status changes, budget modifications, audience updates, and API-reporte…
 Upstream: none (L1 lineage start)
 Glossary terms: `DataSources.MetaAdsAPI`, `PlatformCapabilities.Orchestration.Fetcher`, `PlatformCapabilities.Orchestration.TemporalOrchestration`, `ActivityLogs.RetentionTier`, `DataGovernance.IngestionHealth.DataFreshness`, `DataGovernance.IngestionHealth.APIRateLimit`
 
 **`activity-logs-production.activity_log_events`**
 URN: `urn:li:dataset:(urn:li:dataPlatform:bigquery,madgicx-development.activity-logs-production.activity_log_events,PROD)`
-Domain: `activity_logs__ad_provider_activity_logs` | Tier: L2_NORMALIZED | Env: PROD
+Domain: `activity_logs__ad_platform` | Tier: L2_NORMALIZED | Env: PROD
 L2 normalised activity log events from the Meta Ads API — the production source of truth for ad provider activity. Derived from activity-logs-staging.activity_log_events via the PRISM normalisation an…
 Upstream: `urn:li:dataset:(urn:li:dataPlatform:bigquery,madgicx-development.activity-logs-staging.activity_log_events,PROD)`
 Glossary terms: `DataSources.MetaAdsAPI`, `PlatformCapabilities.Orchestration.Fetcher`, `PlatformCapabilities.Orchestration.TemporalOrchestration`, `ActivityLogs.ActionExecution`, `ActivityLogs.RetentionTier`, `DataGovernance.IngestionHealth.DataFreshness`
@@ -1328,7 +1371,7 @@ Only these tags may be applied to assets in `assets.yaml`.
 
 **OwnershipAndEnvironment**
 - `owner_team__DEVX_DATA` — Owner: DevX Data team (devx-data). Responsible for data wrangling, pipeline reliability, schema mana…
-- `owner_team__CORE_UI_UX` — Owner: CORE UI/UX team (core-ui-ux). Covers Creative Library domain data, AI agent output datasets, …
+- `owner_team__CORE_UI_UX` — Owner: DevX Frontend team (devx-frontend). Covers Creative Library domain data, AI agent output data…
 - `owner_team__CUSTOMER_SUCCESS` — Owner: Marketing and Customer Success team (customer-success). Covers Customer Success domain includ…
 - `owner_team__FINANCE_HR` — Owner: Finance and HR team (finance-hr). Covers P&L, payroll, equity, and subscription revenue. All …
 - `owner_team__OPERATIONS` — Owner: Operations team (operations). Covers OKRs, SOPs, roadmaps, and execution tickets from ClickUp…
@@ -1385,4 +1428,24 @@ Only these tags may be applied to assets in `assets.yaml`.
 - `sensitivity__CONFIDENTIAL_OPERATIONAL` — Sensitivity: CONFIDENTIAL - OPERATIONAL (P1). Applied to client financial performance data and clien…
 - `sensitivity__INTERNAL_USE_ONLY` — Sensitivity: INTERNAL USE ONLY (P2). Applied to curated operational data for internal reporting and …
 - `sensitivity__PUBLIC` — Sensitivity: PUBLIC (P3 — least restricted). Applied to non-sensitive standard advertising metrics w…
+
+
+## Groups
+
+Teams defined in `data/groups/groups.yaml`. Each group owns data domains, canonical nodes, and platform assets.
+
+- **`devx-data`** (DevX Data Team) — owners: 4, members: 6 | Slack: #madgicx-data
+  Responsible for data wrangling, quality assurance, and sensemaking of data for consumers through Kong APIs and MCP Servers. Owns the Social Marketing,…
+- **`devx-frontend`** (DevX Frontend Team) — owners: 4, members: 6 | Slack: #madgicx-core
+  Responsible for delivering products to elevate the social marketing user experience. The group leverages AI agents and co-pilots, Claude tools, and Re…
+- **`devx-devops`** (DevX DevOps Team) — owners: 3, members: 2 | Slack: #madgicx-devops
+  Responsible for infrastructure provisioning, CI/CD pipeline management, and platform operations across the Madgicx engineering environment. Maintains …
+- **`customer-success`** (Marketing and Customer Success) — owners: 4, members: 5 | Slack: #org-weekly-alignment
+  Responsible for customer acquisition, onboarding, retention, and support across the Madgicx platform. Owns the Customer Success data domain including …
+- **`operations`** (Operations) — owners: 4, members: 6 | Slack: #madgicx-ops
+  Responsible for operational excellence, planning, and delivery governance. Owns the Operations data domain covering OKRs, roadmaps, SOPs, execution ti…
+- **`finance-hr`** (Finance and HR) — owners: 4, members: 5 | Slack: #madgicx-finance
+  Responsible for financial reporting, payroll, headcount, and human resources data governance. Owns the finance and HR sub-domains within the Finance &…
+- **`sec-gov`** (Security and Governance Council) — owners: 3, members: 3 | Slack: #madgicx-security
+  Cross-functional security and governance council responsible for security policy, compliance, incident response, and platform governance across all ni…
 
