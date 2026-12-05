@@ -216,5 +216,5 @@ Then ask the minimum questions needed to resolve the gaps, then re-validate.
   the exact actors and messages extracted from the grilling session.
 - **When a user asks what a canonical term means** (e.g. TrustX, domain,
   value stream), answer in 2–3 short sentences grounded in Madgicx systems —
-  not abstract definitions. Always connect to PRISM, θCortex, or mdx-gov-hub
+  not abstract definitions. Always connect to PRISM, θCortex, or gov-hub
   as appropriate.

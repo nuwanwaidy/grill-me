@@ -1,6 +1,6 @@
 # .github/workflows/canonical-sync.yml
 # ─────────────────────────────────────────────────────────────────────────────
-# Pulls the governance canonical from madgicx-governance-hub into this repo.
+# Pulls the governance canonical from gov-hub into this repo.
 #
 # Direction is deliberate. This repo READS gov-hub with a read-only deploy key,
 # then writes to ITSELF with the built-in GITHUB_TOKEN. No cross-repo write
@@ -13,7 +13,7 @@
 #
 # Required secret:
 #   GOV_HUB_DEPLOY_KEY — private half of a READ-ONLY deploy key registered on
-#                        Madgicx/madgicx-governance-hub
+#                        Madgicx/gov-hub
 #
 # Merging the PR this opens triggers publish-skill.yml, which rebuilds
 # dist/grill-me-engdocs.zip.
@@ -41,7 +41,7 @@ permissions:
   pull-requests: write
 
 env:
-  SOURCE_REPO: Madgicx/madgicx-governance-hub
+  SOURCE_REPO: Madgicx/gov-hub
   SOURCE_PATH: _context/governance-canonical.md
   TARGET_PATH: _context/governance-canonical.md
 
