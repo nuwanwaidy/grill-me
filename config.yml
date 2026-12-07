@@ -44,7 +44,7 @@
 #   supports_upload      prior_artefact | rating_table
 # =============================================================================
 
-version: "0.8"
+version: "0.9"
 context: "_context/governance-canonical.md"
 modes_root: "modes"  # SSOT — change here to rename the folder
 review_mode_prompt: true
