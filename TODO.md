@@ -7,7 +7,8 @@ Add mode `systematic-literature-review` at
 author to fix a **protocol**, then runs a web-wide search, screens and scores
 sources, and produces a review reported to **PRISMA 2020**. Four **review
 methods**: `mlr` (Garousi, Felderer & Mäntylä 2019), `slr` (Kitchenham &
-Charters 2007), `rapid` (Cartaxo et al. 2020), `mapping` (Petersen et al. 2015).
+Charters 2007), `rapid` (Cartaxo et al. 2020), `mapping` (Petersen, Feldt,
+Mujtaba & Mattsson 2008).
 Terms: `CONTEXT.md`. Decisions: `docs/adr/`.
 
 Branch `feat/investigations-literature-survey`, based on `v0.9-srs-pvr-arb`
@@ -30,7 +31,7 @@ conflicts resolve by taking main's copy (CI rebuilds).
 | D2 | **Review method** (`mlr`/`slr`/`rapid`/`mapping`) chosen at the protocol anchor; recorded in metadata + Handoff | Method is orthogonal to session style |
 | D3 | `review_modes: [guided, express]`; `express` keeps its SKILL.md meaning | Avoid overloading express as Rapid Review |
 | D4 | PRISMA 2020 is the reporting standard for every method, not a method | Conduct ≠ reporting |
-| D5 | Evidence rubric 0–3 (absent/implied/explicit/traceable), worst-of, blocking subset; SKILL.md 1–5 rule narrowed to rating scales | ADR-0001 |
+| D5 | Evidence rubric 0–3 (absent/implied/explicit/traceable) adapted from hve-core ISO 29148 gate (commit a4769a0); not from any review-method source; worst-of over statuses (RISK/CAUTION/COVERED; scores 2–3 both = COVERED); blocks on necessary/unambiguous/singular/verifiable when score < 2; SKILL.md 1–5 rule narrowed to rating scales; step 4 maps Garousi/Kitchenham criteria to 0–3 | ADR-0001 |
 | D6 | `rating_methods: []`; `supports_upload: [prior_artefact]` | Rubric is mode-defined, not a rating method |
 | D7 | Interview fixes the protocol, then Claude runs the web-wide search; no web → say so and stop after protocol | Never fabricate sources/counts |
 | D8 | MLR-specific checks are central OVRs (OVR-20..26), `applies_to: [systematic-literature-review]` | Config already has single-mode OVRs (OVR-08/10/11); mode-local tables drift |
@@ -52,11 +53,11 @@ conflicts resolve by taking main's copy (CI rebuilds).
 | Rule | Check | Methods |
 |---|---|---|
 | OVR-20 | Protocol recorded: PICOC, search strings, sources, inclusion/exclusion criteria, review method | all |
-| OVR-21 | PRISMA 2020 flow present; counts reconcile at every stage; academic vs grey split (mlr) | all |
-| OVR-22 | Every included source has a 0–3 rubric score (worst-of) and disposition | mlr, slr, rapid |
-| OVR-23 | Every `INS-NN` has adopt/adapt/reject + confidence (high/moderate/low/very low) | mlr, slr, rapid |
+| OVR-21 | PRISMA 2020 flow present (this mode's requirement; SIGSOFT standard classifies flow as Desirable, cites PRISMA 2009); counts reconcile at every stage; academic vs grey split (mlr) | all |
+| OVR-22 | Every included source has a 0–3 rubric score; worst-of over statuses (RISK/CAUTION/COVERED; scores 2–3 both = COVERED); blocking when score < 2 on necessary/unambiguous/singular/verifiable; disposition recorded | mlr, slr, rapid |
+| OVR-23 | Every `INS-NN` has adopt/adapt/reject + confidence (high/moderate/low/very low, adapted from GRADE-CERQual, which rates review findings; this mode applies the same levels to adoption verdicts) | mlr, slr, rapid |
 | OVR-24 | Classification scheme + map present; no adoption verdicts | mapping |
-| OVR-25 | ACM SIGSOFT "Systematic Reviews" essential-attributes self-check; rapid lists declared deviations | all |
+| OVR-25 | ACM SIGSOFT "Systematic Reviews" self-check on 8 Essential attributes (verified-references A7); rapid lists declared deviations | all |
 | OVR-26 | Every `SRC-NN` has a retrievable link/DOI; every PRISMA count traces to the search log | all |
 
 ---
@@ -91,7 +92,7 @@ S1 YAML parses · S2 `git diff <base> -- config.yml` is additive to existing ent
 
 ### Step 4 — MLR slice
 - **Files:** mode file; `config.yml`.
-- Anchors: **3 — Search & screening** (execute search, search log, PRISMA stages); **4 — Quality assessment** (0–3 rubric, worst-of, blocking subset; academic + grey criteria from step 2); **5 — Extraction & synthesis** (`INS-NN`); **6 — Adoption verdict** (evidence × Madgicx fit × adoption cost; confidence).
+- Anchors: **3 — Search & screening** (execute search, search log, PRISMA stages); **4 — Quality assessment** (0–3 rubric adapted from hve-core; mapping from Garousi grey-literature criteria and Kitchenham academic criteria onto 0–3; blocking subset per D5); **5 — Extraction & synthesis** (`INS-NN`); **6 — Adoption verdict** (evidence × Madgicx fit × adoption cost; confidence).
 - Output template: metadata (incl. review method, originating request), body sections, PRISMA flow (mermaid), Security Policy Reference (contextual), Handoff, Appendices A–D (B = `SRC-NN`, C = diagram scripts), Output Schema citing current OVR ids, tone.
 - Config: OVR-21/22/23/25/26; add mode to OVR-01/02/06/12 (+ budget line D11)/13/16/17/18.
 - **Done when:** S1–S6 pass; every citation in the mode file has a verified row.
@@ -108,7 +109,7 @@ S1 YAML parses · S2 `git diff <base> -- config.yml` is additive to existing ent
 
 ### Step 7 — SLR + rapid variants
 - **File:** mode file.
-- `slr`: peer-reviewed-only search and academic rubric. `rapid`: time box, reduced sources, no snowballing, single-pass screening, declared deviations, confidence ceiling.
+- `slr`: grey literature may supplement the search but is not a first-class evidence stream and is not systematically quality-assessed; academic quality rubric applies to included sources. `rapid`: time box, reduced sources; rapid keeps a written protocol per Cartaxo (2018, EASE); no snowballing, single-pass screening, and confidence ceiling are this mode's declared deviations, not attributed to Cartaxo.
 - **Done when:** both paths readable end to end; S1–S6 pass.
 
 ### Step 8 — Activate

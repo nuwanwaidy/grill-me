@@ -4,7 +4,7 @@ status: accepted
 
 # Evidence rubrics may define their own scale
 
-SKILL.md's "Scoring scales are always 1–5" is narrowed to scales the user is asked to rate (RICE, Wiegers, SSQS, …); a mode may define an **evidence rubric** — a scale applied to sources or artefacts, not posed to the user — with its own range. We need this because the literature-review mode scores source quality 0–3 (absent / implied / explicit / traceable, worst-of aggregation, per survey recommendation R4 and the hve-core ISO 29148 gate), where 0 = absent carries meaning a 1–5 scale cannot express.
+SKILL.md's "Scoring scales are always 1–5" is narrowed to scales the user is asked to rate (RICE, Wiegers, SSQS, …); a mode may define an **evidence rubric** — a scale applied to sources or artefacts, not posed to the user — with its own range. We need this because the literature-review mode scores source quality 0–3 (absent / implied / explicit / traceable), adapted from the hve-core ISO 29148 gate (commit a4769a0), per survey recommendation R4; not from any review-method source. Zero = absent carries meaning a 1–5 scale cannot express. Worst-of aggregation runs over statuses (RISK/CAUTION/COVERED; scores 2 and 3 both map to COVERED); a blocking characteristic (necessary, unambiguous, singular, verifiable) blocks the gate when it scores below 2.
 
 ## Considered Options
 

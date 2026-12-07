@@ -29,13 +29,13 @@ Which systematic-review approach is used: `mlr`, `slr`, `rapid` or `mapping`. Ch
 _Avoid_: review depth, review mode, review type
 
 **Multivocal Literature Review (MLR)**:
-The `mlr` review method — includes grey literature alongside peer-reviewed research, with quality assessment of each source.
+The `mlr` review method — grey literature is a first-class evidence stream assessed with Garousi's quality checklist, alongside peer-reviewed research.
 
 **SLR**:
-The `slr` review method — peer-reviewed sources only. Used narrowly for this method, not as the umbrella term.
+The `slr` review method — Kitchenham & Charters SLR; grey literature may supplement the search but is not a first-class evidence stream and is not systematically quality-assessed. Used narrowly for this method, not as the umbrella term.
 
 **Rapid Review**:
-The `rapid` review method — a time-boxed, reduced-protocol review for practitioner decisions.
+The `rapid` review method — a time-boxed review conducted to a written protocol with simplified procedures (Cartaxo 2018, EASE). Procedural shortcuts (no snowballing, single-pass screening, confidence ceiling) are this mode's declared deviations, stated in the protocol.
 _Avoid_: express review, quick review
 
 **Mapping study**:
@@ -51,7 +51,7 @@ The record of every search actually executed (query, source, date, hit count). E
 _Avoid_: search history
 
 **Grey literature**:
-Sources not peer-reviewed — practitioner books, company engineering blogs, white papers, standards, vendor documentation, talks.
+Sources not peer-reviewed — practitioner books, company engineering blogs, white papers, standards, vendor documentation, talks. Documents from standards bodies (ISO, IEEE, etc.) are classified as tier-1 grey literature under this mode — a local rule; Garousi's tiers do not list standards explicitly.
 _Avoid_: informal sources, blogs
 
 **PRISMA 2020**:

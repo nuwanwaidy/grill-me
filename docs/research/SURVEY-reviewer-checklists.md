@@ -10,6 +10,16 @@
 | Scope | Requirements standards, agile readiness gates, narrative decision instruments, architecture evaluation methods, operational readiness checklists |
 | Consumers | grill-me-engdocs Review mode design; ARB trigger design; SRS authoring standard |
 
+**Corrections (2026-12-07):** Applied following verification of references (see `docs/research/verified-references.md`).
+- §1.1 item 2: hve-core gate corrected — worst-of runs over statuses (RISK/CAUTION/COVERED; scores 2 and 3 both map to COVERED); blocking when score < 2 on a blocking characteristic.
+- §1.2 item 3: SAFe LBC MVP quote was inaccurate; replaced with actual source wording; source is third-party (Agility at Scale, byline Morné Wiggins), not official Scaled Agile Inc.
+- §1.4 header: ATAM report number CMU/SEI-2000-TR-004 added.
+- §1.4 item 3: "risk theme" flagged — term not found in CMU/SEI-2000-TR-004.
+- §1.4 item 4: "risk themes" removed — not verified in primary source.
+- §1.5: SRE Appendix E category headings corrected per sre.google.
+- §7 note: SEI primary (CMU/SEI-2000-TR-004) is fetchable; robots-disallowed claim removed.
+- §7 references 6, 9, 11: bibliographic details corrected (third-party attribution; author and date; report number).
+
 ---
 
 ## 0. Method and framing
@@ -54,8 +64,8 @@
 **ISO/IEC/IEEE 29148:2018.** Nine quality characteristics per requirement: necessary, appropriate, unambiguous, complete, singular, feasible, verifiable, correct, conforming.
 
 1. The standard itself does not define a gate. Implementations supply one.
-2. Microsoft's `hve-core` operationalisation is instructive: each characteristic is scored 0–3 (absent / implied / explicit / traceable), a requirement's status is the **worst** of its nine scores, and only four characteristics block — necessary, unambiguous, singular, verifiable. The other five are reported as findings but do not stop the gate.
-3. That design — graded scoring, worst-of aggregation, a small blocking subset — is directly reusable and is the model recommended in §6, R4.
+2. Microsoft's `hve-core` operationalisation is instructive: each characteristic is scored 0–3 (absent / implied / explicit / traceable), a requirement's row-level status is the worst status (RISK/CAUTION/COVERED) across its nine characteristic statuses, where scores 2 and 3 both map to COVERED. A score below 2 on any of four blocking characteristics — necessary, unambiguous, singular, verifiable — blocks the gate. The other five are reported as findings but do not stop the gate.
+3. That design — graded scoring, worst-of over statuses, a small blocking subset — is directly reusable and is the model recommended in §6, R4.
 
 ---
 
@@ -75,7 +85,7 @@
 
 1. Contents: epic hypothesis statement, business outcomes hypothesis, leading indicators, non-functional requirements, MVP, in/out-of-scope boundaries, background analysis, epic owner's recommendation. Target length one page.
 2. The hypothesis is framed as a **testable prediction, not a fixed requirement**. Its go/no-go is a portfolio Kanban gate with four outcomes: approve, return for more analysis, reject, or (post-approval) continue/pivot/cancel on leading-indicator trends.
-3. MVP is defined as "the smallest increment that produces enough learning to make a continue-or-pivot decision" — not a cut-down version of the full solution. This is the cleanest definition encountered and is worth adopting verbatim.
+3. MVP: source states "The MVP is the minimum scope to validate the hypothesis: not a scaled-down version of the full solution." [Source is agility-at-scale.com (byline Morné Wiggins), a third-party site; not official Scaled Agile Inc. — framework.scaledagile.com is login-walled.]
 4. Of everything surveyed, the Lean Business Case is the closest structural match to a typical platform initiative.
 
 ---
@@ -120,7 +130,7 @@
 
 ### 1.4 Family D — Architecture evaluation
 
-**ATAM (Kazman, Klein, Clements; SEI, 2000).** Nine steps across two sessions.
+**ATAM (Kazman, Klein, Clements; SEI, 2000; CMU/SEI-2000-TR-004).** Nine steps across two sessions.
 
 1. Steps: present the method; present business drivers; present the architecture; identify architectural approaches; generate the quality-attribute **utility tree**; analyse approaches; brainstorm and prioritise scenarios with stakeholders; re-analyse against the top-ranked scenarios; present results.
 2. The utility tree puts a quality-attribute requirement at the root, refinements beneath, and **scenarios at the leaves — each described by stimulus, expected response, and a measurement.** This is the same stimulus/response construct the SRS uses in §3.N (`SEQ-[ID]-NN`). The lineage is worth making explicit in the SRS standard.
@@ -128,8 +138,8 @@
    - **Sensitivity point** — an architecture feature that strongly affects how well a quality attribute is met.
    - **Tradeoff point** — a decision that compromises between conflicting quality-attribute responses.
    - **Risk / non-risk** — a decision that may be problematic / a decision that is sound.
-   - **Risk theme** — a group of related risks, tied back to a business driver.
-4. ATAM's output is not a pass/fail. It is risks, non-risks, sensitivity points, tradeoff points, and risk themes mapped to business drivers. An ARB outcome structured this way is far more actionable than an escalate/don't-escalate flag.
+   - **Risk theme** — a group of related risks, tied back to a business driver. [Not found in CMU/SEI-2000-TR-004 primary; check a secondary source before use.]
+4. ATAM's output is not a pass/fail. It is risks, non-risks, sensitivity points, and tradeoff points mapped to business drivers. An ARB outcome structured this way is far more actionable than an escalate/don't-escalate flag.
 
 **TOGAF Architecture Compliance Review.** A 12-step governance process with tailorable checklists.
 
@@ -147,7 +157,7 @@
 
 ### 1.5 Family E — Operational readiness
 
-**Google SRE Launch Coordination Checklist.** Categories: architecture; dependencies; capacity planning; failure modes; external dependencies; rollout planning; plus security, monitoring and alerting, automation and change control, and growth.
+**Google SRE Launch Coordination Checklist.** Categories: Architecture · Machines and datacenters · Volume estimates, capacity, and performance · System reliability and failover · Monitoring and server management · Security · Automation and manual tasks · Growth issues · External dependencies · Schedule and rollout planning.
 
 1. Representative items — "How do you detect when a backend dies, and what happens then?"; "Estimate traffic and bandwidth including the launch spike, six months out"; "What happens if a machine dies, a rack fails, a cluster goes offline?"; "How do you degrade gracefully and avoid overrunning third-party services?"
 2. This family applies *downstream* of the documents in scope here. It is included because the dependency and failure-mode questions are asked far earlier than launch in most organisations, and because it is the clearest statement of what "delivery readiness" means concretely.
@@ -251,13 +261,13 @@ Ranked by yield per unit of change.
 3. ISO/IEC/IEEE 29148:2018 — *Systems and software engineering — Life cycle processes — Requirements engineering*. [Standard sample](https://cdn.standards.iteh.ai/samples/72089/62bb2ea1ef8b4f33a80d984f826267c1/ISO-IEC-IEEE-29148-2018.pdf)
 4. Microsoft `hve-core` — *ISO 29148 quality gate* implementation. [GitHub](https://github.com/microsoft/hve-core/blob/main/.github/skills/project-planning/requirements-author/references/brd/iso-29148-quality-gate.md)
 5. Wake, B. *INVEST in Good Stories, and SMART Tasks* (2003). [xp123](https://xp123.com/invest-in-good-stories-and-smart-tasks/)
-6. *Lean Business Case: How to Evaluate and Prioritize Effectively* — SAFe portfolio Kanban and Epic Hypothesis Statement. [agility-at-scale](https://agility-at-scale.com/safe/lpm/lean-business-case/)
+6. *Lean Business Case: How to Evaluate and Prioritize Effectively* — SAFe portfolio Kanban and Epic Hypothesis Statement. [agility-at-scale.com](https://agility-at-scale.com/safe/lpm/lean-business-case/) (third-party site, byline Morné Wiggins; not official Scaled Agile Inc.)
 7. *The Amazon Working Backwards PR/FAQ Process*. [workingbackwards.com](https://workingbackwards.com/concepts/working-backwards-pr-faq-process/)
 8. Singer, R. *Shape Up*, Chapter 6 — *Write the Pitch* (Basecamp, 2019). [basecamp.com](https://basecamp.com/shapeup/1.5-chapter-06)
-9. *Design Docs at Google*. [industrialempathy.com](https://www.industrialempathy.com/posts/design-docs-at-google/)
+9. *Design Docs at Google* (Malte Ubl, 6 Jul 2020). [industrialempathy.com](https://www.industrialempathy.com/posts/design-docs-at-google/)
 10. Nygard, M. *Documenting Architecture Decisions* (2011). [Cognitect](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
-11. Kazman, R., Klein, M., Clements, P. *ATAM: Method for Architecture Evaluation* (SEI, 2000) — summarised via [CIO Wiki](https://cio-wiki.org/wiki/Architecture_Tradeoff_Analysis_Method_(ATAM)); primary [SEI report](https://www.sei.cmu.edu/documents/629/2000_005_001_13706.pdf)
+11. Kazman, R., Klein, M., Clements, P. *ATAM: Method for Architecture Evaluation* (SEI, 2000; CMU/SEI-2000-TR-004) — summarised via [CIO Wiki](https://cio-wiki.org/wiki/Architecture_Tradeoff_Analysis_Method_(ATAM)); primary [SEI report](https://www.sei.cmu.edu/documents/629/2000_005_001_13706.pdf) (accessible)
 12. The Open Group. *TOGAF — Architecture Compliance*. [Qualiware COE mirror](https://coe.qualiware.com/resources/togaf/9-1/part7-capabilityframework/architecture-compliance/); primary [pubs.opengroup.org](https://pubs.opengroup.org/architecture/togaf9-doc/m/chap42.html)
 13. Beyer, B. et al. *Site Reliability Engineering*, Appendix E — *Launch Coordination Checklist* (Google, 2016). [sre.google](https://sre.google/sre-book/launch-checklist/)
 
-**Note on sources 11 and 12:** the SEI and Open Group primary documents are robots-disallowed to automated fetch. Content was taken from the mirrors cited and should be spot-checked against the primaries before external publication.
+**Note on source 12:** The Open Group TOGAF primary (pubs.opengroup.org) redirects to a login page; content taken from the Qualiware COE mirror (TOGAF 9.1 Ch. 48) and should be spot-checked against the primary before external publication. The SEI primary (CMU/SEI-2000-TR-004) is accessible at the link above.
