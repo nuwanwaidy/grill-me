@@ -250,10 +250,11 @@ output_validation_rules:
 
   - id: OVR-26
     description: >
-      Every SRC-NN in Appendix B has a retrievable link or DOI verified before
-      inclusion; every PRISMA count at every stage traces to a corresponding
-      entry in the search log. A source without a retrievable link/DOI is
-      excluded from the review. Applies to all four methods.
+      Every SRC-NN in Appendix B has accessible full text opened before
+      inclusion; a link or DOI alone does not suffice. A record without
+      accessible full text is counted as "not retrieved" in PRISMA and
+      receives no SRC-NN; every PRISMA count at every stage traces to a
+      corresponding entry in the search log. Applies to all four methods.
     applies_to: [systematic-literature-review]
     methods: [mlr, slr, rapid, mapping]
 
