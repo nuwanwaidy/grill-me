@@ -48,6 +48,12 @@ conflicts resolve by taking main's copy (CI rebuilds).
 | D19 | Definition of done: MLR worked example + mapping demonstration both pass | Only real validation of the template |
 | D20 | Status `coming_soon` from first config commit; flips to `active` only in step 8 | Menu never points at a missing/partial mode |
 | D21 | Default review method by origin: a **spike** (≥ 2 weeks) defaults to `mlr`, with `slr`/`mapping` offered; a **tech-story approach check** (confirming an approach, days) defaults to `rapid`; standalone requests choose freely. Time box recorded in the protocol | Spikes are serious, multi-week work; approach checks are not (grill 2026-12-08) |
+| D22 | Grey rubric follows Garousi: criteria are scored, not gated; Methodology no longer blocks; 3rd-tier outlets are low-weight inclusions; Impact with no metrics = 1 (unknown). Academic blocking (Design, Conclusions) stays. Grey quality lowers confidence, not admission | Step 5 test: mlr collapsed to slr (2026-12-08) |
+| D23 | Author may override a blocking rule only with a written reason; source included and flagged; OVR-22 accepts flagged overrides | Test finding: override rules contradicted |
+| D24 | Known-item check at Anchor 2: author names 3–5 must-find sources; gaps widen search strings before screening | Test: search missed known instrument families |
+| D25 | Confidence rule: start high; −1 each for mostly RISK/CAUTION sources, single source, conflicting evidence, low Madgicx fit; rapid capped at moderate | Test: no evidence→confidence rule |
+| D26 | Time-boxed mlr allowed with declared limitations (e.g. snowballing stop rule unmet); spike origin stays mlr | Test: stop rule unmeetable in a time box |
+| D27 | Appendix E Review records (search log, screening log, per-criterion scores, extraction) — excluded from page budget | Test: template had no home for records |
 
 ### New OVR rules (all `applies_to: [systematic-literature-review]`)
 
@@ -55,7 +61,7 @@ conflicts resolve by taking main's copy (CI rebuilds).
 |---|---|---|
 | OVR-20 | Protocol recorded: PICOC, search strings, sources, inclusion/exclusion criteria, review method | all |
 | OVR-21 | PRISMA 2020 flow present (this mode's requirement; SIGSOFT standard classifies flow as Desirable, cites PRISMA 2009); counts reconcile at every stage; academic vs grey split (mlr) | all |
-| OVR-22 | Every included source has a 0–3 rubric score per criterion; worst-of over statuses (RISK/CAUTION/COVERED; scores 2–3 both = COVERED); blocking when score < 2 on the mode-defined blocking subset (Methodology for grey; Design and Conclusions for academic); disposition recorded | mlr, slr, rapid |
+| OVR-22 | Every assessed source has a 0–3 rubric score per criterion; worst-of over statuses (RISK/CAUTION/COVERED; scores 2–3 both = COVERED); academic sources block when Design or Conclusions < 2; grey sources have no blocking criteria (quality lowers confidence, D22); every blocking result is excluded or a flagged override with written reason (D23); disposition recorded | mlr, slr, rapid |
 | OVR-23 | Every `INS-NN` has adopt/adapt/reject + confidence (high/moderate/low/very low, adapted from GRADE-CERQual, which rates review findings; this mode applies the same levels to adoption verdicts) | mlr, slr, rapid |
 | OVR-24 | Classification scheme + map present; no adoption verdicts | mapping |
 | OVR-25 | ACM SIGSOFT "Systematic Reviews" self-check on 8 Essential attributes (verified-references A7); rapid lists declared deviations | all |
@@ -103,6 +109,15 @@ S1 YAML parses · S2 `git diff <base> -- config.yml` is additive to existing ent
 - Re-run the reviewer-checklists topic through the mode as `mlr`.
 - **Done when:** PRISMA counts reconcile; every source scored; verdict per instrument; OVR-20..23/25/26 pass; delta vs survey §6 noted.
 
+### Step 5b — Revise mode from step 5 test findings
+- **Input:** `## Mode test findings` in `docs/research/slr-reviewer-checklists-mlr-test1.md` (30 findings), decisions D22–D27.
+- **Files:** mode file; `config.yml` (OVR-22, OVR-12 wording only; additive/clarifying); `CONTEXT.md` if a term changes.
+- Apply D22–D27 and every wording finding (stale "later step" notes, artefact name pattern, hit-count convention, retrieval vs identification lookups, academic/grey basis, link vs full text, PRISMA other-methods boxes, §-reference typo, OVR-12 page counting).
+- **Done when:** every test finding is resolved or explicitly deferred with reason; S1–S6 pass.
+
+### Step 5 (re-run) — MLR worked example v2 [web]
+- Re-run with a known-item check covering the survey's instrument families so R3, R5, R6 are assessed. Keep test1 as the record of the first run.
+
 ### Step 6 — Mapping slice + demonstration [web]
 - **Files:** mode file (mapping anchor: classification scheme + map); `config.yml` (OVR-24); `docs/research/slr-<topic>-mapping.md`.
 - Short mapping run on a scoped topic (e.g. one family from the survey).
@@ -145,3 +160,4 @@ S1 YAML parses · S2 `git diff <base> -- config.yml` is additive to existing ent
 | ClickUp publishing / PVR for this mode | D12 |
 | Automated UG runner | Parked per tests/README.md |
 | Governance trigger map rows for research artefacts | Seed is upstream (playbook repo); synced 2026-06-06 |
+| Rename `BusinessGoals` → `BusinessObjective` across config.yml, SKILL.md and all modes | gov-hub canon v0.5 renamed it; plan as a separate feature after this one, alongside the canonical sync (user, 2026-12-08) |

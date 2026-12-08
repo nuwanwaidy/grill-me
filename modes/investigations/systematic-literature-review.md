@@ -10,20 +10,18 @@ If found: extract the fields and pre-populate matching anchors. Only grill on
 what is missing or needs elaboration. Tell the user which fields were pre-loaded.
 
 **Web-access check:**
-This mode needs web search to execute the search phase (Anchors 3–6, defined in
-later steps). Before the first anchor:
-1. Confirm whether web search is available in this session.
-2. If not available: say so plainly. Complete the protocol interview (Opening,
-   Anchors 1 and 2) only, then stop. Do not begin the search phase without web
-   access.
-3. Never fabricate sources, counts, or scores regardless of web-access status.
+This mode needs web search to execute the search phase (Anchors 3–6). Before the first anchor:
+1. Confirm whether web search is available in this session, including academic API access (OpenAlex, arXiv, Semantic Scholar). Note any rate limits, paywalls, or access constraints.
+2. If no web search is available: say so plainly. Complete the protocol interview (Opening, Anchors 1 and 2) only, then stop. Do not begin the search phase without web access.
+3. Pre-protocol availability probes (testing whether a source or API is reachable) are allowed before the protocol is fixed. Log each probe in the search log with purpose `probe`; probe rows are excluded from PRISMA counts.
+4. Never fabricate sources, counts, or scores regardless of web-access status.
 
 **Evidence rubric scale (ADR-0001):**
 Source quality scoring uses a 0–3 rubric (0 absent / 1 implied / 2 explicit /
 3 traceable), adapted from the hve-core ISO 29148 quality gate. This is an
 evidence rubric applied by the reviewer — not a rating scale asked of the user —
 and is not bound by the 1–5 convention. The rubric is defined in full at
-Anchor 4 — Quality Assessment (defined in a later step).
+Anchor 4 — Quality Assessment.
 
 ---
 
@@ -60,7 +58,7 @@ diagram that every review method's output follows. PRISMA 2020 is a reporting
 standard, not a review method.
 
 **ID prefixes:**
-- `SRC-NN` — sources included in the review (Appendix B in the output)
+- `SRC-NN` — sources assessed at full-text eligibility (Appendix B in the output)
 - `INS-NN` — instruments, tools, or techniques extracted for adoption consideration
 
 **What this mode is NOT:**
@@ -81,8 +79,8 @@ Assess each answer mentally:
 **Two phases:**
 1. **Protocol interview** (Opening, Anchors 1–2): fixes the protocol. The protocol
    must be agreed and recorded before any search runs.
-2. **Search and beyond** (Anchors 3–6, defined in later steps): Claude executes
-   the search, screens, scores, extracts, and synthesises.
+2. **Search and beyond** (Anchors 3–6): Claude executes the search, screens,
+   scores, extracts, and synthesises.
 
 The phases are sequential. Do not begin the search while the protocol is open.
 
@@ -98,8 +96,7 @@ After the answer:
 1. Record the originating request link or ID verbatim — do not normalise or
    paraphrase (D16).
 2. Name the most likely `BusinessGoals.*` term(s) from the governance canonical
-   that this research serves (UG-01 — grounding applies even though OVR-01 is
-   extended to this mode in a later step).
+   that this research serves (UG-01; OVR-01 applies to this mode).
 3. Ask for the Workflow ID: *"Which Workflow ID from the canonical does this
    research belong to?"*
 
@@ -170,6 +167,15 @@ search string is constructed from the keywords.
 Record the time box in the protocol. For `rapid` it is mandatory; for `mlr` and
 `slr` record the planned duration.
 
+**Time-boxed `mlr` (D26):**
+An `mlr` review run within a time box shorter than ≥ 2 weeks keeps the `mlr`
+method — spike origin is not changed by time constraints. Declare the limitations
+in the protocol:
+- Databases not searched.
+- Snowballing truncated (record iteration count reached; Wohlin stop rule not met).
+- Effort caps applied (top-N per string).
+These limitations move into §7 Limitations in the output.
+
 **Sources:**
 
 For `mlr`:
@@ -181,7 +187,7 @@ For `mlr`:
      explicitly.
    - Tier 2 (moderate credibility): annual reports, news articles, presentations,
      videos, Q&A sites, wiki articles.
-   - Tier 3 (low credibility): blogs, emails, tweets.
+   - Tier 3 (low credibility): blogs, personal sites, emails, tweets.
 3. Snowballing per Wohlin (2014):
    - Start set formed from initial database search results.
    - Backward snowballing: scan reference lists of included papers.
@@ -225,6 +231,14 @@ Cartaxo et al.:
 3. Confidence ceiling — high confidence is not achievable with simplified
    procedures; stated explicitly as a limitation in the output.
 
+**Known-item check (D24):**
+Before search strings are finalised:
+1. Ask the author to name 3–5 sources they already know should appear — from
+   prior work, an upstream artefact, or domain knowledge.
+2. After the first search pass, check whether each named source was retrieved.
+3. Any named source not retrieved: widen the search strings or add sources to
+   the protocol before screening begins. Record the check outcome in the protocol.
+
 **Drill-in triggers:**
 
 | If they say... | Ask... |
@@ -256,11 +270,18 @@ For each search:
 1. Run the query exactly as recorded in the protocol.
 2. Log it immediately in the **search log** (one row per search):
 
-| Query | Source | Date (YYYY-MM-DD) | Hit count |
-|---|---|---|---|
-| [query string] | [database / site] | [date] | [n] |
+| Purpose | Query | Source | Date (YYYY-MM-DD) | Hits reported | Records taken |
+|---|---|---|---|---|---|
+| [identification / snowballing / retrieval / probe] | [query string] | [database / site] | [date] | [n or "not reported by tool"] | [n] |
 
-3. Never add sources not in the protocol without returning to Anchor 2.
+**Search log conventions:**
+- **Purpose** values: `identification` (new records entering PRISMA) · `snowballing` (citation iteration, see §3.5) · `retrieval` (locating full text of a known record — not an identification search) · `probe` (pre-protocol availability test — excluded from PRISMA counts).
+- **Hits reported**: use "not reported by tool" when the search tool does not give a total count. For effort-bounded stops (Garousi Guideline 8), note the reported total and the cap in a brief note.
+- **Records taken**: the number of records that entered PRISMA from this search after any cap.
+
+3. Never add identification sources not in the protocol without returning to
+   Anchor 2. Retrieval hosts (publisher sites, repositories, preprint servers)
+   used only to locate full text of a known record are outside this rule.
 
 ### 3.2 Deduplicate
 
@@ -271,6 +292,19 @@ Remove duplicate records before screening.
 
 ### 3.3 Screen
 
+**Academic vs grey classification:** The academic / grey split is by **source
+type**, not by search channel. Classification:
+- Academic: peer-reviewed journal articles and conference papers. Preprints
+  (arXiv, OSF) of such papers count as academic — a local rule.
+- Grey: books, theses, government reports, white papers (tier 1, per Garousi
+  Table 7); technical reports (grey per Kitchenham §6.1.1; tier 1 — local
+  rule); standards (tier 1 — local rule, Garousi's tiers do not list
+  standards); company and organisation
+  wikis and docs (tier 2), Q&A sites (tier 2), news articles and presentations
+  (tier 2), blogs and personal sites (tier 3).
+A database (OpenAlex, arXiv) may return sources from either category; classify
+by type, not by which database returned them.
+
 **Screen 1 — Title and abstract:**
 - Apply inclusion/exclusion criteria from the protocol.
 - Record a reason for each exclusion (feeds PRISMA Screening stage).
@@ -280,14 +314,18 @@ Remove duplicate records before screening.
 - For sources passing screen 1, retrieve the full text.
 - Apply eligibility assessment against criteria.
 - Record reason for each exclusion (feeds PRISMA Eligibility stage).
-- Sources without a retrievable link/DOI are excluded and recorded as "not
-  retrieved".
+- Sources with no accessible full text are recorded as "not retrieved" in PRISMA
+  and excluded from inclusion. A source that has a link or DOI but cannot be
+  fetched (paywall, bot challenge, timeout) is also "not retrieved" — a link or
+  DOI alone does not substitute for accessible text.
 - Never fabricate a source. A citation with no accessible text is excluded.
 
 ### 3.4 PRISMA 2020 flow — Identification, Screening, Included (A6)
 
 Counts at every stage must reconcile with the search log. For `mlr`: split
 academic and grey-literature records at Identification and at Included.
+Classify by source type (see §3.3), not by which database or route returned
+the record.
 
 Present the PRISMA flow as a filled mermaid block in Appendix C. Paste counts
 into the body (§3 of the output template).
@@ -299,10 +337,14 @@ Apply after the initial search is complete and included studies are confirmed.
 1. **Backward snowballing:** scan reference lists of included studies. Screen
    found papers on title, venue, authors, then citing context, then abstract.
 2. **Forward snowballing:** find papers citing included studies (via Google
-   Scholar or equivalent). Screen on Scholar info, then abstract, then full text.
-3. Each iteration is logged separately in the search log.
+   Scholar; OpenAlex `cites:` or Semantic Scholar `references` are acceptable
+   API alternatives). Screen on tool info, then abstract, then full text.
+3. Each iteration is logged separately in the search log with purpose =
+   `snowballing`.
 4. Stop rule (Wohlin 2014, §3.3): "Once no new papers are found in the
    iterations using both backward and forward snowballing, the loop is ended."
+   When a time box prevents reaching the stop rule, record the iteration count
+   reached and declare truncated snowballing as a limitation in §7.
 5. Each new paper identified in snowballing re-enters PRISMA at Identification.
 
 For `slr`: snowballing per Wohlin 2014 (optional; record if used).
@@ -319,13 +361,13 @@ For `mapping`: snowballing per Wohlin 2014.
 | MLR grey-literature count is missing | "Report the grey-literature hits separately; MLR tracks academic and grey streams throughout PRISMA." |
 
 **Satisfied when (OVR-21, OVR-26):**
-1. Search log is complete — every query, source, date, and hit count recorded.
+1. Search log is complete — every query, source, date, hits reported, and records taken logged.
 2. Deduplication count recorded.
 3. Screen 1 and screen 2 decisions recorded with reasons.
 4. PRISMA 2020 flow counts reconcile at every stage.
 5. For `mlr`: academic vs grey split shown at Identification and Included.
 6. Author has confirmed or overridden all screening decisions.
-7. Snowballing complete (mlr) or declared as not applicable (rapid).
+7. Snowballing complete (mlr/slr/mapping), declared as truncated with iteration count (mlr, time-boxed), or not applicable (rapid).
 
 ---
 
@@ -354,10 +396,10 @@ Provide a brief justification for each proposed score.
 
 ### 4.2 Criterion mapping
 
-This mapping is the mode's adaptation. Garousi's original uses a 20-question
-additive 0–1 checklist; Kitchenham's uses grouping-level questions. Neither
-uses a 0–3 worst-of scale. The 0–3 scale and worst-of aggregation come from
-hve-core (A9).
+This mapping is the mode's adaptation of hve-core/Garousi. Garousi's original
+uses a 20-question additive 0–1 checklist; Kitchenham's uses grouping-level
+questions. Neither uses a 0–3 worst-of scale. The 0–3 scale and worst-of
+aggregation come from hve-core (A9).
 
 **Grey literature — Garousi Table 7 criteria (A1, verbatim criterion names):**
 
@@ -369,8 +411,18 @@ hve-core (A9).
 | Date | No date | Date inferable from context (e.g. URL) | Date clearly stated | Date in a versioned or archived source |
 | Position w.r.t. related sources | No related sources cited | Related work mentioned in passing | Key related sources cited | Linked to both grey and formal related sources |
 | Novelty | Repeats others with no addition | Slight addition to existing position | Enriches or refutes a current position | Original finding or claim clearly distinct from prior work |
-| Impact | No impact metrics available | Low signals only (e.g. page views) | Measurable impact (citations, backlinks) | Aggregated impact metrics available and reported |
-| Outlet type | 3rd tier: blogs, emails, tweets | 2nd tier: news articles, presentations, wiki | 1st tier: books, theses, gov reports, white papers, standards | Academic peer-reviewed venue |
+| Impact | Impact metrics available and negligible (near-zero citations, no shares) | No impact metrics obtainable (unknown) | Measurable impact signals available (e.g. citations, backlinks) | Aggregated impact metrics (citations, alt-metrics, shares) reported |
+| Outlet type | Tier 3: blogs, personal sites, emails, tweets | Tier 2: news articles, presentations, wiki articles, Q&A sites | Tier 1: books, theses, government reports, white papers, standards | (not applicable — grey sources do not reach academic tier; maximum score is 2) |
+
+**Notes on the grey rubric:**
+- When no impact metrics can be obtained for a grey source, score Impact 1
+  (unknown), not 0. Score 0 is reserved for sources where metrics are
+  obtainable but negligible.
+- Grey sources cannot score 3 on Outlet type; tier 1 is the highest reachable
+  score (2).
+- Grey-source rubric status (worst-of) informs verdict confidence (Anchor 6) —
+  it does not gate admission to the review. Grey quality lowers confidence,
+  not admission.
 
 **Academic literature — Kitchenham & Charters groupings (A2, §6.3.2):**
 
@@ -398,37 +450,46 @@ For each source:
 
 ### 4.4 Blocking subset
 
-The following criteria block a source from inclusion when scored < 2.
-This is the mode's adaptation — not from hve-core or Garousi/Kitchenham directly.
+The following criteria block an **academic** source from inclusion when scored
+< 2. This is the mode's adaptation — not from hve-core or Garousi/Kitchenham
+directly.
 
 | Criterion | Applies to | Rule |
 |---|---|---|
-| Methodology | grey | Blocks when score < 2 (no stated aim or method) |
 | Design | academic | Blocks when score < 2 (no stated study design) |
 | Conclusions | academic | Blocks when score < 2 (conclusions do not follow from data) |
 
-Additionally: **Outlet type score 0** (3rd tier: blogs, emails, tweets) is an
-unconditional exclusion. Apply at screening (Anchor 3), not at quality
-assessment. Sources that reach quality assessment after passing inclusion
-criteria are, by definition, not 3rd-tier.
+**Grey sources have no blocking criteria.** Grey quality scores (including
+Methodology) inform verdict confidence (Anchor 6); they do not gate admission.
+A grey source that passes the protocol's inclusion/exclusion criteria is
+included, regardless of its rubric status.
 
-Record disposition for every source: **included** (passed blocking and author
-confirms) or **excluded** (blocking criterion triggered or author overrides
-to exclude), with reason.
+**Author override (D23):**
+An author may override a blocking result for an academic source by providing a
+written reason. The source is included and flagged `override` in the
+disposition. OVR-22 is satisfied when every academic blocking result is either
+excluded or a flagged override with a written reason.
+
+Record disposition for every assessed source:
+- **included** — passed blocking criteria (or no blocking applies)
+- **included — override** — blocking criterion triggered; author included with written reason
+- **excluded** — blocking criterion triggered and not overridden
 
 **Drill-in triggers:**
 
 | If they say... | Ask... |
 |---|---|
-| A grey source has no stated aim | "Score Methodology 0 — that blocks it. Does the author want to override? If so, state the reason in the disposition." |
-| All sources score COVERED | "Walk the Methodology criterion for the grey sources and Design for the academic ones — are those genuinely explicit, or are they implied?" |
+| A grey source has no stated aim | "Score Methodology 1 (implied) if the aim is inferable, 0 if absent. This affects confidence but does not block inclusion." |
+| An academic source is blocked and author wants to include | "State the written reason. The source is flagged `override` in the disposition." |
+| All sources score COVERED | "Walk the Design criterion for the academic sources — is the study design genuinely stated, or is it implied?" |
 | Author disagrees with a proposed score | "State the reason; I'll update the rubric entry. The author's confirmation is recorded in the disposition." |
 
 **Satisfied when (OVR-22):**
-1. Every included source has a 0–3 score per applicable criterion.
+1. Every assessed source has a 0–3 score per applicable criterion.
 2. Source-level status is computed (worst-of).
-3. Blocking sources are excluded and disposition is recorded.
-4. Author has confirmed or overridden all proposed scores.
+3. Every academic blocking result is either excluded or a flagged override with a written reason.
+4. Disposition recorded for every assessed source.
+5. Author has confirmed or overridden all proposed scores.
 
 ---
 
@@ -519,6 +580,23 @@ to adoption verdicts — a declared adaptation.
 | **Low** | "It is possible …" | Limited or mixed evidence; significant uncertainty |
 | **Very low** | "It is not clear whether …" | Very limited evidence; verdict is provisional |
 
+**Confidence scoring rule (D25):**
+Start at **high**. Apply each of the following independently; floor at
+**very low**:
+
+| Deduction trigger | Reduction |
+|---|---|
+| Majority of supporting sources have RISK or CAUTION rubric status | −1 level |
+| A single source supports the verdict | −1 level |
+| Evidence is conflicting across supporting sources | −1 level |
+| Low Madgicx fit (see fit criteria below) | −1 level |
+
+**Madgicx fit criteria:** Fit is **high** when the instrument directly serves a
+named `BusinessGoals.*` term or Workflow ID and there is a consuming mode or
+OVR that would implement it. Fit is **low** when the connection to a
+BusinessGoals term is indirect, the consuming mode is undefined, or
+implementation would require a new governance artefact.
+
 **Rapid confidence ceiling:** `rapid` verdicts are capped at **moderate**
 confidence. High confidence is not achievable with simplified procedures.
 This is a declared deviation of this mode — not attributed to Cartaxo et al.
@@ -561,7 +639,8 @@ Once all applicable anchors are satisfied, say:
 > adjust."*
 
 Produce the document below as a `.md` artefact named
-`slr-[topic-slug]-[method]-v[N].md`.
+`slr-<topic>-<method>.md` (e.g. `slr-reviewer-checklists-mlr.md`). Add a
+`-v<N>` suffix only when the author chooses to version the file manually.
 
 ---
 
@@ -621,8 +700,8 @@ Produce the document below as a `.md` artefact named
 
 ## 3. PRISMA 2020 Flow
 
-PRISMA 2020 (Page et al. 2021, A6). Counts come from the search log. See
-Appendix C for the mermaid script.
+PRISMA 2020 (Page et al. 2021, A6). Counts come from the search log (Appendix E.1).
+See Appendix C for the mermaid script.
 
 ```mermaid
 flowchart TD
@@ -637,7 +716,7 @@ flowchart TD
     H["Reports excluded\nReason 1 n=\nReason 2 n="]
   end
   subgraph OTHER ["Via other methods (grey / snowballing)"]
-    P["Records from other sources\nWebsites n= · Citation searching n="]
+    P["Records from other sources\nWebsites n= · Citation searching n=\nDuplicates removed n= · Excluded at title screen n="]
     Q["Reports sought n="]
     R["Reports not retrieved n="]
     S["Reports assessed n="]
@@ -655,9 +734,11 @@ flowchart TD
   S --> incl
 ```
 
-*Replace every `n=` placeholder with the count from the search log.*
+*Replace every `n=` placeholder with the count from the search log (Appendix E.1).*
 *For `mlr`: add academic and grey-literature subtotals at Identification and Included.*
 *The OTHER subgraph is omitted for `slr` if no other-method sources were used.*
+*Declared PRISMA extension: dedup and title-screen counts added to box P — the*
+*standard template has no "Records screened" box in the other-methods column.*
 
 ---
 
@@ -667,7 +748,7 @@ flowchart TD
 
 | SRC-NN | Title (short) | Type | Rubric status | Disposition |
 |---|---|---|---|---|
-| SRC-01 | | academic / grey (tier) | RISK / CAUTION / COVERED | included / excluded — reason |
+| SRC-01 | | academic / grey (tier) | RISK / CAUTION / COVERED | included / included — override / excluded — reason |
 
 ---
 
@@ -682,7 +763,7 @@ agreements, disagreements, and gaps explicitly.]
 
 ## 6. Adoption Verdicts
 
-*(Omit for `mapping`. See §6 Limitations for rapid confidence ceiling.)*
+*(Omit for `mapping`. See §7 Limitations for rapid confidence ceiling.)*
 
 | INS-NN | Instrument / approach | Verdict | Confidence | Rationale | SRC refs |
 |---|---|---|---|---|---|
@@ -742,10 +823,10 @@ control, or adversarial ML). If no security surface:
 
 | Term | Definition |
 |---|---|
-| `SRC-NN` | Source identifier — assigned on inclusion in the review |
+| `SRC-NN` | Source identifier. Assigned at full-text eligibility assessment; every assessed report receives one. Only included sources are cited in synthesis. Disposition is recorded in Appendix B for every assessed source |
 | `INS-NN` | Instrument or approach identifier — assigned on extraction |
 | PICOC | Population · Intervention · Comparison · Outcome · Context — framing structure for research questions (Kitchenham & Charters 2007, A2, §5.3; attributed to Petticrew & Roberts) |
-| Search log | Record of every search actually executed: query, source, date, hit count |
+| Search log | Record of every search actually executed: purpose, query, source, date, hits reported, records taken. Full records in Appendix E.1 |
 | Grey literature | Sources not peer-reviewed: practitioner books, company engineering blogs, white papers, standards, vendor documentation, talks. Documents from standards bodies (ISO, IEEE, etc.) are classified as tier-1 grey literature — a local rule; Garousi's tiers do not list standards explicitly |
 | PRISMA 2020 | Reporting standard (checklist + flow diagram) every review method follows. Page et al. (2021), DOI 10.1136/bmj.n71 |
 
@@ -755,7 +836,7 @@ control, or adversarial ML). If no security surface:
 
 | SRC-NN | Full reference | Link / DOI | Type | Tier (grey) | Rubric status | Disposition |
 |---|---|---|---|---|---|---|
-| SRC-01 | | | academic / grey | 1 / 2 / 3 / N/A | COVERED / CAUTION / RISK | included / excluded — reason |
+| SRC-01 | | | academic / grey | 1 / 2 / 3 / N/A | COVERED / CAUTION / RISK | included / included — override / excluded — reason |
 
 ---
 
@@ -763,45 +844,52 @@ control, or adversarial ML). If no security surface:
 
 ### PRISMA 2020 Flow
 
-*(Copy the filled mermaid from §3 here for archival. Update counts if §3 is revised.)*
-
-```mermaid
-flowchart TD
-  %% Replace every n= with the count from the search log.
-  subgraph DB ["Via databases and registers"]
-    A["Records identified\nDatabases n= · Registers n="]
-    B["Records removed before screening\nDuplicates n= · Other n="]
-    C["Records screened n="]
-    D["Records excluded n="]
-    E["Reports sought for retrieval n="]
-    F["Reports not retrieved n="]
-    G["Reports assessed for eligibility n="]
-    H["Reports excluded\nReason 1 n=\nReason 2 n="]
-  end
-  subgraph OTHER ["Via other methods"]
-    P["Records from other sources\nWebsites n= · Citation searching n="]
-    Q["Reports sought n="]
-    R["Reports not retrieved n="]
-    S["Reports assessed n="]
-    T["Reports excluded n="]
-  end
-  A --> B --> C
-  C --> D
-  C --> E
-  E --> F
-  E --> G
-  G --> H
-  G --> incl["Studies included n=\nReports n="]
-  P --> Q --> R
-  Q --> S --> T
-  S --> incl
-```
+Copy the filled mermaid from §3 here verbatim, for archival. If §3 is revised,
+update both.
 
 ---
 
 ## Appendix D — TODO List
 
 None. *(List any open items as a numbered list when present.)*
+
+---
+
+## Appendix E — Review Records
+
+Excluded from the page budget (OVR-12). Applies to methods that use OVR-22
+(mlr, slr, rapid).
+
+### E.1 Search log
+
+| Purpose | Query | Source | Date | Hits reported | Records taken |
+|---|---|---|---|---|---|
+| [identification / snowballing / retrieval / probe] | | | YYYY-MM-DD | | |
+
+Purpose values: `identification` (new records entering PRISMA) · `snowballing`
+(citation iteration) · `retrieval` (full-text lookup for a known record) ·
+`probe` (pre-protocol availability test, excluded from PRISMA counts).
+
+Hits reported: use "not reported by tool" when the search tool gives no total
+count. Record effort caps (e.g. "top 25 of 164 reported hits") in a note.
+
+### E.2 Screening log
+
+Record each screening decision: title-screen exclusions and full-text exclusions
+with exclusion criterion and reason per record. Deduplication decisions also
+logged here.
+
+### E.3 Per-criterion rubric scores
+
+One block per assessed source (SRC-NN). Grey: 8 criteria (Garousi Table 7, A1).
+Academic: 4 criteria (Kitchenham groupings, A2). Include justification for any
+blocking criterion (Design or Conclusions < 2 for academic) and for any
+override.
+
+### E.4 Extraction records
+
+One record per included source: SRC-NN, source type, key findings related to
+PICOC, instruments identified (INS-NN), limitations noted by the source.
 
 ---
 
@@ -815,18 +903,18 @@ gap before finalising.
 | 1 | OVR-01 | ≥1 `BusinessGoals.*` term named | Yes |
 | 2 | OVR-02 | ≥1 Workflow ID named | Yes |
 | 3 | OVR-06 | Handoff block present, all fields populated | Yes |
-| 4 | OVR-12 | Body within page budget: mlr/slr ≤ 8 · rapid ≤ 4 · mapping ≤ 5 pages; Appendices B and C excluded from count | Yes |
-| 5 | OVR-13 | Grilled review pass offered before finalising | Yes |
-| 6 | OVR-16 | Appendices A B C D present and in order; none omitted — "None" stated explicitly when empty | Yes |
+| 4 | OVR-12 | Body (Metadata through Handoff) + Appendices A and D + diagrams (1 page each) within budget: mlr/slr ≤ 8 · rapid ≤ 4 · mapping ≤ 5 pages; Appendices B, C and E excluded from count | Yes |
+| 5 | OVR-13 | Grilled review pass offered before finalising. For worked examples without a live author: record as offered to and accepted/declined by the author proxy | Yes |
+| 6 | OVR-16 | Appendices A B C D present and in order; none omitted — "None" stated explicitly when empty; Appendix E (review records) also present for this mode | Yes |
 | 7 | OVR-17 | Every claim cites a `SRC-NN`; every `SRC-NN` has a row in Appendix B | Yes |
 | 8 | OVR-18 | Short sentences; numbered lists; no prose paragraph > 4 lines outside rationale | Yes |
 | 9 | OVR-20 | Protocol recorded: PICOC, search strings, sources, inclusion/exclusion criteria, review method | Yes |
 | 10 | OVR-21 | PRISMA 2020 flow present with counts at every stage; for mlr: academic vs grey split | Yes |
-| 11 | OVR-22 | Every included source scored 0–3 per criterion; source status computed (worst-of); blocking sources excluded; disposition recorded | mlr / slr / rapid |
+| 11 | OVR-22 | Every assessed source scored 0–3 per criterion; source status computed (worst-of); every academic blocking result excluded or override recorded with reason; disposition recorded for every assessed source | mlr / slr / rapid |
 | 12 | OVR-23 | Every `INS-NN` has adopt/adapt/reject + confidence; rapid verdicts capped at moderate | mlr / slr / rapid |
-| 13 | OVR-24 | Classification scheme + map present; no adoption verdicts | mapping — added in step 6 |
+| 13 | OVR-24 | Classification scheme + map present; no adoption verdicts | mapping — defined in step 6 |
 | 14 | OVR-25 | ACM SIGSOFT 8 Essential attributes self-check complete; rapid lists declared deviations | Yes |
-| 15 | OVR-26 | Every `SRC-NN` has a retrievable link/DOI; every PRISMA count traces to the search log | Yes |
+| 15 | OVR-26 | Every `SRC-NN` has a retrievable link or DOI; every PRISMA count traces to the search log. A source with no accessible full text is recorded as "not retrieved" and receives no SRC-NN | Yes |
 
 **ACM SIGSOFT "Systematic Reviews" self-check — 8 Essential attributes (A7,
 verbatim from Ralph et al. 2021):**

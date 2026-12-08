@@ -128,9 +128,9 @@ output_validation_rules:
         default-investigation ≤ 5 pages
         default-release-note  ≤ 3 page
         default-white-paper   ≤ 5 pages
-        systematic-literature-review (mlr/slr) ≤ 8 pages  body only; Appendices B and C excluded from count
-        systematic-literature-review (rapid)   ≤ 4 pages  body only; Appendices B and C excluded from count
-        systematic-literature-review (mapping) ≤ 5 pages  body only; Appendices B and C excluded from count
+        systematic-literature-review (mlr/slr) ≤ 8 pages  body (Metadata through Handoff) + Appendices A and D; diagrams = 1 page each; Appendices B, C and E excluded from count
+        systematic-literature-review (rapid)   ≤ 4 pages  body (Metadata through Handoff) + Appendices A and D; diagrams = 1 page each; Appendices B, C and E excluded from count
+        systematic-literature-review (mapping) ≤ 5 pages  body (Metadata through Handoff) + Appendices A and D; diagrams = 1 page each; Appendices B, C and E excluded from count
       If the draft exceeds the budget: tighten prose, move detail to appendix,
       or split into multiple artefacts. Do NOT exceed the limit silently.
     applies_to: [default-brief, default-epic, default-feature, default-srs,
@@ -215,12 +215,14 @@ output_validation_rules:
 
   - id: OVR-22
     description: >
-      Every included source has a 0–3 rubric score per criterion; worst-of over
-      statuses (RISK/CAUTION/COVERED; scores 2–3 both = COVERED); blocking when
-      score < 2 on the mode-defined blocking subset (Methodology for grey;
-      Design and Conclusions for academic); disposition
-      recorded for every source. Applies to mlr, slr, and rapid; not to mapping
-      (mapping does not quality-assess sources per Petersen et al. 2008).
+      Every assessed source has a 0–3 rubric score per criterion; worst-of over
+      statuses (RISK/CAUTION/COVERED; scores 2–3 both = COVERED); academic
+      blocking when score < 2 on Design or Conclusions; grey sources have no
+      blocking criteria — their quality scores inform verdict confidence only;
+      every academic blocking result is either excluded or a flagged override
+      with a written reason; disposition recorded for every assessed source.
+      Applies to mlr, slr, and rapid; not to mapping (mapping does not
+      quality-assess sources per Petersen et al. 2008).
     applies_to: [systematic-literature-review]
     methods: [mlr, slr, rapid]
 

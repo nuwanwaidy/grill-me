@@ -67,3 +67,11 @@ _Avoid_: informal sources, blogs
 **PRISMA 2020**:
 The reporting standard (checklist + flow diagram) every review method's output follows. A reporting standard, not a review method.
 _Avoid_: PRISMA method
+
+**Known-item check**:
+A pre-search validity step at Anchor 2: the author names 3–5 sources they expect to find; after the first search pass, any miss triggers a search-string revision before screening begins.
+_Avoid_: seed set (seed set is Wohlin's start set for snowballing — a distinct concept)
+
+**Override**:
+An author decision to include an academic source that triggered a blocking criterion (Design or Conclusions < 2), accompanied by a written reason. The source is flagged `override` in the disposition. Acceptable to OVR-22.
+_Avoid_: waiver, exception
