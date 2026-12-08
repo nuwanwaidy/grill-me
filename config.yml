@@ -215,14 +215,16 @@ output_validation_rules:
 
   - id: OVR-22
     description: >
-      Every assessed source has a 0–3 rubric score per criterion; worst-of over
-      statuses (RISK/CAUTION/COVERED; scores 2–3 both = COVERED); academic
-      blocking when score < 2 on Design or Conclusions; grey sources have no
-      blocking criteria — their quality scores inform verdict confidence only;
-      every academic blocking result is either excluded or a flagged override
-      with a written reason; disposition recorded for every assessed source.
-      Applies to mlr, slr, and rapid; not to mapping (mapping does not
-      quality-assess sources per Petersen et al. 2008).
+      Every source reaching quality assessment has a 0–3 rubric score per
+      criterion; sources excluded at full text on IC/EC grounds are not scored.
+      Worst-of over statuses (RISK/CAUTION/COVERED; scores 2–3 both = COVERED;
+      Impact scored 1 "unknown" excluded from worst-of). Academic blocking when
+      score < 2 on Design or Conclusions; grey sources have no blocking criteria
+      — their quality scores inform verdict confidence only; every academic
+      blocking result is either excluded or a flagged override with a written
+      reason; disposition recorded for every assessed source. Applies to mlr,
+      slr, and rapid; not to mapping (mapping does not quality-assess sources
+      per Petersen et al. 2008).
     applies_to: [systematic-literature-review]
     methods: [mlr, slr, rapid]
 

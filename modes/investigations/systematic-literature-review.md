@@ -216,11 +216,16 @@ For `mapping`:
 > *"What are the inclusion criteria — which sources will you include? And the
 > exclusion criteria — which will you reject?"*
 
-Minimum criteria to record:
+Minimum inclusion criteria to record:
 1. Language (e.g., English only).
 2. Date range (if any).
 3. Publication type (peer-reviewed, grey literature tier).
 4. Topic relevance to PICOC.
+
+Standard mlr exclusion criteria (add to the protocol; refine as needed):
+- Derivative content: templates, aggregators, or rewrites whose originating source
+  is already in the record set.
+- No identifiable author or title at screening.
 
 **Rapid declared deviations (record in the protocol if method is `rapid`):**
 
@@ -231,13 +236,18 @@ Cartaxo et al.:
 3. Confidence ceiling — high confidence is not achievable with simplified
    procedures; stated explicitly as a limitation in the output.
 
-**Known-item check (D24):**
-Before search strings are finalised:
-1. Ask the author to name 3–5 sources they already know should appear — from
-   prior work, an upstream artefact, or domain knowledge.
-2. After the first search pass, check whether each named source was retrieved.
-3. Any named source not retrieved: widen the search strings or add sources to
-   the protocol before screening begins. Record the check outcome in the protocol.
+**Known-item check (D24) — order:**
+1. Ask the author to name 3–5 instruments or sources they expect to find — from
+   prior work, an upstream artefact, or domain knowledge. Record in the protocol.
+2. The first identification pass (Anchor 3) doubles as the known-item check. After
+   that pass, verify whether each named instrument or practice was found in any
+   retrieved source. A different but equivalent source for the same instrument
+   counts as found.
+3. Any named instrument not found: widen the search strings before screening begins.
+   Log the widened strings as new identification rows; record the check outcome in
+   the protocol.
+4. No identification search runs before the protocol is agreed (OVR-20). The first
+   pass is logged as `identification`; widened-string passes are also `identification`.
 
 **Drill-in triggers:**
 
@@ -267,7 +277,11 @@ the protocol is agreed and OVR-20 is satisfied.
 proceed to Anchor 3.
 
 For each search:
-1. Run the query exactly as recorded in the protocol.
+1. Run the query as recorded in the protocol. Per-database syntax translation is
+   permitted (e.g. `abs:` fields on arXiv; bag-of-words on Crossref which has no
+   phrase search). Log the translated string in the search log alongside the
+   protocol string; SIGSOFT treats non-identical queries across databases as
+   acceptable.
 2. Log it immediately in the **search log** (one row per search):
 
 | Purpose | Query | Source | Date (YYYY-MM-DD) | Hits reported | Records taken |
@@ -288,22 +302,32 @@ For each search:
 Remove duplicate records before screening.
 1. Exact DOI or URL duplicates: remove the second occurrence.
 2. Same title + same author across sources: flag for manual review.
-3. Record the count of duplicates removed (feeds the PRISMA Identification stage).
+3. Same content under a different host or title (retitled/republished): deduplicate
+   by content; record as duplicate; keep the original or most accessible copy.
+4. Record the count of duplicates removed (feeds the PRISMA Identification stage).
 
 ### 3.3 Screen
 
-**Academic vs grey classification:** The academic / grey split is by **source
-type**, not by search channel. Classification:
-- Academic: peer-reviewed journal articles and conference papers. Preprints
-  (arXiv, OSF) of such papers count as academic — a local rule.
-- Grey: books, theses, government reports, white papers (tier 1, per Garousi
-  Table 7); technical reports (grey per Kitchenham §6.1.1; tier 1 — local
-  rule); standards (tier 1 — local rule, Garousi's tiers do not list
-  standards); company and organisation
-  wikis and docs (tier 2), Q&A sites (tier 2), news articles and presentations
-  (tier 2), blogs and personal sites (tier 3).
-A database (OpenAlex, arXiv) may return sources from either category; classify
-by type, not by which database returned them.
+**Academic vs grey classification:** The academic / grey split is by **peer
+review**, not by venue or search channel.
+
+- **Academic:** peer-reviewed journal articles and conference papers. A preprint
+  is academic only if the peer-reviewed version exists and can be confirmed.
+- **Grey:** sources not peer-reviewed. The table below maps the Garousi tiers
+  (Table 7, A1):
+
+| Tier | Examples |
+|---|---|
+| 1 — high credibility | Books, magazines, theses, government reports, white papers, technical reports, standards (local rule), unreviewed preprints (arXiv/OSF deposits), experience reports |
+| 2 — moderate credibility | Annual reports, news articles, presentations, videos, Q&A sites, wiki articles, company/org docs |
+| 3 — low credibility | Blogs, personal sites, emails, tweets |
+
+- **Non-literature:** database records that are not reports — datasets, errata,
+  review letters, conference abstracts without a full paper. Screen out as
+  "not literature" at title screen; count separately at PRISMA Identification.
+
+A database (OpenAlex, arXiv) may return sources from any class; classify by
+type, not by which database returned them.
 
 **Screen 1 — Title and abstract:**
 - Apply inclusion/exclusion criteria from the protocol.
@@ -333,6 +357,10 @@ into the body (§3 of the output template).
 ### 3.5 Snowballing (per Wohlin 2014, A3)
 
 Apply after the initial search is complete and included studies are confirmed.
+
+**Start set:** choose the most-cited included academic sources plus any known
+items (Anchor 2 D24), 2–5 papers total. Under a time box, declare the subset
+chosen and the reason.
 
 1. **Backward snowballing:** scan reference lists of included studies. Screen
    found papers on title, venue, authors, then citing context, then abstract.
@@ -418,8 +446,14 @@ aggregation come from hve-core (A9).
 - When no impact metrics can be obtained for a grey source, score Impact 1
   (unknown), not 0. Score 0 is reserved for sources where metrics are
   obtainable but negligible.
+- Impact scored 1 (unknown) is **excluded from the worst-of aggregation**. The
+  source status is computed over the remaining 7 criteria. Impact with a
+  definite value (0 or 2–3) is included in worst-of as normal.
 - Grey sources cannot score 3 on Outlet type; tier 1 is the highest reachable
   score (2).
+- **Authority:** score the producer as author + organisation; state which element
+  is being scored. If no org affiliation is available, score the author's
+  standing alone. If no named author, score the org's standing alone.
 - Grey-source rubric status (worst-of) informs verdict confidence (Anchor 6) —
   it does not gate admission to the review. Grey quality lowers confidence,
   not admission.
@@ -437,6 +471,10 @@ Authors advise selecting questions fit for the research question (A2, §6.3.2).
 | Conduct | Conduct not described | Conduct partially described | Conduct described; threats to validity named | Protocol adherence described; deviations reported |
 | Analysis | Analytical method absent | Method named but not justified | Method appropriate and transparently applied | Replication data, code, or analysis script available |
 | Conclusions | Conclusions absent or unrelated to data | Conclusions loosely supported | Conclusions follow from data; limitations stated | Chain from raw data to conclusion independently verifiable |
+
+**Note for secondary studies** (SLRs, mapping studies, surveys): read the criteria
+as follows — Design = protocol quality (search strategy, inclusion/exclusion criteria
+stated); Conclusions = synthesis traceability (conclusions follow from extracted data).
 
 ### 4.3 Aggregation
 
@@ -470,7 +508,11 @@ written reason. The source is included and flagged `override` in the
 disposition. OVR-22 is satisfied when every academic blocking result is either
 excluded or a flagged override with a written reason.
 
-Record disposition for every assessed source:
+Sources excluded at full text on IC/EC grounds before quality assessment are
+not rubric-scored. Record them as "not scored — excluded at eligibility" in
+the disposition. Only sources that reach quality assessment receive rubric scores.
+
+Record disposition for every source that reaches quality assessment:
 - **included** — passed blocking criteria (or no blocking applies)
 - **included — override** — blocking criterion triggered; author included with written reason
 - **excluded** — blocking criterion triggered and not overridden
@@ -485,10 +527,12 @@ Record disposition for every assessed source:
 | Author disagrees with a proposed score | "State the reason; I'll update the rubric entry. The author's confirmation is recorded in the disposition." |
 
 **Satisfied when (OVR-22):**
-1. Every assessed source has a 0–3 score per applicable criterion.
-2. Source-level status is computed (worst-of).
+1. Every source that reached quality assessment (passed IC/EC at full text) has a
+   0–3 score per applicable criterion. Sources excluded at full text on IC/EC
+   grounds are not scored — record them as "not scored — excluded at eligibility".
+2. Source-level status is computed (worst-of; Impact 1 "unknown" excluded from worst-of).
 3. Every academic blocking result is either excluded or a flagged override with a written reason.
-4. Disposition recorded for every assessed source.
+4. Disposition recorded for every source that reached quality assessment.
 5. Author has confirmed or overridden all proposed scores.
 
 ---
@@ -580,16 +624,19 @@ to adoption verdicts — a declared adaptation.
 | **Low** | "It is possible …" | Limited or mixed evidence; significant uncertainty |
 | **Very low** | "It is not clear whether …" | Very limited evidence; verdict is provisional |
 
-**Confidence scoring rule (D25):**
-Start at **high**. Apply each of the following independently; floor at
-**very low**:
+**Confidence scoring rule (D28):**
+Start at **high**. Apply each trigger independently; floor at **very low**:
 
 | Deduction trigger | Reduction |
 |---|---|
-| Majority of supporting sources have RISK or CAUTION rubric status | −1 level |
-| A single source supports the verdict | −1 level |
+| Most supporting sources have RISK rubric status¹ | −1 level |
+| A single independent producer supports the verdict² | −1 level |
+| No supporting source reports outcomes or effects (practice descriptions only) | −1 level |
 | Evidence is conflicting across supporting sources | −1 level |
 | Low Madgicx fit (see fit criteria below) | −1 level |
+
+¹ "Most" = strict majority (>50%). CAUTION alone does not trigger this deduction.
+² Same author group or same organisation = one producer. Count distinct producers.
 
 **Madgicx fit criteria:** Fit is **high** when the instrument directly serves a
 named `BusinessGoals.*` term or Workflow ID and there is a consuming mode or
@@ -746,9 +793,16 @@ flowchart TD
 
 *(Omit for `mapping`.)*
 
-| SRC-NN | Title (short) | Type | Rubric status | Disposition |
-|---|---|---|---|---|
-| SRC-01 | | academic / grey (tier) | RISK / CAUTION / COVERED | included / included — override / excluded — reason |
+Rubric per Anchor 4. Per-criterion scores in Appendix E.3. Per-source detail in Appendix B.
+
+| Status | Sources |
+|---|---|
+| COVERED | [SRC-NN, …] |
+| CAUTION | [SRC-NN, …] |
+| RISK | [SRC-NN, …] |
+| Academic block, override | [SRC-NN — written reason] |
+| Academic block, excluded | [SRC-NN] |
+| Excluded at eligibility (IC/EC) | [SRC-NN — not scored] |
 
 ---
 
@@ -827,16 +881,16 @@ control, or adversarial ML). If no security surface:
 | `INS-NN` | Instrument or approach identifier — assigned on extraction |
 | PICOC | Population · Intervention · Comparison · Outcome · Context — framing structure for research questions (Kitchenham & Charters 2007, A2, §5.3; attributed to Petticrew & Roberts) |
 | Search log | Record of every search actually executed: purpose, query, source, date, hits reported, records taken. Full records in Appendix E.1 |
-| Grey literature | Sources not peer-reviewed: practitioner books, company engineering blogs, white papers, standards, vendor documentation, talks. Documents from standards bodies (ISO, IEEE, etc.) are classified as tier-1 grey literature — a local rule; Garousi's tiers do not list standards explicitly |
+| Grey literature | Sources not peer-reviewed: practitioner books, company engineering blogs, white papers, standards, vendor documentation, talks, unreviewed preprints, experience reports. Documents from standards bodies (ISO, IEEE, etc.) and unreviewed arXiv/OSF deposits are tier-1 grey — local rules; Garousi's tiers do not list standards or preprints explicitly |
 | PRISMA 2020 | Reporting standard (checklist + flow diagram) every review method follows. Page et al. (2021), DOI 10.1136/bmj.n71 |
 
 ---
 
 ## Appendix B — References (SRC-NN)
 
-| SRC-NN | Full reference | Link / DOI | Type | Tier (grey) | Rubric status | Disposition |
-|---|---|---|---|---|---|---|
-| SRC-01 | | | academic / grey | 1 / 2 / 3 / N/A | COVERED / CAUTION / RISK | included / included — override / excluded — reason |
+| SRC-NN | Full reference | Link / DOI | Text opened at | Type | Tier (grey) | Rubric status | Disposition |
+|---|---|---|---|---|---|---|---|
+| SRC-01 | | | [host URL if different from Link; "same" if identical] | academic / grey | 1 / 2 / 3 / N/A | COVERED / CAUTION / RISK | included / included — override / excluded — reason |
 
 ---
 
@@ -910,7 +964,7 @@ gap before finalising.
 | 8 | OVR-18 | Short sentences; numbered lists; no prose paragraph > 4 lines outside rationale | Yes |
 | 9 | OVR-20 | Protocol recorded: PICOC, search strings, sources, inclusion/exclusion criteria, review method | Yes |
 | 10 | OVR-21 | PRISMA 2020 flow present with counts at every stage; for mlr: academic vs grey split | Yes |
-| 11 | OVR-22 | Every assessed source scored 0–3 per criterion; source status computed (worst-of); every academic blocking result excluded or override recorded with reason; disposition recorded for every assessed source | mlr / slr / rapid |
+| 11 | OVR-22 | Every source reaching quality assessment scored 0–3 per criterion; IC/EC exclusions not scored; source status computed (worst-of; Impact 1 unknown excluded); every academic blocking result excluded or override recorded with reason; disposition recorded | mlr / slr / rapid |
 | 12 | OVR-23 | Every `INS-NN` has adopt/adapt/reject + confidence; rapid verdicts capped at moderate | mlr / slr / rapid |
 | 13 | OVR-24 | Classification scheme + map present; no adoption verdicts | mapping — defined in step 6 |
 | 14 | OVR-25 | ACM SIGSOFT 8 Essential attributes self-check complete; rapid lists declared deviations | Yes |

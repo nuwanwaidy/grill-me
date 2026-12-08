@@ -1,6 +1,6 @@
 # Systematic Literature Review: Instruments for Judging Upstream-Document Adequacy for Engineering Commitment
 
-> **Status:** Worked example v2 (TODO "Step 5 (re-run)"). Second test of `modes/investigations/systematic-literature-review.md` at HEAD `baccc25`. Fresh searches; no data copied from run 1 (`slr-reviewer-checklists-mlr-test1.md`). No live author: a Claude author proxy took every author decision (listed after the review). Mode-test results follow the review proper.
+> **Status:** Worked example v2 (TODO "Step 5 (re-run)"). Second test of `modes/investigations/systematic-literature-review.md` at HEAD `baccc25`. Fresh searches; no data copied from run 1 (`slr-reviewer-checklists-mlr-test1.md`). No live author: a Claude author proxy took every author decision (listed after the review). Mode-test results follow the review proper. A run-3 re-score under decisions D28–D30 is appended before `## Mode test findings (run 2)`.
 
 ## Metadata
 
@@ -681,32 +681,145 @@ PRISMA flow and quality assessment are Desirable in SIGSOFT; this mode requires 
 | AD-13 | OVR-13 | Review pass offered; declined by proxy; deferred to real author | No live author |
 | AD-14 | Anchor 6 | Verdicts and confidence as computed by D25; no manual adjustment, even where the result looks generous (INS-08) | Test the rule as written |
 
+## Run 3 confirmation (re-score under D28–D30)
+
+No new searches or sources. Re-scores existing sources and verdicts under decisions
+D28 (confidence rule v2), D29 (Impact "unknown" excluded from worst-of), D30
+(academic vs grey by peer review, not venue). Mode file version: HEAD after step 5c.
+
+---
+
+### (a) Sources reclassified under D30 (academic → grey)
+
+Three arXiv deposits were classified as academic in run 2. Under D30 — academic
+requires confirmed peer review — they reclassify to grey tier-1 (unreviewed
+preprints / experience reports).
+
+| SRC | Run-2 type | D30 type | New grey scores (Auth·Meth·Obj·Date·Pos·Nov·Imp·Out) | D29 (excl. Impact) | New status | Run-2 status | Change |
+|---|---|---|---|---|---|---|---|
+| SRC-05 | academic (preprint) — override | grey tier-1 | 2·2·1·2·1·2·1·2 | worst-of 2·2·1·2·1·2·2 = 1 | CAUTION | CAUTION (academic) | No status change; academic block removed |
+| SRC-06 | academic (preprint) — override | grey tier-1 | 2·1·1·2·1·1·1·2 | worst-of 2·1·1·2·1·1·2 = 1 | CAUTION | RISK (academic) | RISK → CAUTION |
+| SRC-28 | academic (preprint) | grey tier-1 | 2·2·2·2·2·2·1·2 | worst-of 2·2·2·2·2·2·2 = 2 | COVERED | CAUTION (academic) | CAUTION → COVERED |
+
+**SRC-05 and SRC-06** were included via academic override (AD-10). Under D30 they are
+grey with no blocking, so the override reason is no longer needed; they are simply
+included as grey tier-1.
+
+**Note on SRC-32** (arXiv:2505.00688, excluded academic block): under D30 it would
+reclassify to grey. If grey, no blocking would have applied and it may have been
+included. No new sources are added in this run; this is noted for future reference.
+
+---
+
+### (b) E.3 statuses recomputed under D29 (Impact "unknown" excluded from worst-of)
+
+Only sources where the exclusion of Impact 1 from worst-of changes the status are shown.
+
+| SRC | Scores (Auth·Meth·Obj·Date·Pos·Nov·**Imp**·Out) | Impact | Remaining worst-of | Old status | New status |
+|---|---|---|---|---|---|
+| SRC-24 | 3·2·2·3·2·3·**1**·2 | 1 (not collected) | 2 (COVERED) | CAUTION | **COVERED** |
+| SRC-28 | (reclassified — see §a) | 1 (unknown) | 2 (COVERED) | CAUTION | **COVERED** |
+| SRC-29 | 2·3·2·2·2·2·**1**·2 | 1 (unknown) | 2 (COVERED) | CAUTION | **COVERED** |
+| SRC-05 | (reclassified — see §a) | 1 (unknown) | 1 (CAUTION) | CAUTION | CAUTION |
+| SRC-06 | (reclassified — see §a) | 1 (unknown) | 1 (CAUTION) | RISK | CAUTION |
+
+All other grey sources with Impact 1 have at least one other criterion scored 0 or 1
+that already determines the status; excluding Impact 1 does not change their status.
+
+---
+
+### (c) Verdict confidence recomputed under D28
+
+Rule: start high (4). Deduct −1 for: most supporting sources RISK (strict majority
+>50%); single independent producer; no source reports outcomes/effects; conflicting
+evidence; low Madgicx fit. Floor: very low (1).
+
+Same-producer pairs used in the single-producer test: SRC-05/SRC-06 (Cusick/one
+org), SRC-09/SRC-10 (Ubl/one author), SRC-11/SRC-12 (Amazon/one org),
+SRC-04/SRC-24 (Kazman–Klein group, CMU/SEI).
+
+| INS | Instrument | Old arithmetic | New arithmetic (D28) | Old level | New level |
+|---|---|---|---|---|---|
+| INS-01 | Requirements review checklist | 4 −1 R/C (3/4) = 3 | 4 −0 (1/4 RISK, not majority) = 4 | moderate | **high** |
+| INS-02 | INVEST Estimable | 4 −1 R/C (4/4) = 3 | 4 −0 (1/5 RISK) −1 no-outcomes = 3 | moderate | moderate |
+| INS-03 | Definition of Ready | 4 −1 R/C (5/5) −1 conflict = 2 | 4 −1 RISK (3/5: SRC-21,25,26) −1 no-outcomes −1 conflict = 1 | low | **very low** |
+| INS-04 | Problem-coverage check | 4 −1 single = 3 | 4 −1 single-producer (SRC-01) = 3 | moderate | moderate |
+| INS-05 | Design-doc non-goals | 4 −1 R/C (2/2) = 3 | 4 −1 RISK (2/2) −1 same-author (Ubl) −1 no-outcomes = 1 | moderate | **very low** |
+| INS-06 | PR/FAQ internal FAQ | 4 −1 R/C (2/2) = 3 | 4 −0 (1/2 RISK, not majority) −1 same-org (Amazon) −1 no-outcomes = 2 | moderate | **low** |
+| INS-07 | ADR for ARB outcome | 4 −1 R/C −1 conflict −1 low-fit = 1 | 4 −1 RISK (4/7: SRC-17,18,19,20) −1 conflict −1 low-fit = 1 | very low | very low |
+| INS-08 | ATAM output vocabulary | 4 −0 (1/2 R/C, not majority) = 4 | 4 −0 (0/2 RISK) −1 same-group (CMU/SEI) −1 no-outcomes = 2 | high | **low** |
+| INS-09 | Technical approach review | 4 −1 R/C −1 single = 2 | 4 −0 (SRC-05 → CAUTION; 0 RISK) −1 single-producer = 3 | low | **moderate** |
+| INS-10 | Readiness review / launch checklist | 4 −1 R/C (6/6) −1 low-fit = 2 | 4 −0 (0/6 RISK; SRC-05,06 → CAUTION) −1 low-fit = 3 | low | **moderate** |
+| INS-11 | Alternatives considered | 4 −1 R/C (6/6) = 3 | 4 −1 RISK (5/6: SRC-09,12,17,18,19) = 3 | moderate | moderate |
+| INS-12 | Risk / failure prompt | 4 −1 R/C (3/4) = 3 | 4 −0 (1/4 RISK: SRC-12 only) = 4 | moderate | **high** |
+
+---
+
+### (d) Counts
+
+| Metric | Before D28–D30 | After D28–D30 |
+|---|---|---|
+| Verdicts triggering "weak sources" deduction | 11 / 12 | 4 / 12 (INS-03, 05, 07, 11) |
+| Grey sources reaching COVERED | 1 (SRC-04) | 4 (SRC-04, SRC-24, SRC-28, SRC-29) |
+
+---
+
+### (e) Verdict and survey delta
+
+No adopt/adapt/reject verdict changes. Evidence base is unchanged.
+
+Confidence label changes and their effect on the survey delta:
+
+| INS | Survey item | Old level | New level | Delta |
+|---|---|---|---|---|
+| INS-01 | (contributes to R2 DoR adequacy check) | moderate | high | upward |
+| INS-03 | R2 Definition of Ready component | low | very low | downward |
+| INS-05 | R1 non-goals | moderate | very low | significant downward |
+| INS-06 | (PR/FAQ internal FAQ) | moderate | low | downward |
+| INS-08 | R6 ARB outcome vocabulary (ATAM) | high | low | significant downward |
+| INS-09 | (technical approach review) | low | moderate | upward |
+| INS-10 | N1 staged readiness review | low | moderate | upward |
+| INS-12 | R3 risk/failure prompt | moderate | high | upward |
+
+**R1** (non-goals): INS-05 drops to very low (single author, no outcomes, both
+sources RISK). The instrument still carries evidence; confidence reflects the thin
+source base.
+
+**R3** (risk prompt): INS-12 improves to high — RISK source is SRC-12 only (1 of 4);
+SRC-04 and SRC-14 report outcomes; multiple producers.
+
+**R6** (ATAM vocabulary): INS-08 drops to low — SRC-04 and SRC-24 are the same
+research group (one producer) and neither reports effect data. The adopt verdict
+stands; confidence is a more honest reflection of the evidence.
+
+---
+
 ## Mode test findings (run 2)
 
 Line numbers: `modes/investigations/systematic-literature-review.md` at `baccc25`.
 
-| # | Mode section / line | Problem | What I did | Suggested fix |
-|---|---|---|---|---|
-| F1 | Output Schema L917; config OVR-26 | **fixed** — config OVR-26 updated to "accessible full text opened before inclusion; a link or DOI alone does not suffice"; sources without full text counted as "not retrieved" and receive no SRC-NN | config.yml OVR-26 reworded in this commit | — |
-| F2 | §3.3 L295–306; template L737–738 | **missing** — no class for database records that are not literature (datasets, errata, review letters, conference abstracts). Magazines are tier-1 grey per Garousi, but *IEEE Software* is usually seen as academic | Third class "non-literature" at Identification; magazine columns tier-1 grey | Add a non-literature class; rule for magazines |
-| F3 | §3.3 L297–298 vs §4.4 L453–465 | **unworkable asymmetry** — experience reports on arXiv are "academic" and hit the Design/Conclusions block. The same content as a blog enters grey with no gate. Needed overrides (SRC-05/06) | Override with reason | Classify unrefereed experience reports as grey, or add an evidence-of-use path |
-| F4 | §4.4 L488–491; OVR-22 | **unclear** — "every assessed source" scored: does this include sources excluded at full text on IC/EC grounds? | Not scored; marked "not scored" | Say quality scoring applies only to sources passing IC/EC |
-| F5 | §4.2 L414, L417–419; §4.3 | **unworkable** — Impact 1 (unknown) maps to CAUTION, so worst-of caps every grey source without metrics at CAUTION. Only SRC-04 reached COVERED | Applied literally | Treat Impact "unknown" as excluded from worst-of, or score status on the other 7 criteria |
-| F6 | §6.2 L587–598 (D25) | **unworkable** — "majority RISK/CAUTION" fired on 11 of 12 verdicts (constant −1). "Single source" counts documents, not producers: one author (SRC-09/10) or one group (SRC-04/24) escapes it. INS-08 reached high with no effect evidence | Applied literally (AD-14); flagged | Count independent producers; add a CERQual-style "relevance / adequacy" deduction for no effect evidence |
-| F7 | Anchor 2 L234–240 (D24) | **unclear** — is a known item satisfied by the instrument or the exact source? Survey pages (Wake xp123, Nygard, workingbackwards.com) were not returned; other sources for the same instruments were | Counted instrument-level hits as found | State the granularity |
-| F8 | Anchor 2 L234–240 vs OVR-20 L251–253 | **unclear** — the known-item check needs a first search pass "before strings are finalised", but no search may run before the protocol is fixed | Treated the first pass as identification under the fixed protocol | Say first-pass rows are identification; widened strings add new rows |
-| F9 | §3.3 L308–311 | **missing** — with tier 3 admitted (D22), web top-N fills with templates, content farms and untitled exports. No screening rule handles derivative grey | Added EC6, EC7 mid-review (AD-08) | Add a standard derivative-content exclusion to Anchor 2 |
-| F10 | §3.1 L270 | **unclear** — "Run the query exactly as recorded": databases differ (arXiv `abs:` fields; Crossref has no phrase search) | Logged per-channel translations | Allow recorded per-channel translations (SIGSOFT treats non-identical queries as acceptable) |
-| F11 | §3.2 L289–291 | **worked, with gap** — "same title + same author" caught Medium reposts and O'Reilly mirrors; republication under a different title is not covered | Flagged manually | Add "same content, different host" as a dup case |
-| F12 | Template App. B L837–839 | **missing** — no field for the host the text was read from when it differs from the identified record (SRC-08, SRC-24) | Wrote both in the Link column | Add "Text opened at" |
-| F13 | Template §4 L745–751 vs App. B | **duplication** — §4 repeats App. B status and disposition. With 39 SRC rows it costs body budget | Grouped §4 by status | Make §4 a summary by status, detail in App. B |
-| F14 | config OVR-12; Output Schema row 4 | **worked, tight** — counting rule clear. 3,370 words + 1 diagram = 7.7 pages with 12 INS and a 29-source synthesis; little headroom for a full (≥ 2-week) mlr | Counted per config | Consider moving §4 into App. B (F13) |
-| F15 | §4.2 L408 | **unclear** — Authority anchors conflate org and author: a well-published individual with no org (Wiegers) can score only 1 | Scored 1 | Separate author and org paths |
-| F16 | §4.2 L434–439 | **missing** — academic anchors assume primary studies; SLRs (SRC-02) have no fitting anchors | Scored with primary anchors | Note secondary-study reading of Design |
-| F17 | §3.5 L333–335 | **unclear** — start set = "included studies"; no guidance to choose a subset under a time box, or whether override inclusions may seed | One per stream incl. SRC-05 (AD-12) | Allow a declared start subset |
-| F18 | §6.2 L594–598 | **worked** — fit criteria now discriminate: INS-07 and INS-10 got low fit | — | — |
-| F19 | Anchor 2 L234–240 | **worked** — the known-item check moved the strings to families C–E; R3, R5, R6 were assessed | — | — |
-| F20 | Appendix E L858–892 | **worked** — E.1–E.4 held all records outside the budget | — | — |
+| # | Mode section / line | Problem | What I did | Suggested fix | Step 5c status |
+|---|---|---|---|---|---|
+| F1 | Output Schema L917; config OVR-26 | **fixed** — config OVR-26 updated to "accessible full text opened before inclusion; a link or DOI alone does not suffice"; sources without full text counted as "not retrieved" and receive no SRC-NN | config.yml OVR-26 reworded in this commit | — | fixed earlier (step 5b) |
+| F2 | §3.3 L295–306; template L737–738 | **missing** — no class for database records that are not literature (datasets, errata, review letters, conference abstracts). Magazines are tier-1 grey per Garousi, but *IEEE Software* is usually seen as academic | Third class "non-literature" at Identification; magazine columns tier-1 grey | Add a non-literature class; rule for magazines | **fixed in step 5c** — §3.3 tier table; non-literature class; magazines tier-1 |
+| F3 | §3.3 L297–298 vs §4.4 L453–465 | **unworkable asymmetry** — experience reports on arXiv are "academic" and hit the Design/Conclusions block. The same content as a blog enters grey with no gate. Needed overrides (SRC-05/06) | Override with reason | Classify unrefereed experience reports as grey, or add an evidence-of-use path | **fixed in step 5c** — D30: unreviewed preprints and experience reports → tier-1 grey; asymmetry removed |
+| F4 | §4.4 L488–491; OVR-22 | **unclear** — "every assessed source" scored: does this include sources excluded at full text on IC/EC grounds? | Not scored; marked "not scored" | Say quality scoring applies only to sources passing IC/EC | **fixed in step 5c** — §4.4 and OVR-22 (mode + config) clarified |
+| F5 | §4.2 L414, L417–419; §4.3 | **unworkable** — Impact 1 (unknown) maps to CAUTION, so worst-of caps every grey source without metrics at CAUTION. Only SRC-04 reached COVERED | Applied literally | Treat Impact "unknown" as excluded from worst-of, or score status on the other 7 criteria | **fixed in step 5c** — D29: Impact 1 excluded from worst-of |
+| F6 | §6.2 L587–598 (D25) | **unworkable** — "majority RISK/CAUTION" fired on 11 of 12 verdicts (constant −1). "Single source" counts documents, not producers: one author (SRC-09/10) or one group (SRC-04/24) escapes it. INS-08 reached high with no effect evidence | Applied literally (AD-14); flagged | Count independent producers; add a CERQual-style "relevance / adequacy" deduction for no effect evidence | **fixed in step 5c** — D28: RISK only; independent producers; no-outcomes deduction |
+| F7 | Anchor 2 L234–240 (D24) | **unclear** — is a known item satisfied by the instrument or the exact source? Survey pages (Wake xp123, Nygard, workingbackwards.com) were not returned; other sources for the same instruments were | Counted instrument-level hits as found | State the granularity | **fixed in step 5c** — Anchor 2: instrument/practice must be found; different but equivalent source counts |
+| F8 | Anchor 2 L234–240 vs OVR-20 L251–253 | **unclear** — the known-item check needs a first search pass "before strings are finalised", but no search may run before the protocol is fixed | Treated the first pass as identification under the fixed protocol | Say first-pass rows are identification; widened strings add new rows | **fixed in step 5c** — D31: protocol fixed → first identification pass = known-item check → widen if needed |
+| F9 | §3.3 L308–311 | **missing** — with tier 3 admitted (D22), web top-N fills with templates, content farms and untitled exports. No screening rule handles derivative grey | Added EC6, EC7 mid-review (AD-08) | Add a standard derivative-content exclusion to Anchor 2 | **fixed in step 5c** — D32: standard mlr EC in Anchor 2 (derivative content; no identifiable author/title) |
+| F10 | §3.1 L270 | **unclear** — "Run the query exactly as recorded": databases differ (arXiv `abs:` fields; Crossref has no phrase search) | Logged per-channel translations | Allow recorded per-channel translations (SIGSOFT treats non-identical queries as acceptable) | **fixed in step 5c** — §3.1: per-database syntax translation permitted; log translated string |
+| F11 | §3.2 L289–291 | **worked, with gap** — "same title + same author" caught Medium reposts and O'Reilly mirrors; republication under a different title is not covered | Flagged manually | Add "same content, different host" as a dup case | **fixed in step 5c** — §3.2: same content, different host/title added as duplicate case |
+| F12 | Template App. B L837–839 | **missing** — no field for the host the text was read from when it differs from the identified record (SRC-08, SRC-24) | Wrote both in the Link column | Add "Text opened at" | **fixed in step 5c** — Appendix B template: "Text opened at" column added |
+| F13 | Template §4 L745–751 vs App. B | **duplication** — §4 repeats App. B status and disposition. With 39 SRC rows it costs body budget | Grouped §4 by status | Make §4 a summary by status, detail in App. B | **fixed in step 5c** — template §4 now summarises by status group; App. B holds per-source detail |
+| F14 | config OVR-12; Output Schema row 4 | **worked, tight** — counting rule clear. 3,370 words + 1 diagram = 7.7 pages with 12 INS and a 29-source synthesis; little headroom for a full (≥ 2-week) mlr | Counted per config | Consider moving §4 into App. B (F13) | deferred — OVR-12 budget not changed; F13 fix reduces body content and addresses the headroom concern |
+| F15 | §4.2 L408 | **unclear** — Authority anchors conflate org and author: a well-published individual with no org (Wiegers) can score only 1 | Scored 1 | Separate author and org paths | **fixed in step 5c** — §4.2: score producer as author+org; state which; fallback to either if only one is present |
+| F16 | §4.2 L434–439 | **missing** — academic anchors assume primary studies; SLRs (SRC-02) have no fitting anchors | Scored with primary anchors | Note secondary-study reading of Design | **fixed in step 5c** — §4.2: note added for secondary studies (Design=protocol quality, Conclusions=synthesis traceability) |
+| F17 | §3.5 L333–335 | **unclear** — start set = "included studies"; no guidance to choose a subset under a time box, or whether override inclusions may seed | One per stream incl. SRC-05 (AD-12) | Allow a declared start subset | **fixed in step 5c** — §3.5: start set guidance: most-cited included academic sources + known items, 2–5 papers; declare subset under time box |
+| F18 | §6.2 L594–598 | **worked** — fit criteria now discriminate: INS-07 and INS-10 got low fit | — | — | worked |
+| F19 | Anchor 2 L234–240 | **worked** — the known-item check moved the strings to families C–E; R3, R5, R6 were assessed | — | — | worked |
+| F20 | Appendix E L858–892 | **worked** — E.1–E.4 held all records outside the budget | — | — | worked |
 
 ### Regression check (run-1 findings resolved in `baccc25`)
 

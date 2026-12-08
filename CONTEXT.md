@@ -61,7 +61,7 @@ The record of every search actually executed (query, source, date, hit count). E
 _Avoid_: search history
 
 **Grey literature**:
-Sources not peer-reviewed — practitioner books, company engineering blogs, white papers, standards, vendor documentation, talks. Documents from standards bodies (ISO, IEEE, etc.) are classified as tier-1 grey literature under this mode — a local rule; Garousi's tiers do not list standards explicitly.
+Sources not peer-reviewed — practitioner books, magazines, company engineering blogs, white papers, standards, vendor documentation, talks, unreviewed preprints, experience reports. Standards-body documents and unreviewed preprints are tier-1 grey literature here — local rules; Garousi's tiers do not list them explicitly.
 _Avoid_: informal sources, blogs
 
 **PRISMA 2020**:
@@ -69,7 +69,7 @@ The reporting standard (checklist + flow diagram) every review method's output f
 _Avoid_: PRISMA method
 
 **Known-item check**:
-A pre-search validity step at Anchor 2: the author names 3–5 sources they expect to find; after the first search pass, any miss triggers a search-string revision before screening begins.
+A validity step on the search: the author names 3–5 instruments or sources they expect the search to find; a named instrument not found triggers a search-string revision before screening. An equivalent source for the same instrument counts as found.
 _Avoid_: seed set (seed set is Wohlin's start set for snowballing — a distinct concept)
 
 **Override**:

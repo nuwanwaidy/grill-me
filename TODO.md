@@ -54,6 +54,12 @@ conflicts resolve by taking main's copy (CI rebuilds).
 | D25 | Confidence rule: start high; −1 each for mostly RISK/CAUTION sources, single source, conflicting evidence, low Madgicx fit; rapid capped at moderate | Test: no evidence→confidence rule |
 | D26 | Time-boxed mlr allowed with declared limitations (e.g. snowballing stop rule unmet); spike origin stays mlr | Test: stop rule unmeetable in a time box |
 | D27 | Appendix E Review records (search log, screening log, per-criterion scores, extraction) — excluded from page budget | Test: template had no home for records |
+| D28 | Confidence rule v2: "weak sources" −1 only when most supporting sources are RISK (not CAUTION); "single source" counts independent producers; −1 when no source reports outcomes (description of practice only) | Run 2: R/C deduction fired 11/12; ATAM high from one producer (2026-12-08) |
+| D29 | Impact "unknown" is recorded but excluded from worst-of aggregation | Run 2 F5: unknown Impact capped every grey source at CAUTION |
+| D30 | Academic vs grey by peer review, not venue: unreviewed preprints and experience reports are tier-1 grey; drops the preprints-as-academic local rule | Run 2 F3: same text gated on arXiv, ungated as blog |
+| D31 | Order: protocol fixed → first identification pass doubles as known-item check → widen strings if needed | Run 2 F8 |
+| D32 | Standard mlr exclusion criteria in the protocol template: derivative content; no identifiable author or title | Run 2 F9: tier-3 noise forced mid-review EC6/EC7 |
+| D33 | Run-2 wording findings F2, F4, F7, F10–F13, F15–F17 fixed in place | Run 2 |
 
 ### New OVR rules (all `applies_to: [systematic-literature-review]`)
 
@@ -117,6 +123,11 @@ S1 YAML parses · S2 `git diff <base> -- config.yml` is additive to existing ent
 
 ### Step 5 (re-run) — MLR worked example v2 [web]
 - Re-run with a known-item check covering the survey's instrument families so R3, R5, R6 are assessed. Keep test1 as the record of the first run.
+
+### Step 5c — Revise mode from run-2 findings + confirmation run [web]
+- **Input:** `## Mode test findings (run 2)` in `docs/research/slr-reviewer-checklists-mlr.md`; decisions D28–D33.
+- **Files:** mode file; `config.yml` (wording of this mode's OVRs only); `CONTEXT.md` if a term changes; `docs/research/slr-reviewer-checklists-mlr.md` — re-score confidence and classification under D28–D30 (no new searches), appending a "Run 3 confirmation" section.
+- **Done when:** every run-2 finding resolved or deferred with reason; re-scored verdicts show the R/C trigger no longer fires on nearly every verdict and grey sources can reach COVERED; S1–S6 pass.
 
 ### Step 6 — Mapping slice + demonstration [web]
 - **Files:** mode file (mapping anchor: classification scheme + map); `config.yml` (OVR-24); `docs/research/slr-<topic>-mapping.md`.
