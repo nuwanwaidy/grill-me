@@ -24,6 +24,7 @@ grill-me-engdocs/
 │   ├── features/
 │   ├── stories/
 │   ├── investigations/
+│   │   └── systematic-literature-review.md  ← active mode 12
 │   └── specs/
 ├── surveys/
 │   └── rating-template.xlsx
@@ -93,6 +94,16 @@ Rules currently in effect:
 | OVR-09 | SSQS composite ≥ 3.5 and all four dimensions ≥ 3 | Spec |
 | OVR-10 | Output length within page budget | all |
 
+_OVR-11 through OVR-19 are defined in config.yml output_validation_rules._
+
+| OVR-20 | Protocol recorded before any search runs: PICOC, search strings, sources, inclusion/exclusion criteria, review method | Systematic Literature Review |
+| OVR-21 | PRISMA 2020 flow present with counts at every stage; for mlr: academic vs grey split | Systematic Literature Review |
+| OVR-22 | Every source reaching quality assessment scored 0–3 per criterion; blocking and override rules applied | Systematic Literature Review (mlr · slr · rapid) |
+| OVR-23 | Every INS-NN has adopt/adapt/reject verdict + confidence level (high/moderate/low/very low) | Systematic Literature Review (mlr · slr · rapid) |
+| OVR-24 | Classification scheme present; every included source classified; frequency tables and cross-tab count reports sum to PRISMA 'reports of included studies' count; no adoption verdicts | Systematic Literature Review (mapping) |
+| OVR-25 | ACM SIGSOFT Empirical Standards "Systematic Reviews" 8 Essential attributes self-check complete | Systematic Literature Review |
+| OVR-26 | Every SRC-NN has accessible text opened; every PRISMA count traces to the search log | Systematic Literature Review |
+
 ### Rating methods
 
 | Method | Formula | Applies to |
@@ -141,6 +152,8 @@ Brief → PRD → Epic ──► User Story → Release Note → White-paper
            └→ Feature → Epic
            └→ Spec → Epic
                     └→ Feature
+
+Review / Brief / SRS → Systematic Literature Review → Review / Brief / SRS / Feature / SLR
 ```
 
 Correction loops are supported: uploading a Feature into an Epic session (or

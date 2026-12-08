@@ -44,7 +44,7 @@
 #   supports_upload      prior_artefact | rating_table
 # =============================================================================
 
-version: "0.9"
+version: "0.10"
 context: "_context/governance-canonical.md"
 modes_root: "modes"  # SSOT — change here to rename the folder
 review_mode_prompt: true
@@ -243,12 +243,15 @@ output_validation_rules:
   - id: OVR-24
     description: >
       Classification scheme present (at least research-type facet per Wieringa
-      et al. as recorded in Petersen et al. 2008 Table 3, and a topic facet
-      from keywording of abstracts); every included source classified on every
-      facet (SRC-NN → facet values recorded in Appendix E.4); map present as a
-      frequency table and a cross-tab of two facets; cross-tab counts sum to
-      the PRISMA included source count; gaps and clusters stated as findings;
-      no adoption verdicts.
+      et al. as recorded in Petersen et al. 2008 Table 3, extended by this
+      mode with "secondary study" as a seventh type for SLRs, mapping studies,
+      and surveys — not in A5b Table 3; and a topic facet from keywording of
+      abstracts); every included source classified on every facet (SRC-NN →
+      facet values recorded in Appendix E.4); map present as frequency tables
+      and a cross-tab of two facets; frequency tables and cross-tab count
+      reports (one row per SRC-NN) sum to the PRISMA "reports of included
+      studies" count; where studies < reports both numbers are stated; gaps
+      and clusters stated as findings; no adoption verdicts.
     applies_to: [systematic-literature-review]
     methods: [mapping]
 
@@ -521,7 +524,7 @@ modes:
       - "rapid review"
       - "mapping study"
     path: "modes/investigations/systematic-literature-review.md"
-    status: coming_soon
+    status: active
     folder: investigations
     lifecycle_stage: IDEATION
     handoff_accepts: [default-review, default-brief, default-srs]
@@ -552,7 +555,7 @@ modes:
     lifecycle_stage: PLANNING
     handoff_accepts: []
     handoff_produces: [default-srs, default-epic, default-feature, default-investigation,
-          default-tech-story]
+          default-tech-story, systematic-literature-review]
     review_modes: [guided, express]
     default_review_mode: guided
     rating_methods: [fkgl]

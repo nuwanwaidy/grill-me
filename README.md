@@ -101,6 +101,7 @@ anchors — skipping what's already been answered.
 | 8 | White-paper | `modes/briefs/default-white-paper.md` | COMPLETED | Release Note · PRD | — | 🔜 coming soon |
 | 9 | Investigation | `modes/investigations/default-investigation.md` | IDEATION | Brief · PRD | PRD · Feature | 🔜 coming soon |
 | 10 | Spec | `modes/specs/default-spec.md` | PLANNING | Brief · PRD | Epic · Feature | ✅ active |
+| 12 | Systematic Literature Review | `modes/investigations/systematic-literature-review.md` | IDEATION | Review · Brief · SRS | Review · Brief · SRS · Feature · SLR | ✅ active |
 
 ---
 
@@ -127,8 +128,9 @@ grill-me-engdocs/
 │   ├── stories/                       ← coming soon · IN_PROGRESS
 │   │   ├── default-user-story.md
 │   │   └── default-tech-story.md
-│   └── investigations/                ← coming soon · IDEATION
-│       └── default-investigation.md
+│   └── investigations/                ← IDEATION
+│       ├── default-investigation.md
+│       └── systematic-literature-review.md  ← ACTIVE · systematic literature review · IDEATION
 ├── surveys/
 │   └── rating-template.xlsx           ← RICE · Wiegers-Risk · MoSCoW
 ├── tests/                             ← Evals-Driven Development suite

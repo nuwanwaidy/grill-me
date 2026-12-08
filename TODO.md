@@ -62,6 +62,7 @@ conflicts resolve by taking main's copy (CI rebuilds).
 | D33 | Run-2 wording findings F2, F4, F7, F10–F13, F15–F17 fixed in place | Run 2 |
 | D34 | Mapping may classify from an opened abstract (Petersen et al. 2008 keywording of abstracts), marked `abstract only` in Appendix B; OVR-26 requires full text for mlr/slr/rapid, full text or abstract for mapping. the map summary states the abstract-only vs full-text split, and notes a retrieval gap if > 50% of sought records had no accessible text | Mapping demo F1: full-text rule excluded 70% (2026-12-08) |
 | D35 | Mapping fixes: grey literature allowed (F2); time-box limitations cover mapping (F3); known-item check finds sources, "found" = returned by search (F4); E.4 header singular (F9); Appendix E scope + E.3 "n/a" wording (F10); no INS-NN in mapping §8 (F11); PICOC Comparison optional for mapping (F12); magazine columns / workshop papers classified (F13) | Mapping demo findings |
+| D36 | Mapping: an abstract too thin to screen counts as retrieved and is excluded at eligibility ("insufficient abstract") (R1); "secondary study" added to the research-type facet as a declared local extension of Petersen et al. 2008 Table 3 (R2); cross-tab counts reports, matching PRISMA "reports of included studies" (R4) | Mapping re-score findings (2026-12-08) |
 
 ### New OVR rules (all `applies_to: [systematic-literature-review]`)
 
@@ -145,6 +146,7 @@ S1 YAML parses · S2 `git diff <base> -- config.yml` is additive to existing ent
 - Re-score `docs/research/slr-architecture-decision-records-mapping.md`: fetch abstracts (no new searches) for not-retrieved records, classify those that pass screening, append a "Re-score under D34" section with updated PRISMA, cross-tab and gaps.
 
 ### Step 8 — Activate
+- First apply D36 (mode file, config OVR-24 wording, CONTEXT.md facet definition if needed).
 - **Files:** `config.yml` (`status: active`, D15, `version: "0.10"`); `README.md` (mode 12 row + tree line only); `docs/prodwiki/architecture.md` (mode + OVR-20..26 rows only).
 - **Done when:** S1–S6 vs `madgicx/main` pass; menu shows mode 12 active.
 

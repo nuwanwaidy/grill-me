@@ -392,6 +392,10 @@ and are excluded from confidence scoring (Anchor 6).
 - If > 50 % of sought records (box E) had no accessible text at all (box F),
   the map summary notes the retrieval gap as a limitation.
 - Never fabricate a source. A record with no accessible text at all is excluded.
+- An abstract that opens but is too thin to screen or classify counts as
+  retrieved (box G) and is excluded at eligibility with reason
+  "insufficient abstract"; record in Appendix B with disposition
+  "excluded — insufficient abstract".
 
 ### 3.4 PRISMA 2020 flow — Identification, Screening, Included (A6)
 
@@ -402,7 +406,7 @@ Counts at every stage must reconcile with the search log.
 | `mlr` | Split academic and grey-literature records at Identification and Included; classify by source type (§3.3), not by search channel |
 | `slr` | Academic records in DB column; supplemental grey in OTHER column if used. Academic vs grey split is optional — mandatory for `mlr` only |
 | `rapid` | Boxes C and D = single-pass screening: title and abstract reviewed together in one combined pass; no separate title-only sub-step |
-| `mapping` | Abstract-only records appear in box G (assessed for eligibility), not box F (not retrieved); the abstract-only distinction is recorded in Appendix B |
+| `mapping` | Abstract-only records appear in box G (assessed for eligibility), not box F (not retrieved); the abstract-only distinction is recorded in Appendix B; an abstract too thin to classify is excluded at eligibility with reason "insufficient abstract" (still appears in box G) |
 
 Present the PRISMA flow as a filled mermaid block in Appendix C. Paste counts
 into the body (§3 of the output template).
@@ -768,6 +772,15 @@ The scheme must include at minimum:
 - **Research-type facet** (from Wieringa et al., as recorded in A5b Table 3):
   validation research, evaluation research, solution proposal, philosophical
   papers, opinion papers, experience papers.
+  **Local extension:** "secondary study" (SLRs, mapping studies, surveys of
+  literature) is a seventh research type added by this mode — A5b Table 3
+  lists types for primary studies only. When a source is itself a secondary
+  study (e.g. a systematic review or mapping study), classify it as
+  "secondary study".
+  **Edited books:** classify by their dominant content (the research type that
+  characterises the majority of chapters); if no dominant type applies, exclude
+  as not a single study and record in Appendix B as
+  "excluded — not a single study".
 - **Topic facet**: categories derived from keywording specific to the research
   question.
 
@@ -781,7 +794,7 @@ source, record one classification row in Appendix E.4:
 | Field | Content |
 |---|---|
 | `SRC-NN` | Assigned identifier |
-| Research-type facet | One of: validation research / evaluation research / solution proposal / philosophical paper / opinion paper / experience paper |
+| Research-type facet | One of: validation research / evaluation research / solution proposal / philosophical paper / opinion paper / experience paper / secondary study (mode extension — see §6M.2) |
 | Topic facet | One topic category from the classification scheme (assign the dominant category when several apply) |
 
 No `INS-NN` identifiers are assigned in mapping. No Garousi or Kitchenham
@@ -801,6 +814,7 @@ Produce at minimum:
 | Research type | Philosophical paper | n |
 | Research type | Opinion paper | n |
 | Research type | Experience paper | n |
+| Research type | Secondary study | n |
 | Topic | [category] | n |
 
 **Cross-tab of two facets** (e.g. research type × topic):
@@ -813,10 +827,13 @@ Produce at minimum:
 | Philosophical paper | n | n | n | n |
 | Opinion paper | n | n | n | n |
 | Experience paper | n | n | n | n |
+| Secondary study | n | n | n | n |
 | **Total** | n | n | n | n |
 
-State the sum check explicitly: the cross-tab total must equal the PRISMA
-included source count.
+State the sum check explicitly: the frequency table and cross-tab count
+reports (one row per SRC-NN) must sum to the PRISMA "reports of included
+studies" count. Where studies < reports (one study may have multiple
+reports), state both numbers.
 
 ### 6M.5 Quality assessment
 
@@ -856,7 +873,9 @@ Recommendations and in the Handoff (D14).
 2. Every included source classified on every facet; classification recorded
    in Appendix E.4 (SRC-NN → facet values).
 3. Frequency table and cross-tab of two facets present.
-4. Cross-tab counts sum to the included source count — stated explicitly.
+4. Frequency tables and cross-tab count reports (one row per SRC-NN) sum to
+   the PRISMA "reports of included studies" count — stated explicitly; where
+   studies differ from reports, both numbers are stated.
 5. Gaps and clusters stated as findings.
 6. No adoption verdicts present.
 7. Handoff lists a follow-up `systematic-literature-review` per gap (D14).
@@ -1029,6 +1048,7 @@ abstracts, per Anchor 6M. State how many facets and how many categories per face
 | Research type | Philosophical paper | n |
 | Research type | Opinion paper | n |
 | Research type | Experience paper | n |
+| Research type | Secondary study | n |
 | Topic | [category] | n |
 
 **Cross-tab (research type × topic):**
@@ -1041,9 +1061,10 @@ abstracts, per Anchor 6M. State how many facets and how many categories per face
 | Philosophical paper | n | n | n | n |
 | Opinion paper | n | n | n | n |
 | Experience paper | n | n | n | n |
+| Secondary study | n | n | n | n |
 | **Total** | n | n | n | n |
 
-_Cross-tab counts sum to [n] included sources — matches PRISMA included count [n]._
+_Frequency-table and cross-tab counts (one row per SRC-NN) sum to [n] reports of included studies — matches PRISMA "reports of included studies" [n]. Where studies ≠ reports, state both: studies [n], reports [n]._
 
 **Findings — gaps and clusters:**
 - [Cluster: high-concentration cell or category]
@@ -1115,7 +1136,7 @@ control, or adversarial ML). If no security surface:
 | Grey literature | Sources not peer-reviewed: practitioner books, company engineering blogs, white papers, standards, vendor documentation, talks, unreviewed preprints, experience reports. Documents from standards bodies (ISO, IEEE, etc.) and unreviewed arXiv/OSF deposits are tier-1 grey — local rules; Garousi's tiers do not list standards or preprints explicitly |
 | PRISMA 2020 | Reporting standard (checklist + flow diagram) every review method follows. Page et al. (2021), DOI 10.1136/bmj.n71 |
 | Classification scheme | The set of facets and categories used to classify all included sources in a mapping study; built by keywording of abstracts (Petersen et al. 2008, A5b, §2.4). Used by `mapping` only |
-| Facet | A dimension of the classification scheme; every included source is assigned one value per facet. The research-type facet (Table 3, A5b) uses the Wieringa et al. categories. Topic facets are derived from keywording |
+| Facet | A dimension of the classification scheme; every included source is assigned one value per facet. The research-type facet (Table 3, A5b) uses the Wieringa et al. categories, extended by this mode with "secondary study" as a seventh type for SLRs, mapping studies, and literature surveys. Topic facets are derived from keywording |
 
 ---
 
@@ -1191,7 +1212,7 @@ PRISMA included total.
 
 | SRC-NN | Research-type facet | Topic facet |
 |---|---|---|
-| SRC-01 | [validation research / evaluation research / solution proposal / philosophical paper / opinion paper / experience paper] | [topic category] |
+| SRC-01 | [validation research / evaluation research / solution proposal / philosophical paper / opinion paper / experience paper / secondary study] | [topic category] |
 
 ---
 
@@ -1214,7 +1235,7 @@ gap before finalising.
 | 10 | OVR-21 | PRISMA 2020 flow present with counts at every stage; for mlr: academic vs grey split | Yes |
 | 11 | OVR-22 | Every source reaching quality assessment scored 0–3 per criterion; IC/EC exclusions not scored; source status computed (worst-of; Impact 1 unknown excluded); every academic blocking result excluded or override recorded with reason; disposition recorded | mlr / slr / rapid |
 | 12 | OVR-23 | Every `INS-NN` has adopt/adapt/reject + confidence; rapid verdicts capped at moderate | mlr / slr / rapid |
-| 13 | OVR-24 | Classification scheme present (research-type and topic facets, keywording per A5b §2.4); every included source classified on every facet (SRC-NN → facet values in Appendix E.4); frequency table and cross-tab of two facets present; cross-tab counts sum to included count; gaps and clusters stated; no adoption verdicts | mapping |
+| 13 | OVR-24 | Classification scheme present (research-type and topic facets, including "secondary study" mode extension; keywording per A5b §2.4); every included source classified on every facet (SRC-NN → facet values in Appendix E.4); frequency table and cross-tab present; cross-tab counts (one row per SRC-NN) sum to PRISMA "reports of included studies" count; where studies ≠ reports both stated; gaps and clusters stated; no adoption verdicts | mapping |
 | 14 | OVR-25 | ACM SIGSOFT 8 Essential attributes self-check complete; rapid lists declared deviations | Yes |
 | 15 | OVR-26 | For `mlr`/`slr`/`rapid`: accessible full text required; a source without full text is "not retrieved" and receives no SRC-NN. For `mapping`: full text or opened abstract; abstract-only records are retrieved and receive SRC-NNs (D34). Every PRISMA count traces to the search log | Yes |
 
