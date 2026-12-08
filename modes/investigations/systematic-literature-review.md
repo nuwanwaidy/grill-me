@@ -1148,8 +1148,8 @@ None. *(List any open items as a numbered list when present.)*
 
 ## Appendix E — Review Records
 
-Excluded from the page budget (OVR-12). Applies to all methods; E.3 is stated
-as n/a for `mapping` (no quality assessment, A5b §3.2).
+Excluded from the page budget (OVR-12). Applies to all methods; for `mapping`
+E.3 states "None — not applicable" (no quality assessment, A5b §3.2).
 
 ### E.1 Search log
 
