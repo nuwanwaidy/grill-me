@@ -448,7 +448,7 @@ High-level system diagram as a bullet list: named components and directional arr
 | `SEQ-[ID]-01` | [event: file arrival / API call / message / cron / Temporal trigger] | [system action + output] |
 | `SEQ-[ID]-02` | ... | ... |
 
-*SEQ-IDs are unique and sequential within this `3.N` section (OVR-13). A REQ that
+*SEQ-IDs are unique and sequential within this `3.N` section (OVR-15). A REQ that
 implements a sequence cites its SEQ-ID.*
 
 #### Functional Requirements
@@ -527,7 +527,7 @@ abbreviation is a gap.*
 | R5 | [standard or literature] | External | [citation] |
 
 *Cited inline as [R1], [R2] … Every claim resting on an external source carries
-a citation (OVR-15).*
+a citation (OVR-17).*
 
 ---
 
@@ -611,7 +611,7 @@ If any check fails, resolve the gap before finalising the output.
 | 18 | At least one Security policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
 | 19 | SSQS composite ≥ 3.5 and all four dimensions ≥ 3 | Yes |
 | 20 | Handoff block present with all fields populated | Yes |
-| 21 | Review pass offered before finalising (OVR-11) | Yes |
+| 21 | Review pass offered before finalising (OVR-13) | Yes |
 
 ---
 
@@ -632,10 +632,10 @@ If any check fails, resolve the gap before finalising the output.
 - REQ table: two columns only, "The system shall..." phrasing, no Status column
 - SSQS score appears in both the Introduction and the Handoff block
 - Short sentences. Numbered and sub-numbered lists in place of prose wherever a
-  list carries the same meaning (OVR-16)
+  list carries the same meaning (OVR-18)
 - Cite a reference whenever a claim rests on one — [R1], [R2] against Appendix B.
-  An uncited external assertion is a gap, not a style choice (OVR-15)
+  An uncited external assertion is a gap, not a style choice (OVR-17)
 - When published across pages, every page title carries its number —
-  `1.0 Overall Description`, `3.1 <Feature>`, `Appendix B — References` (OVR-17)
+  `1.0 Overall Description`, `3.1 <Feature>`, `Appendix B — References` (OVR-19)
 - Publishing is approval-gated (PVR-08). Produce the .md, let the author read it,
   publish only on explicit approval

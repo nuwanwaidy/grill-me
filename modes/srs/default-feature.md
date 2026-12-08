@@ -290,7 +290,7 @@ Confirm which Tech Stack components are used:
 > step, and what each system returns. Include at least one error path."*
 
 Each sequence gets an ID: `SEQ-[FEATURE_SHORT_ID]-[NN]`, zero-padded, unique and
-sequential within this `3.N` section (OVR-13). A REQ implementing a sequence
+sequential within this `3.N` section (OVR-15). A REQ implementing a sequence
 cites its SEQ-ID.
 
 Sequences must be extracted as Mermaid-ready actor→message triples:
@@ -447,7 +447,7 @@ sequenceDiagram
 | `REQ-[ID]-01` | The system shall [concise, unambiguous, independently verifiable] |
 | `REQ-[ID]-02` | The system shall ... |
 
-*REQ-IDs and SEQ-IDs are unique and sequential within this section (OVR-13).
+*REQ-IDs and SEQ-IDs are unique and sequential within this section (OVR-15).
 A REQ implementing a sequence cites its SEQ-ID.*
 
 ---

@@ -522,8 +522,8 @@ that does not name this mode.
 | OVR-02 | ≥1 Workflow ID named |
 | OVR-03 | ≥1 Security policy term cited |
 | OVR-06 | Handoff block present, all fields populated |
-| OVR-10 | ≤ 6 pages including the process flow diagram |
-| OVR-11 | Review pass offered before finalising |
+| OVR-12 | ≤ 6 pages including the process flow diagram |
+| OVR-13 | Review pass offered before finalising |
 
 ---
 

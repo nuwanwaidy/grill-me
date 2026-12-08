@@ -70,8 +70,8 @@ For guidance on when and how to edit `SKILL.md` itself, see
 - Lifecycle stage per mode
 - Handoff chain (what each mode accepts and produces)
 - Rating methods per mode (`rice` · `wiegers` · `moscow` · `ssqs`)
-- Output validation rules (OVR-01 through OVR-10)
-- Page budget per mode (via OVR-10)
+- Output validation rules (OVR-01 through OVR-26)
+- Page budget per mode (via OVR-12)
 
 ### OVR rules
 
@@ -83,19 +83,25 @@ Rules currently in effect:
 
 | ID | Description | Scope |
 |---|---|---|
-| OVR-01 | At least one `BusinessObjective.*` term named | all |
-| OVR-02 | At least one Workflow ID named | all |
-| OVR-03 | At least one SIEM policy term cited | all |
-| OVR-04 | RICE score computed (all four components) | Brief · PRD · Epic · Feature |
-| OVR-05 | Wiegers score computed (all four dimensions, 1–5) | Brief · PRD · Epic · Feature · Investigation |
-| OVR-06 | Handoff block present with all fields populated | all |
-| OVR-07 | Sequence diagram present | Epic · Feature |
-| OVR-08 | Upstream Brief loaded before anchoring | Epic · Feature · Spec |
-| OVR-09 | SSQS composite ≥ 3.5 and all four dimensions ≥ 3 | Spec |
-| OVR-10 | Output length within page budget | all |
-
-_OVR-11 through OVR-19 are defined in config.yml output_validation_rules._
-
+| OVR-01 | At least one `BusinessObjective.*` term named | Brief · Epic · User Story · Investigation · SRS-Full · Systematic Literature Review |
+| OVR-02 | At least one Workflow ID named | Brief · Epic · User Story · Investigation · SRS-Full · Systematic Literature Review |
+| OVR-03 | At least one Security policy term cited | SRS-Full · Tech Story · Investigation |
+| OVR-04 | RICE score computed (all four components) | Brief · Epic |
+| OVR-05 | Wiegers score computed (all four dimensions, 1–5) | Brief · Epic |
+| OVR-06 | Handoff block present with all fields populated | Brief · User Story · Epic · SRS-Feature · SRS-Full · SRS-Analytics · Tech Story · Release Note · White-paper · Investigation · Systematic Literature Review |
+| OVR-07 | Sequence diagram present | Epic · SRS-Feature · SRS-Full |
+| OVR-08 | Use Case diagram present | SRS-Full |
+| OVR-09 | Class diagram present | SRS-Full · SRS-Feature |
+| OVR-10 | Upstream Brief loaded before anchoring | SRS-Full |
+| OVR-11 | SSQS composite ≥ 3.5 and all four dimensions ≥ 3 | SRS-Full |
+| OVR-12 | Output length within page budget | Brief · Epic · SRS-Feature · SRS-Full · SRS-Analytics · User Story · Tech Story · Release Note · White-paper · Investigation · Systematic Literature Review |
+| OVR-13 | Review pass offered before finalising | Brief · Epic · SRS-Feature · SRS-Full · SRS-Analytics · User Story · Tech Story · Release Note · White-paper · Investigation · Systematic Literature Review |
+| OVR-14 | SRS §3.0 structure: every feature is a `### 3.N` section with all three blocks | SRS-Full · SRS-Feature |
+| OVR-15 | REQ-IDs and SEQ-IDs unique and sequential within their `3.N` section | SRS-Full · SRS-Feature |
+| OVR-16 | Appendices present and in order; empty ones state "None" | Epic · SRS-Full · Systematic Literature Review |
+| OVR-17 | Every external claim cites Appendix B | Epic · SRS-Full · SRS-Feature · SRS-Analytics · Systematic Literature Review |
+| OVR-18 | Writing style: short sentences, lists over prose | Brief · Epic · SRS-Feature · SRS-Full · SRS-Analytics · User Story · Tech Story · Release Note · White-paper · Investigation · Systematic Literature Review |
+| OVR-19 | Page titles carry a numbering scheme when published across pages | SRS-Full · SRS-Analytics |
 | OVR-20 | Protocol recorded before any search runs: PICOC, search strings, sources, inclusion/exclusion criteria, review method | Systematic Literature Review |
 | OVR-21 | PRISMA 2020 flow present with counts at every stage; for mlr: academic vs grey split | Systematic Literature Review |
 | OVR-22 | Every source reaching quality assessment scored 0–3 per criterion; blocking and override rules applied | Systematic Literature Review (mlr · slr · rapid) |

@@ -18,7 +18,7 @@ stop — something is wrong. See [`modify-skill.md`](modify-skill.md).
 [ ] 3. Add the config.yml entry
 [ ] 4. Add or update OVR rules
 [ ] 5. Choose and configure the rating method
-[ ] 6. Set the page budget (OVR-10)
+[ ] 6. Set the page budget (OVR-12)
 [ ] 7. Update the folder conventions comment in config.yml (if new folder)
 [ ] 8. Update README.md active modes table and repo tree
 [ ] 9. Update docs/productwiki/architecture.md OVR table and rating methods table
@@ -51,7 +51,7 @@ Answer these questions before writing anything:
 
 **Page budget**
 - How many A4 pages should the output fit? (~500 words/page; diagrams = 1 page each)
-- This becomes the OVR-10 entry for this mode
+- This becomes the OVR-12 entry for this mode
 
 **Sequence diagram**
 - Does this artefact include a Mermaid sequence diagram?
@@ -137,10 +137,10 @@ include a row for every OVR rule that applies to this mode. Use this template:
 | N | At least one BusinessObjective.* term named (OVR-01) | Yes |
 | N | At least one Workflow ID named (OVR-02) | Yes |
 | N | At least one Security policy term cited (OVR-03) | Yes |
-| N | [rating method check — OVR-04/05/09] | Yes |
+| N | [rating method check — OVR-04/05/11] | Yes |
 | N | Handoff block present (OVR-06) | Yes |
 | N | [sequence diagram check — OVR-07, if applicable] | Yes |
-| N | Output within page budget (OVR-10) | Yes |
+| N | Output within page budget (OVR-12) | Yes |
 ```
 
 ---
@@ -204,13 +204,16 @@ Check every existing OVR rule and ask: should this rule apply to the new mode?
 | OVR-05 | Add if mode uses `wiegers` |
 | OVR-06 | Always `all` |
 | OVR-07 | Add if mode produces a sequence diagram |
-| OVR-08 | Add if mode has `requires_brief: true` |
-| OVR-09 | Add if mode uses `ssqs` |
-| OVR-10 | Always `all` — add page budget line to the rule's description table |
+| OVR-08 | Add if mode produces a Use Case diagram |
+| OVR-09 | Add if mode produces a Class diagram |
+| OVR-10 | Add if mode has `requires_brief: true` |
+| OVR-11 | Add if mode uses `ssqs` |
+| OVR-12 | Always `all` — add page budget line to the rule's description table |
+| OVR-13 | Always `all` — the review-pass offer |
 
-### Adding OVR-10 page budget
+### Adding OVR-12 page budget
 
-OVR-10 contains a page budget table in its `description`. Add a line:
+OVR-12 contains a page budget table in its `description`. Add a line:
 
 ```yaml
         default-<name>       ≤ N pages

@@ -42,7 +42,7 @@ If `review_mode_prompt: true` in config.yml, ask before presenting the menu:
 Type the mode name or just press enter for **guided** (default).
 
 Every mode ends with the same offer: a section-by-section review pass before
-the document is finalised (OVR-11, Step 8). Choosing `express` or `auto` does
+the document is finalised (OVR-13, Step 8). Choosing `express` or `auto` does
 not skip it.
 
 ---
@@ -188,7 +188,7 @@ Apply this UI at minimum for:
 - Platform Capabilities (when architecture components are being confirmed)
 - Business Objectives (at Anchor 2)
 
-## Step 8: Run the grilling session, then offer the review pass (OVR-11)
+## Step 8: Run the grilling session, then offer the review pass (OVR-13)
 
 Follow the sub-skill file exactly. It defines the questions, adaptive logic,
 and output format. Do not improvise the structure.
@@ -221,11 +221,11 @@ Check at minimum, for the modes each rule actually lists:
 4. At least one `BusinessObjective.*` term is named (OVR-01)
 5. At least one Workflow ID is named (OVR-02)
 6. Handoff block is present and all fields populated (OVR-06)
-7. Page budget not exceeded (OVR-10)
-8. The review pass was offered (OVR-11)
+7. Page budget not exceeded (OVR-12)
+8. The review pass was offered (OVR-13)
 9. Structural rules for this mode — `3.N` sections, `SEQ-[ID]-NN` and
    `REQ-[ID]-NN` uniqueness, appendices, citations, page-title numbering
-   (OVR-12 … OVR-17), for the modes those rules name
+   (OVR-14 … OVR-19), for the modes those rules name
 
 **A rule applies only to the modes in its `applies_to` list.** Never apply a
 rule to a mode it does not name — `all` is not a valid value, and a mode's
