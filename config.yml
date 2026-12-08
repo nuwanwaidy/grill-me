@@ -527,7 +527,7 @@ modes:
     status: active
     folder: investigations
     lifecycle_stage: IDEATION
-    handoff_accepts: [default-review, default-brief, default-srs]
+    handoff_accepts: [default-review, default-brief, default-srs, systematic-literature-review]
     handoff_produces: [default-review, default-brief, default-srs, default-feature, systematic-literature-review]
     review_modes: [guided, express]
     default_review_mode: guided

@@ -39,7 +39,7 @@ conflicts resolve by taking main's copy (CI rebuilds).
 | D10 | Appendix B = `SRC-NN` source table; Appendix C = PRISMA/map diagram scripts; body cites `SRC-NN` | Reuses OVR-16/17 |
 | D11 | OVR-12 body-only budget: mlr/slr ≤ 8, rapid ≤ 4, mapping ≤ 5 pages; Appendices B, C excluded | Source table is the bulk |
 | D12 | No IVR (mode can start from a question); no PVR (local `.md`; ClickUp push is manual) | Grill Q6 |
-| D13 | `handoff_accepts: [default-review, default-brief, default-srs]` | |
+| D13 | `handoff_accepts: [default-review, default-brief, default-srs, systematic-literature-review]` | A map hands off a scoped follow-up review to this same mode (fixed 2026-12-08) |
 | D14 | `handoff_produces: [default-review, default-brief, default-srs, default-feature, systematic-literature-review]`; not `default-investigation` (no file) | Mapping → scoped follow-up review |
 | D15 | Add `systematic-literature-review` to `default-review.handoff_produces` (additive) | Survey R2 |
 | D16 | Handoff field `Originating request` records the upstream ID/link verbatim; no spike-ID format imposed | docs/TODO.md §3.1 stays open |
