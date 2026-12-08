@@ -10,7 +10,7 @@ objective, architecture component, data domain, and workflow — not generic AI 
 What makes grill-me different from a generic AI document generator: every
 session is grounded in `governance-canonical.md`. Claude names your actual
 domains (`social_marketing__ad_performance`), your actual systems
-(PRISM · θCortex · AgentForge · mdx-gov-hub), your actual workflows, and your
+(PRISM · θCortex · AgentForge · gov-hub), your actual workflows, and your
 actual objectives before you say them — then drills adaptively based on what's
 strong, thin, or missing in your answers.
 
@@ -167,7 +167,7 @@ grill-me-engdocs/
 
 `_context/governance-canonical.md` grounds every session. It is
 **CI-generated** from YAML source files in
-`github.com/Madgicx/madgicx-governance-hub` via `generate_canonical.py`.
+`github.com/Madgicx/gov-hub` via `generate_canonical.py`.
 Do not edit manually — edit source yml files and regenerate.
 
 ---

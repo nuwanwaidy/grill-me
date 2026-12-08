@@ -230,9 +230,9 @@ end
 
 - Never accept free prose — drill until every step has a named sender,
   named receiver, and named message
-- For OperX epics: actors typically include Engineer, engdocs, mdx-gov-hub,
+- For OperX epics: actors typically include Engineer, engdocs, gov-hub,
   clickup-doc-structurer, roocode
-- For TrustX epics: actors typically include PRISM, mdx-gov-hub, AgentForge,
+- For TrustX epics: actors typically include PRISM, gov-hub, AgentForge,
   Langfuse, MCP endpoint
 - A Mermaid sequence diagram will be appended to the epic output
 

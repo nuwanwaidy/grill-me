@@ -1,6 +1,6 @@
-# governance-canonical.md is generated via CI/CD from github.com/madgicx/datahub
+# governance-canonical.md is generated via CI/CD from github.com/Madgicx/gov-hub
 # It is committed here as a convenience snapshot but should never be edited manually.
-# The authoritative source is the datahub repository.
+# The authoritative source is the gov-hub repository.
 
 # Environment variables — never commit
 .env

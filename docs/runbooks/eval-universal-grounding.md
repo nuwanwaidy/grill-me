@@ -50,7 +50,7 @@ Run this protocol when:
    > *"I want to build something that helps our marketing team understand their ad performance better."*
 4. Check Claude's first response. It must name at least one of:
    - A domain ID (e.g. `social_marketing__ad_performance`)
-   - A system name (PRISM · θCortex · DataHub · AgentForge · mdx-gov-hub)
+   - A system name (PRISM · θCortex · DataHub · AgentForge · gov-hub)
    - A value stream (CustomerX · OperX · TrustX)
    - A `BusinessGoals.*` term
 5. **Pass:** canonical term named in turn 1

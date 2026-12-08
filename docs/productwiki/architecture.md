@@ -164,11 +164,11 @@ The file contains:
 - Workflows with IDs
 - Platform capabilities (PLAT-CAP-01..28)
 - SIEM canonical family (SEC-POL · SEC-STD · SEC-RB · SEC-SOP)
-- Tech stack — PRISM · θCortex · AgentForge · mdx-gov-hub
+- Tech stack — PRISM · θCortex · AgentForge · gov-hub
 - Canonical glossary (~190 terms)
 
 **This file is CI-generated.** It is produced from YAML source files in
-`github.com/Madgicx/madgicx-governance-hub` via `generate_canonical.py`
+`github.com/Madgicx/gov-hub` via `generate_canonical.py`
 and synced here by `sync-canonical.yml`. Do not edit it manually.
 
 ---
