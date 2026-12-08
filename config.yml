@@ -239,6 +239,18 @@ output_validation_rules:
     applies_to: [systematic-literature-review]
     methods: [mlr, slr, rapid]
 
+  - id: OVR-24
+    description: >
+      Classification scheme present (at least research-type facet per Wieringa
+      et al. as recorded in Petersen et al. 2008 Table 3, and a topic facet
+      from keywording of abstracts); every included source classified on every
+      facet (SRC-NN → facet values recorded in Appendix E.4); map present as a
+      frequency table and a cross-tab of two facets; cross-tab counts sum to
+      the PRISMA included source count; gaps and clusters stated as findings;
+      no adoption verdicts.
+    applies_to: [systematic-literature-review]
+    methods: [mapping]
+
   - id: OVR-25
     description: >
       ACM SIGSOFT Empirical Standards "Systematic Reviews" self-check on the

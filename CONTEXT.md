@@ -75,3 +75,11 @@ _Avoid_: seed set (seed set is Wohlin's start set for snowballing — a distinct
 **Override**:
 An author decision to include an academic source that triggered a blocking criterion (Design or Conclusions < 2), accompanied by a written reason. The source is flagged `override` in the disposition. Acceptable to OVR-22.
 _Avoid_: waiver, exception
+
+**Classification scheme**:
+The set of facets and categories used to classify all included sources in a mapping study. Built by keywording of abstracts (Petersen et al. 2008). Every included source is assigned a value on every facet. Used by the `mapping` review method only.
+_Avoid_: coding scheme (SIGSOFT term for a different concept)
+
+**Facet**:
+A dimension of a classification scheme in a mapping study. Each facet assigns one category to every included source. The research-type facet (Wieringa et al., as recorded in Petersen et al. 2008 Table 3) is a required facet. Topic facets are derived from keywording of abstracts.
+_Avoid_: dimension, axis (use facet)

@@ -16,7 +16,7 @@ This mode needs web search to execute the search phase (Anchors 3–6). Before t
 3. Pre-protocol availability probes (testing whether a source or API is reachable) are allowed before the protocol is fixed. Log each probe in the search log with purpose `probe`; probe rows are excluded from PRISMA counts.
 4. Never fabricate sources, counts, or scores regardless of web-access status.
 
-**Evidence rubric scale (ADR-0001):**
+**Evidence rubric scale (ADR-0001) — mlr, slr, rapid only; mapping does not quality-assess sources (Petersen et al. 2008):**
 Source quality scoring uses a 0–3 rubric (0 absent / 1 implied / 2 explicit /
 3 traceable), adapted from the hve-core ISO 29148 quality gate. This is an
 evidence rubric applied by the reviewer — not a rating scale asked of the user —
@@ -226,6 +226,13 @@ Standard mlr exclusion criteria (add to the protocol; refine as needed):
 - Derivative content: templates, aggregators, or rewrites whose originating source
   is already in the record set.
 - No identifiable author or title at screening.
+
+**Mapping broader inclusion (A5b, §3.2):**
+For `mapping`, use broader inclusion criteria — the goal is to map the landscape of
+what exists, not to assess evidence quality. Quality is not an inclusion or exclusion
+criterion; sources are not evaluated for quality after inclusion (Petersen et al.
+2008). Retain language, date, and topic criteria; do not add quality-based exclusion
+thresholds.
 
 **Rapid declared deviations (record in the protocol if method is `rapid`):**
 
@@ -592,8 +599,7 @@ substitute for an assessment of evidence strength.
 
 ## Anchor 6 — Adoption verdict
 
-Applies to: `mlr`, `slr`, `rapid`. For `mapping`, see the placeholder at the
-end of this section.
+Applies to: `mlr`, `slr`, `rapid`. For `mapping`, see Anchor 6M.
 
 ### 6.1 Verdict per INS-NN
 
@@ -673,9 +679,124 @@ trigger in the output's Limitations or Recommendations section.
 
 ---
 
-> **Mapping anchor (step 6):** The classification scheme, map, and OVR-24
-> checks for `mapping` are defined in step 6. No adoption verdicts are
-> produced for the `mapping` review method.
+## Anchor 6M — Classification and map
+
+Applies to: `mapping` only. For `mapping`, Anchors 4 and 5 do not apply.
+
+### 6M.1 What a mapping study answers
+
+A mapping study aims at classification, thematic analysis, and identifying
+publication fora (Petersen et al. 2008, A5b, §3.2). It catalogues what
+literature exists on a topic. Mapping studies are broader and shallower than
+reviews; they do not establish the state of evidence. No adoption verdicts are
+produced.
+
+### 6M.2 Classification scheme
+
+Classification is built by keywording of abstracts (A5b, §2.4, Figure 2):
+
+1. Read each included source's abstract for keywords and context.
+2. When an abstract is poor, also read the introduction and conclusion.
+3. Combine keywords into categories — this forms the classification scheme.
+4. Update the scheme during extraction as new categories emerge.
+
+The scheme must include at minimum:
+
+- **Research-type facet** (from Wieringa et al., as recorded in A5b Table 3):
+  validation research, evaluation research, solution proposal, philosophical
+  papers, opinion papers, experience papers.
+- **Topic facet**: categories derived from keywording specific to the research
+  question.
+
+A5b does not explicitly record a "contribution type" facet — it is not added.
+
+### 6M.3 Data extraction and classification
+
+Classification for mapping is lighter than MLR extraction. For each included
+source, record one classification row in Appendix E.4:
+
+| Field | Content |
+|---|---|
+| `SRC-NN` | Assigned identifier |
+| Research-type facet | One of: validation research / evaluation research / solution proposal / philosophical paper / opinion paper / experience paper |
+| Topic facet | One topic category from the classification scheme (assign the dominant category when several apply) |
+
+No `INS-NN` identifiers are assigned in mapping. No Garousi or Kitchenham
+rubric scores are computed.
+
+### 6M.4 The map
+
+Produce at minimum:
+
+**Frequency table per facet** — count of sources per category:
+
+| Facet | Category | Count |
+|---|---|---|
+| Research type | Validation research | n |
+| Research type | Evaluation research | n |
+| Research type | Solution proposal | n |
+| Research type | Philosophical paper | n |
+| Research type | Opinion paper | n |
+| Research type | Experience paper | n |
+| Topic | [category] | n |
+
+**Cross-tab of two facets** (e.g. research type × topic):
+
+| | [Topic A] | [Topic B] | [Topic C] | Total |
+|---|---|---|---|---|
+| Validation research | n | n | n | n |
+| Evaluation research | n | n | n | n |
+| Solution proposal | n | n | n | n |
+| Philosophical paper | n | n | n | n |
+| Opinion paper | n | n | n | n |
+| Experience paper | n | n | n | n |
+| **Total** | n | n | n | n |
+
+State the sum check explicitly: the cross-tab total must equal the PRISMA
+included source count.
+
+### 6M.5 Quality assessment
+
+"In maps, the articles are not evaluated regarding their quality" (Petersen
+et al. 2008, A5b, §3.2). No rubric scoring is performed. Appendix E.3 is
+not applicable for `mapping`.
+
+### 6M.6 Findings
+
+State gaps and clusters as findings — not as adoption verdicts:
+
+- **Clusters**: cells or categories with high source concentration.
+- **Gaps**: cells or categories with zero or few sources — candidate topics
+  for a follow-up systematic review (D14).
+
+No `INS-NN` confidence levels are assigned; no adopt/adapt/reject verdicts
+are produced.
+
+### 6M.7 Output and next steps
+
+The output section §6M presents the classification map in place of an
+adoption-verdict table. Gaps become scoped questions for a follow-up
+`systematic-literature-review` (mlr or slr), referenced in §8
+Recommendations and in the Handoff (D14).
+
+**Drill-in triggers:**
+
+| If they say... | Ask... |
+|---|---|
+| "Some sources don't fit any category" | "Create a new category or update the scheme — it is updated during extraction (A5b §2.4)." |
+| Cross-tab counts do not sum to included count | "Every included source must appear exactly once per facet. Check for unclassified sources." |
+| Author wants adoption verdicts | "Mapping produces a classification map, not adoption verdicts. For verdicts, start a follow-up review (mlr or slr) with a scoped question from the gaps." |
+
+**Satisfied when (OVR-24):**
+1. Classification scheme present — at least research-type and topic facets,
+   built by keywording of abstracts (A5b §2.4).
+2. Every included source classified on every facet; classification recorded
+   in Appendix E.4 (SRC-NN → facet values).
+3. Frequency table and cross-tab of two facets present.
+4. Cross-tab counts sum to the included source count — stated explicitly.
+5. Gaps and clusters stated as findings.
+6. No adoption verdicts present.
+7. Handoff lists a follow-up `systematic-literature-review` per gap (D14).
 
 ---
 
@@ -817,11 +938,53 @@ agreements, disagreements, and gaps explicitly.]
 
 ## 6. Adoption Verdicts
 
-*(Omit for `mapping`. See §7 Limitations for rapid confidence ceiling.)*
+*(`mlr`, `slr`, `rapid` only. For `mapping`, omit this section — see §6M. See §7 Limitations for rapid confidence ceiling.)*
 
 | INS-NN | Instrument / approach | Verdict | Confidence | Rationale | SRC refs |
 |---|---|---|---|---|---|
 | INS-01 | | adopt / adapt / reject | high / moderate / low / very low | | SRC-01, SRC-02 |
+
+---
+
+## 6M. Classification Map
+
+*(`mapping` only. For `mlr`, `slr`, `rapid`, omit this section.)*
+
+**Classification scheme:** [Describe facets and categories built by keywording of
+abstracts, per Anchor 6M. State how many facets and how many categories per facet.]
+
+**Frequency table:**
+
+| Facet | Category | Count |
+|---|---|---|
+| Research type | Validation research | n |
+| Research type | Evaluation research | n |
+| Research type | Solution proposal | n |
+| Research type | Philosophical paper | n |
+| Research type | Opinion paper | n |
+| Research type | Experience paper | n |
+| Topic | [category] | n |
+
+**Cross-tab (research type × topic):**
+
+| | [Topic A] | [Topic B] | [Topic C] | Total |
+|---|---|---|---|---|
+| Validation research | n | n | n | n |
+| Evaluation research | n | n | n | n |
+| Solution proposal | n | n | n | n |
+| Philosophical paper | n | n | n | n |
+| Opinion paper | n | n | n | n |
+| Experience paper | n | n | n | n |
+| **Total** | n | n | n | n |
+
+_Cross-tab counts sum to [n] included sources — matches PRISMA included count [n]._
+
+**Findings — gaps and clusters:**
+- [Cluster: high-concentration cell or category]
+- [Gap: empty or sparse cell or category — candidate question for follow-up review]
+
+**Next:** Follow-up `systematic-literature-review` (mlr or slr) with a scoped
+question per gap identified above (D14).
 
 ---
 
@@ -864,7 +1027,7 @@ control, or adversarial ML). If no security surface:
 | Originating request | [verbatim ID or link, D16] |
 | BusinessGoals | `BusinessGoals.[term]` |
 | Workflow ID | |
-| Verdict summary | [one-line summary of key adoption verdicts — or "classification map" for mapping] |
+| Verdict summary | [`mlr`/`slr`/`rapid`: one-line summary of key adoption verdicts — `mapping`: "classification map: N sources; clusters in [facet/category]; gaps in [facet/category]"] |
 | Upstream provided | [document ID / link, or "none"] |
 | Produces | [next mode(s) from handoff_produces] |
 | ClickUp URL | [set by PVR-07 after publishing, or "not published"] |
@@ -883,6 +1046,8 @@ control, or adversarial ML). If no security surface:
 | Search log | Record of every search actually executed: purpose, query, source, date, hits reported, records taken. Full records in Appendix E.1 |
 | Grey literature | Sources not peer-reviewed: practitioner books, company engineering blogs, white papers, standards, vendor documentation, talks, unreviewed preprints, experience reports. Documents from standards bodies (ISO, IEEE, etc.) and unreviewed arXiv/OSF deposits are tier-1 grey — local rules; Garousi's tiers do not list standards or preprints explicitly |
 | PRISMA 2020 | Reporting standard (checklist + flow diagram) every review method follows. Page et al. (2021), DOI 10.1136/bmj.n71 |
+| Classification scheme | The set of facets and categories used to classify all included sources in a mapping study; built by keywording of abstracts (Petersen et al. 2008, A5b, §2.4). Used by `mapping` only |
+| Facet | A dimension of the classification scheme; every included source is assigned one value per facet. The research-type facet (Table 3, A5b) uses the Wieringa et al. categories. Topic facets are derived from keywording |
 
 ---
 
@@ -891,6 +1056,9 @@ control, or adversarial ML). If no security surface:
 | SRC-NN | Full reference | Link / DOI | Text opened at | Type | Tier (grey) | Rubric status | Disposition |
 |---|---|---|---|---|---|---|---|
 | SRC-01 | | | [host URL if different from Link; "same" if identical] | academic / grey | 1 / 2 / 3 / N/A | COVERED / CAUTION / RISK | included / included — override / excluded — reason |
+
+*For `mapping`: "Rubric status" = N/A (no quality assessment per A5b §3.2).
+"Disposition" = included / excluded (screening decisions still apply).*
 
 ---
 
@@ -935,15 +1103,26 @@ logged here.
 
 ### E.3 Per-criterion rubric scores
 
+Applies to: `mlr`, `slr`, `rapid`. Not applicable for `mapping` — quality
+assessment is not performed in mapping studies (Petersen et al. 2008, A5b, §3.2).
+
 One block per assessed source (SRC-NN). Grey: 8 criteria (Garousi Table 7, A1).
 Academic: 4 criteria (Kitchenham groupings, A2). Include justification for any
-blocking criterion (Design or Conclusions < 2 for academic) and for any
-override.
+blocking criterion (Design or Conclusions < 2 for academic) and for any override.
 
-### E.4 Extraction records
+### E.4 Extraction records / Classification records
 
-One record per included source: SRC-NN, source type, key findings related to
-PICOC, instruments identified (INS-NN), limitations noted by the source.
+For `mlr`, `slr`, `rapid` — one record per included source: SRC-NN, source type,
+key findings related to PICOC, instruments identified (INS-NN), limitations noted
+by the source.
+
+For `mapping` — one classification record per included source (SRC-NN → facet
+values). Every included source must appear in this table; counts must match the
+PRISMA included total.
+
+| SRC-NN | Research-type facet | Topic facet(s) |
+|---|---|---|
+| SRC-01 | [validation research / evaluation research / solution proposal / philosophical paper / opinion paper / experience paper] | [topic category] |
 
 ---
 
@@ -959,14 +1138,14 @@ gap before finalising.
 | 3 | OVR-06 | Handoff block present, all fields populated | Yes |
 | 4 | OVR-12 | Body (Metadata through Handoff) + Appendices A and D + diagrams (1 page each) within budget: mlr/slr ≤ 8 · rapid ≤ 4 · mapping ≤ 5 pages; Appendices B, C and E excluded from count | Yes |
 | 5 | OVR-13 | Grilled review pass offered before finalising. For worked examples without a live author: record as offered to and accepted/declined by the author proxy | Yes |
-| 6 | OVR-16 | Appendices A B C D present and in order; none omitted — "None" stated explicitly when empty; Appendix E (review records) also present for this mode | Yes |
+| 6 | OVR-16 | Appendices A B C D present and in order; none omitted — "None" stated explicitly when empty; Appendix E (review records) also present for this mode; for `mapping` E.3 is omitted (n/a) and E.4 holds classification records | Yes |
 | 7 | OVR-17 | Every claim cites a `SRC-NN`; every `SRC-NN` has a row in Appendix B | Yes |
 | 8 | OVR-18 | Short sentences; numbered lists; no prose paragraph > 4 lines outside rationale | Yes |
 | 9 | OVR-20 | Protocol recorded: PICOC, search strings, sources, inclusion/exclusion criteria, review method | Yes |
 | 10 | OVR-21 | PRISMA 2020 flow present with counts at every stage; for mlr: academic vs grey split | Yes |
 | 11 | OVR-22 | Every source reaching quality assessment scored 0–3 per criterion; IC/EC exclusions not scored; source status computed (worst-of; Impact 1 unknown excluded); every academic blocking result excluded or override recorded with reason; disposition recorded | mlr / slr / rapid |
 | 12 | OVR-23 | Every `INS-NN` has adopt/adapt/reject + confidence; rapid verdicts capped at moderate | mlr / slr / rapid |
-| 13 | OVR-24 | Classification scheme + map present; no adoption verdicts | mapping — defined in step 6 |
+| 13 | OVR-24 | Classification scheme present (research-type and topic facets, keywording per A5b §2.4); every included source classified on every facet (SRC-NN → facet values in Appendix E.4); frequency table and cross-tab of two facets present; cross-tab counts sum to included count; gaps and clusters stated; no adoption verdicts | mapping |
 | 14 | OVR-25 | ACM SIGSOFT 8 Essential attributes self-check complete; rapid lists declared deviations | Yes |
 | 15 | OVR-26 | Every `SRC-NN` has a retrievable link or DOI; every PRISMA count traces to the search log. A source with no accessible full text is recorded as "not retrieved" and receives no SRC-NN | Yes |
 
@@ -1004,16 +1183,15 @@ Note: PRISMA 2020 flow (OVR-21) and quality assessment (OVR-22) are
    statement about the evidence, not a failure.
 6. For `rapid`: state the declared deviations in §2 Protocol and §7
    Limitations. Never suppress them.
-7. For `mapping`: the output ends at §3 (PRISMA flow) plus the classification
-   map. Sections 4–8 and OVR-22/23 do not apply; OVR-24 is added in step 6.
+7. For `mapping`: present §3 (PRISMA flow) and §6M (Classification Map); omit
+   §4 Quality Summary, §5 Synthesis, and §6 Adoption Verdicts. OVR-22 and
+   OVR-23 do not apply; OVR-24 applies (Anchor 6M).
 8. Canonical terms come from `_context/governance-canonical.md` — never
    invented.
 
 ---
 
-> **Step 6 and step 7 placeholders:**
-> - **Mapping anchor (step 6):** classification scheme, map, and OVR-24
->   checks are defined in step 6. OVR-24 is not yet in config.yml.
-> - **SLR and rapid variant detail (step 7):** full end-to-end paths for
->   `slr` (grey literature as supplementary, not first-class) and `rapid`
->   (time-box, reduced sources, single-pass screening) are defined in step 7.
+> **Step 7 placeholder:**
+> **SLR and rapid variant detail (step 7):** full end-to-end paths for
+> `slr` (grey literature as supplementary, not first-class) and `rapid`
+> (time-box, reduced sources, single-pass screening) are defined in step 7.
