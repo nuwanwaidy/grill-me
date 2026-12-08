@@ -190,6 +190,12 @@ output_validation_rules:
       `Appendix B — References`), so page order and hierarchy survive the split.
     applies_to: [default-srs, default-srs-analytics]
 
+  - id: OVR-20
+    description: >
+      Protocol recorded before any search runs: PICOC, search strings, sources,
+      inclusion/exclusion criteria, and review method.
+    applies_to: [systematic-literature-review]
+
 # Note: default-review is deliberately absent from every rule
 # above. It is a reviewer due-diligence interview, not an authored artefact —
 # it names no BusinessGoals term, cites no security policy, and carries its own
@@ -420,6 +426,30 @@ modes:
     default_review_mode: guided
     rating_methods: [wiegers]
     supports_upload: [prior_artefact, rating_table]
+
+  - id: systematic-literature-review
+    menu_number: 12
+    label: "Systematic Literature Review"
+    description: "Interview fixes the research protocol; then Claude searches, screens, scores and synthesises published evidence — reported to PRISMA 2020"
+    triggers:
+      - "12"
+      - "systematic literature review"
+      - "literature review"
+      - "lit review"
+      - "mlr"
+      - "slr"
+      - "rapid review"
+      - "mapping study"
+    path: "modes/investigations/systematic-literature-review.md"
+    status: coming_soon
+    folder: investigations
+    lifecycle_stage: IDEATION
+    handoff_accepts: [default-review, default-brief, default-srs]
+    handoff_produces: [default-review, default-brief, default-srs, default-feature, systematic-literature-review]
+    review_modes: [guided, express]
+    default_review_mode: guided
+    rating_methods: []
+    supports_upload: [prior_artefact]
 
   # ---------------------------------------------------------------------------
   # REVIEW — reviewer due diligence on any upstream document

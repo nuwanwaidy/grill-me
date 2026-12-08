@@ -47,6 +47,7 @@ conflicts resolve by taking main's copy (CI rebuilds).
 | D18 | Version: `"0.9"` committed on PR #4; this feature `"0.10"` | |
 | D19 | Definition of done: MLR worked example + mapping demonstration both pass | Only real validation of the template |
 | D20 | Status `coming_soon` from first config commit; flips to `active` only in step 8 | Menu never points at a missing/partial mode |
+| D21 | Default review method by origin: a **spike** (≥ 2 weeks) defaults to `mlr`, with `slr`/`mapping` offered; a **tech-story approach check** (confirming an approach, days) defaults to `rapid`; standalone requests choose freely. Time box recorded in the protocol | Spikes are serious, multi-week work; approach checks are not (grill 2026-12-08) |
 
 ### New OVR rules (all `applies_to: [systematic-literature-review]`)
 

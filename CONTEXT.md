@@ -18,6 +18,16 @@ _Avoid_: rubric
 A score applied by the reviewer to a source or artefact, not asked of the user; a mode may define its own range (e.g. 0–3).
 _Avoid_: rating, scoring question
 
+### Investigations
+
+**Spike**:
+A serious, time-boxed investigation of at least two weeks that reduces uncertainty before engineering is committed.
+_Avoid_: quick check, POC
+
+**Approach check**:
+A few days of extra work on a tech story to confirm a chosen approach. Smaller than a spike.
+_Avoid_: mini-spike
+
 ### Literature review
 
 **Systematic literature review**:

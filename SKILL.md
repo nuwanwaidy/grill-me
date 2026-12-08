@@ -115,7 +115,8 @@ Modes named by no IVR rule proceed straight to anchoring.
 ## Step 5: Route to the correct sub-skill
 
 Match the user's input against the `triggers` list for each mode in
-`config.yml`. When a match is found:
+`config.yml`. If the matched mode's `status` is `coming_soon`, say it is under
+development and return to the menu. Otherwise, when a match is found:
 1. Read the file at the mode's `path`
 2. Note the mode's `rating_methods` — prompt for upload at the relevant anchor
 3. Follow the sub-skill instructions exactly
@@ -265,8 +266,11 @@ Passing Step 9 does **not** authorise publishing.
 - **Use canonical terms.** All output must use terminology from
   `_context/governance-canonical.md` — never invent or paraphrase Madgicx
   concepts.
-- **Scoring scales are always 1–5. Always define the scale inline before
-  asking a scoring question.** Never use a 1–9 or 1–10 scale.
+- **Rating scales the user is asked to give are always 1–5. Always define the
+  scale inline before asking a scoring question.** Never use a 1–9 or 1–10
+  scale. An evidence rubric (a scale applied to sources or artefacts, not asked
+  of the user) may define its own range; it must declare that range inline in
+  the mode file.
 - **Sequence diagrams are always emitted as a fenced ` ```mermaid ` code block**
   inside the `## Appendix — Sequence Diagram` section of the final output.
   Never reference an external file. Replace every scaffold placeholder with
