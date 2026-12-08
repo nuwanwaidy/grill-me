@@ -95,7 +95,7 @@ The phases are sequential. Do not begin the search while the protocol is open.
 After the answer:
 1. Record the originating request link or ID verbatim — do not normalise or
    paraphrase (D16).
-2. Name the most likely `BusinessGoals.*` term(s) from the governance canonical
+2. Name the most likely `BusinessObjective.*` term(s) from the governance canonical
    that this research serves (UG-01; OVR-01 applies to this mode).
 3. Ask for the Workflow ID: *"Which Workflow ID from the canonical does this
    research belong to?"*
@@ -676,7 +676,7 @@ For each `INS-NN`, assign one verdict:
 
 Verdict basis — assess all three dimensions together:
 1. **Evidence strength** — from quality scores and synthesis (Anchors 4 and 5).
-2. **Madgicx fit** — alignment with `BusinessGoals.*` terms and Workflow IDs
+2. **Madgicx fit** — alignment with `BusinessObjective.*` terms and Workflow IDs
    from `_context/governance-canonical.md`. Use canonical terms; never invent.
 3. **Adoption cost** — estimated implementation effort, risk, and dependency.
 
@@ -708,9 +708,9 @@ Start at **high**. Apply each trigger independently; floor at **very low**:
 ² Same author group or same organisation = one producer. Count distinct producers.
 
 **Madgicx fit criteria:** Fit is **high** when the instrument directly serves a
-named `BusinessGoals.*` term or Workflow ID and there is a consuming mode or
+named `BusinessObjective.*` term or Workflow ID and there is a consuming mode or
 OVR that would implement it. Fit is **low** when the connection to a
-BusinessGoals term is indirect, the consuming mode is undefined, or
+BusinessObjective term is indirect, the consuming mode is undefined, or
 implementation would require a new governance artefact.
 
 **SLR confidence:** for `slr`, grey supplemental sources are excluded from all
@@ -734,7 +734,7 @@ trigger in the output's Limitations or Recommendations section.
 | If they say... | Ask... |
 |---|---|
 | Evidence is mixed across sources | "Which INS-NN does the stronger evidence support? Separate the instruments rather than giving one verdict for the cluster." |
-| Madgicx fit is unclear | "Which `BusinessGoals.*` term or Workflow ID does this instrument serve? Use the canonical; don't invent one." |
+| Madgicx fit is unclear | "Which `BusinessObjective.*` term or Workflow ID does this instrument serve? Use the canonical; don't invent one." |
 | Author proposes 'adopt' at high confidence for rapid | "Rapid confidence is capped at moderate — a declared deviation. Set confidence to moderate and record it in Limitations." |
 | Verdict rationale has no SRC-NN references | "Name the sources that support this verdict." |
 
@@ -904,7 +904,7 @@ Produce the document below as a `.md` artefact named
 | Time box | [duration] |
 | Origin | [spike / approach check / standalone] |
 | Originating request | [verbatim ID or link — do not normalise, D16] |
-| BusinessGoals | `BusinessGoals.[term]` |
+| BusinessObjective | `BusinessObjective.[term]` |
 | Workflow ID | [Workflow ID from canonical] |
 | Date | [YYYY-MM-DD] |
 | Author | [name] |
@@ -1114,7 +1114,7 @@ control, or adversarial ML). If no security surface:
 | Review method | [mlr / slr / rapid / mapping] |
 | Origin | [spike / approach check / standalone] |
 | Originating request | [verbatim ID or link, D16] |
-| BusinessGoals | `BusinessGoals.[term]` |
+| BusinessObjective | `BusinessObjective.[term]` |
 | Workflow ID | |
 | Verdict summary | [`mlr`/`slr`/`rapid`: one-line summary of key adoption verdicts — `mapping`: "classification map: N sources; clusters in [facet/category]; gaps in [facet/category]"] |
 | Upstream provided | [document ID / link, or "none"] |
@@ -1223,7 +1223,7 @@ gap before finalising.
 
 | # | Rule | Check | Required |
 |---|---|---|---|
-| 1 | OVR-01 | ≥1 `BusinessGoals.*` term named | Yes |
+| 1 | OVR-01 | ≥1 `BusinessObjective.*` term named | Yes |
 | 2 | OVR-02 | ≥1 Workflow ID named | Yes |
 | 3 | OVR-06 | Handoff block present, all fields populated | Yes |
 | 4 | OVR-12 | Body (Metadata through Handoff) + Appendices A and D + diagrams (1 page each) within budget: mlr/slr ≤ 8 · rapid ≤ 4 · mapping ≤ 5 pages; Appendices B, C and E excluded from count | Yes |

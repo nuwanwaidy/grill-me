@@ -372,7 +372,7 @@ Then:
 
 *Named domain(s), storage tiers (L1 Standardized · L2 Normalised/GCS Hive ·
 L3 Certified/BigQuery), and evidence of impact.*
-*Connected to:* `BusinessGoals.[objective]` — [signal it answers]
+*Connected to:* `BusinessObjective.[objective]` — [signal it answers]
 
 ## Goal (Outcome)
 
@@ -514,7 +514,7 @@ If any check fails, resolve the gap before finalising.
 | 5 | REQ table has exactly two columns: ID and Requirement (no Status column) | Yes |
 | 6 | Every stimulus/response row carries a `SEQ-[ID]-NN` with named actors | Yes |
 | 7 | Mermaid sequence source present for the parent SRS Appendix C | Yes |
-| 8 | At least one `BusinessGoals.*` term named | Yes |
+| 8 | At least one `BusinessObjective.*` term named | Yes |
 | 9 | At least one Workflow ID named | Yes |
 | 10 | At least one Security policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
 | 11 | RICE score computed (all four components present) | Yes |

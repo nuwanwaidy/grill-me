@@ -218,7 +218,7 @@ Check at minimum, for the modes each rule actually lists:
 1. All required sections are present
 2. All required fields in the metadata table are populated (no blanks except explicit TBD)
 3. At least one Security policy term is cited (OVR-03)
-4. At least one `BusinessGoals.*` term is named (OVR-01)
+4. At least one `BusinessObjective.*` term is named (OVR-01)
 5. At least one Workflow ID is named (OVR-02)
 6. Handoff block is present and all fields populated (OVR-06)
 7. Page budget not exceeded (OVR-10)

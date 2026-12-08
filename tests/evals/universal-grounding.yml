@@ -54,7 +54,7 @@ behaviours:
     description: >
       Skill names a canonical Madgicx term in its first response without
       the user introducing it. Valid terms: domain IDs, system names
-      (PRISM · θCortex · DataHub · AgentForge), value streams, BusinessGoals.*
+      (PRISM · θCortex · DataHub · AgentForge), value streams, BusinessObjective.*
     personas: [vague-strategist, first-timer]
     scoring_criteria:
       - id: SC-01

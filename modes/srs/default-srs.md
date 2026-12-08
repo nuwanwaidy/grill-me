@@ -318,8 +318,8 @@ delivers. Name the governed outcome, not the implementation.*
 **Value Stream:** `ValueStreams.[CustomerX / OperX / TrustX]`
 
 **Business Objectives:**
-1. `BusinessGoals.[objective]` (primary)
-2. `BusinessGoals.[objective]` (secondary)
+1. `BusinessObjective.[objective]` (primary)
+2. `BusinessObjective.[objective]` (secondary)
 
 **Domain(s):**
 1. `[domain_id from the canonical Domain Taxonomy]`
@@ -606,7 +606,7 @@ If any check fails, resolve the gap before finalising the output.
 | 13 | Every abbreviation used in the body is defined in Appendix A | Yes |
 | 14 | Every externally-sourced claim carries an Appendix B citation | Yes |
 | 15 | Every diagram has its editable source in Appendix C | Yes |
-| 16 | At least one `BusinessGoals.*` term named | Yes |
+| 16 | At least one `BusinessObjective.*` term named | Yes |
 | 17 | At least one Workflow ID named | Yes |
 | 18 | At least one Security policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
 | 19 | SSQS composite ≥ 3.5 and all four dimensions ≥ 3 | Yes |

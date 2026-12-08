@@ -176,7 +176,7 @@ are answered:
 | **Specific** | Which metric, for which segment, in which system |
 | **Measurable** | The number, and where that number is read from |
 | **Achievable** | Why this magnitude is plausible given the baseline |
-| **Relevant** | Which `BusinessGoals.*` term it serves — use the canonical term UI |
+| **Relevant** | Which `BusinessObjective.*` term it serves — use the canonical term UI |
 | **Time-bound** | By when, and what measurement window |
 
 Number objectives `1.0`, `2.0`, … — they are the parents of the activity
@@ -192,7 +192,7 @@ hierarchy in Anchor 6.
 | An objective that serves no named BusinessGoal | Offer the canonical term UI; if nothing fits, say so plainly rather than forcing a match |
 
 **Satisfied when:** each objective has all five SMART dimensions answered and
-a cited `BusinessGoals.*` term.
+a cited `BusinessObjective.*` term.
 
 ---
 
@@ -332,7 +332,7 @@ scale inline before scoring.
 | Dimension | 1 | 3 | 5 |
 |---|---|---|---|
 | **Measurability** | KPIs absent or unquantified | KPIs named, baselines missing or estimated | Every KPI has baseline, target, source and cadence |
-| **Traceability** | No link to a named business objective | Linked, but the chain objective → KPI → value proposition is loose | Direct, cited chain from `BusinessGoals.*` through objective to KPI |
+| **Traceability** | No link to a named business objective | Linked, but the chain objective → KPI → value proposition is loose | Direct, cited chain from `BusinessObjective.*` through objective to KPI |
 | **Data readiness** | Sources vague or unverified | Sources named, output model or pre-processing thin | Sources canonically grounded, output model specified, pre-processing and known issues listed |
 | **Feasibility** | Assumes capability that doesn't exist, unflagged | Mostly fits Platform Capabilities, one open question | Maps to existing capabilities, or flags new architecture as its own decision |
 
@@ -370,7 +370,7 @@ Produce the document below as a `.md` artefact named
 | Value Stream | [canonical value stream] |
 | Workflow(s) | [Workflow ID] |
 | Domain(s) | [domain ID] |
-| Business Objective(s) | `BusinessGoals.*` |
+| Business Objective(s) | `BusinessObjective.*` |
 | Platform Capabilities | [PLAT-CAP-*, or "new architecture — see §4"] |
 | Lifecycle Stage | PLANNING |
 | AEQS | [composite] — [Measurability]/[Traceability]/[Data readiness]/[Feasibility] |
@@ -401,7 +401,7 @@ Produce the document below as a `.md` artefact named
 | Specific | |
 | Measurable | |
 | Achievable | |
-| Relevant | `BusinessGoals.[term]` |
+| Relevant | `BusinessObjective.[term]` |
 | Time-bound | |
 
 ### 2.2 Expected outcomes for the client's business value proposition
@@ -518,7 +518,7 @@ that does not name this mode.
 
 | Rule | Check |
 |---|---|
-| OVR-01 | ≥1 `BusinessGoals.*` term named |
+| OVR-01 | ≥1 `BusinessObjective.*` term named |
 | OVR-02 | ≥1 Workflow ID named |
 | OVR-03 | ≥1 Security policy term cited |
 | OVR-06 | Handoff block present, all fields populated |
@@ -555,7 +555,7 @@ check fails, resolve the gap before finalising.
 | 3 | Statement of need present with stated evidence | Yes |
 | 4 | ≥1 user story in As-a/I-want/So-that form | Yes |
 | 5 | Every objective has all five SMART dimensions answered | Yes |
-| 6 | Every objective cites a `BusinessGoals.*` term | Yes |
+| 6 | Every objective cites a `BusinessObjective.*` term | Yes |
 | 7 | Every objective has ≥1 KPI with baseline, target, source and cadence | Yes |
 | 8 | Activity hierarchy numbered under its objective (1.0 → 1.1 → 1.1.1) | Yes |
 | 9 | Every input source named and grounded in the canonical Data Sources | Yes |

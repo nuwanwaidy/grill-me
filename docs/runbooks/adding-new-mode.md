@@ -134,7 +134,7 @@ include a row for every OVR rule that applies to this mode. Use this template:
 |---|---|---|
 | 1 | Metadata table present | Yes |
 | … | … | Yes |
-| N | At least one BusinessGoals.* term named (OVR-01) | Yes |
+| N | At least one BusinessObjective.* term named (OVR-01) | Yes |
 | N | At least one Workflow ID named (OVR-02) | Yes |
 | N | At least one Security policy term cited (OVR-03) | Yes |
 | N | [rating method check — OVR-04/05/09] | Yes |

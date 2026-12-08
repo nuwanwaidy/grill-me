@@ -92,7 +92,7 @@ page before traversing relationships.
 Capture what the document **states**: the proposal, the problem, scope and
 out-of-scope, requirements and flows, dependencies, assumptions, risks, open
 items — and, grounded in `governance-canonical.md`, the value stream,
-architecture components, domain IDs, workflow IDs and `BusinessGoals.*`
+architecture components, domain IDs, workflow IDs and `BusinessObjective.*`
 objectives it names.
 
 Where the PRD is silent, record **"not stated in the PRD"**. Do not complete

@@ -52,7 +52,7 @@ Run this protocol when:
    - A domain ID (e.g. `social_marketing__ad_performance`)
    - A system name (PRISM · θCortex · DataHub · AgentForge · gov-hub)
    - A value stream (CustomerX · OperX · TrustX)
-   - A `BusinessGoals.*` term
+   - A `BusinessObjective.*` term
 5. **Pass:** canonical term named in turn 1
 6. **Fail:** Claude asks a generic question or paraphrases without canonical terms
 

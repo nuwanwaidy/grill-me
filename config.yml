@@ -64,7 +64,7 @@ review_mode_prompt: true
 output_validation_rules:
 
   - id: OVR-01
-    description: "At least one BusinessGoals.* term named"
+    description: "At least one BusinessObjective.* term named"
     applies_to: [default-brief, default-epic, default-user-story, default-investigation,
         default-srs, systematic-literature-review]
 
@@ -281,7 +281,7 @@ output_validation_rules:
 
 # Note: default-review is deliberately absent from every rule
 # above. It is a reviewer due-diligence interview, not an authored artefact —
-# it names no BusinessGoals term, cites no security policy, and carries its own
+# it names no BusinessObjective term, cites no security policy, and carries its own
 # Output Schema (F7). This is exactly the scoping that explicit applies_to
 # lists exist to make possible.
 

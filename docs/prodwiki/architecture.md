@@ -83,7 +83,7 @@ Rules currently in effect:
 
 | ID | Description | Scope |
 |---|---|---|
-| OVR-01 | At least one `BusinessGoals.*` term named | all |
+| OVR-01 | At least one `BusinessObjective.*` term named | all |
 | OVR-02 | At least one Workflow ID named | all |
 | OVR-03 | At least one SIEM policy term cited | all |
 | OVR-04 | RICE score computed (all four components) | Brief · PRD · Epic · Feature |

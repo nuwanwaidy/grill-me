@@ -213,7 +213,7 @@ Produce the document in this format — then append the Handoff block.
 | Architecture Components | [PRISM · θCortex · DataHub · AgentForge — which are involved] |
 | Domain(s) | [`domain_id` from governance-canonical] |
 | Workflow(s) | [`workflow_id` from governance-canonical — if applicable] |
-| Business Objective | `BusinessGoals.[objective]` |
+| Business Objective | `BusinessObjective.[objective]` |
 | Trust Contract | [data_trust / ai_trust / process_trust — TrustX only] |
 | RICE Score | Reach: [N] · Impact: [1–10] · Confidence: [%] · Effort: [weeks] · Score: [(R×I×C)/E] |
 | Priority | [High / Medium / Low] — Benefit: [1–5] · Penalty: [1–5] · Cost: [1–5] · Risk: [1–5] · Value: [(B+P)/(C+R)] |
@@ -226,7 +226,7 @@ Produce the document in this format — then append the Handoff block.
 ## Problem / Opportunity
 
 *Named domain(s), architecture system(s), and evidence of real impact.*
-*Connected to:* `BusinessGoals.[objective]` — [signal it answers]
+*Connected to:* `BusinessObjective.[objective]` — [signal it answers]
 
 ## Strategic Fit
 
@@ -298,7 +298,7 @@ If any check fails, resolve the gap before finalising.
 | 2 | All four sections present: Problem/Opportunity, Strategic Fit, Proposed Approach, Expected Value | Yes |
 | 3 | Key Assumptions & Risks table has ≥1 row | Yes |
 | 4 | Out of Scope section present | Yes |
-| 5 | At least one `BusinessGoals.*` term named | Yes |
+| 5 | At least one `BusinessObjective.*` term named | Yes |
 | 6 | At least one Workflow ID named | Yes |
 | 7 | At least one Security policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
 | 8 | RICE score computed (all four components present) | Yes |

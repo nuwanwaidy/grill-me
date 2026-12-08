@@ -103,7 +103,7 @@ S1 YAML parses · S2 `git diff <base> -- config.yml` is additive to existing ent
 
 ### Step 3 — Skeleton slice: protocol interview
 - **Files:** `SKILL.md` (narrow line ~268 per ADR-0001: rating scales 1–5; evidence rubrics may define own scale); `config.yml` (new entry, `status: coming_soon`, D1–D3, D6, D13, D14; OVR-20); `modes/investigations/systematic-literature-review.md`.
-- Mode file sections: H1; Before you begin (canonical load, rubric note, web-access check); What is a systematic literature review (methods table, PRISMA role, ID prefixes); Grilling approach; Opening (question + idea keywords; canonical BusinessGoals/Workflow ID); **Anchor 1 — PICOC**; **Anchor 2 — Protocol & review method** (sources, search strings, snowballing, inclusion/exclusion, time box for rapid).
+- Mode file sections: H1; Before you begin (canonical load, rubric note, web-access check); What is a systematic literature review (methods table, PRISMA role, ID prefixes); Grilling approach; Opening (question + idea keywords; canonical BusinessObjective/Workflow ID); **Anchor 1 — PICOC**; **Anchor 2 — Protocol & review method** (sources, search strings, snowballing, inclusion/exclusion, time box for rapid).
 - **Done when:** S1–S6 pass; menu shows item 12 greyed; protocol anchors read end to end.
 
 ### Step 4 — MLR slice
@@ -178,4 +178,4 @@ S1 YAML parses · S2 `git diff <base> -- config.yml` is additive to existing ent
 | ClickUp publishing / PVR for this mode | D12 |
 | Automated UG runner | Parked per tests/README.md |
 | Governance trigger map rows for research artefacts | Seed is upstream (playbook repo); synced 2026-06-06 |
-| Rename `BusinessGoals` → `BusinessObjective` across config.yml, SKILL.md and all modes | gov-hub canon v0.5 renamed it; plan as a separate feature after this one, alongside the canonical sync (user, 2026-12-08) |
+| Rename `BusinessGoals` → `BusinessObjective` across config.yml, SKILL.md and all modes | Done on this branch (user, 2026-12-08): canonical synced from gov-hub@f7e4135, then renamed in skill files. docs/research run reports keep BusinessGoals: they record runs against the old canonical and cite its line numbers |

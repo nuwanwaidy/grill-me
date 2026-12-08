@@ -256,7 +256,7 @@ Once all anchors are strong, say:
 | Architecture Components | [PRISM · θCortex · DataHub · AgentForge] |
 | Domain(s) | [`domain_id` from governance-canonical] |
 | Workflow(s) | [`workflow_id` from governance-canonical] |
-| Business Objective | `BusinessGoals.[objective]` |
+| Business Objective | `BusinessObjective.[objective]` |
 | Trust Contract | [data_trust / ai_trust / process_trust — TrustX only] |
 | RICE Score | Reach: [N] · Impact: [1–10] · Confidence: [%] · Effort: [weeks] · Score: [(R×I×C)/E] |
 | Priority | [High / Medium / Low] — Benefit: [1–5] · Penalty: [1–5] · Cost: [1–5] · Risk: [1–5] · Value: [(B+P)/(C+R)] |
@@ -269,7 +269,7 @@ Once all anchors are strong, say:
 ## Business Goal
 
 *Why this epic exists. Connected to parent Brief/PRD.*
-*Connected to:* `BusinessGoals.[objective]` — [signal it answers]
+*Connected to:* `BusinessObjective.[objective]` — [signal it answers]
 
 ## Expected Outcome
 
@@ -364,7 +364,7 @@ If any check fails, resolve the gap before finalising.
 | 3 | User Impact table has ≥1 row with before/after | Yes |
 | 4 | Features in this Epic list has ≥1 item | Yes |
 | 5 | Out of Scope section present | Yes |
-| 6 | At least one `BusinessGoals.*` term named | Yes |
+| 6 | At least one `BusinessObjective.*` term named | Yes |
 | 7 | At least one Workflow ID named | Yes |
 | 8 | At least one Security policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
 | 9 | RICE score computed (all four components present) | Yes |
