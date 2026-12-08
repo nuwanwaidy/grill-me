@@ -138,7 +138,7 @@ Once PICOC is complete:
 
 | If they say... | Ask... |
 |---|---|
-| Comparison is missing | "What is the alternative you are comparing the intervention against? 'No intervention' needs a named baseline." |
+| Comparison is missing | "What is the alternative you are comparing the intervention against? 'No intervention' needs a named baseline. For `mapping`: record Comparison as 'none — a mapping study classifies; it does not compare' (A5b §3.2); note a follow-up baseline for context if one exists." |
 | Outcome is a vanity metric | "Who cares about that metric and what decision would change if it improved?" |
 | Context is too broad ("any industry") | "Narrowing the context improves search precision. Can you name a specific setting — startup, enterprise, ad-tech?" |
 | Keywords overlap all components | "Which PICOC component does each keyword belong to? Assign them before we build strings." |
@@ -167,10 +167,11 @@ search string is constructed from the keywords.
 Record the time box in the protocol. For `rapid` it is mandatory; for `mlr` and
 `slr` record the planned duration.
 
-**Time-boxed `mlr` (D26):**
-An `mlr` review run within a time box shorter than ≥ 2 weeks keeps the `mlr`
-method — spike origin is not changed by time constraints. Declare the limitations
-in the protocol:
+**Time-boxed reviews (D26):**
+An `mlr` run within a time box shorter than ≥ 2 weeks keeps the `mlr` method —
+spike origin is not changed by time constraints. For any method that includes
+snowballing (`mlr`, `slr`, `mapping`), declare time-box limitations in the
+protocol when the Wohlin stop rule cannot be met:
 - Databases not searched.
 - Snowballing truncated (record iteration count reached; Wohlin stop rule not met).
 - Effort caps applied (top-N per string).
@@ -197,7 +198,11 @@ For `mlr`:
 
 For `slr`:
 1. Academic databases — name each database.
-2. Grey literature may supplement but is not a first-class evidence stream.
+2. Grey literature may supplement: not a first-class evidence stream and not
+   systematically quality-assessed. Grey sources found in a supplemental search
+   are used as context only — not scored on the evidence rubric (OVR-22) and not
+   counted as supporting sources for confidence (Anchor 6). Record their rubric
+   status in Appendix B as "not scored (slr supplemental)".
 3. Snowballing per Wohlin (2014).
 
 For `rapid`:
@@ -207,7 +212,9 @@ For `rapid`:
 
 For `mapping`:
 1. Academic databases — name each database.
-2. Snowballing per Wohlin (2014).
+2. Grey literature (optional): any tier; classify by type per §3.3. Broad
+   inclusion applies — no quality-based exclusion.
+3. Snowballing per Wohlin (2014).
 
 > *"Which sources will you search? Name the databases. For `mlr`, also name the
 > grey-literature routes you will use."*
@@ -236,21 +243,23 @@ thresholds.
 
 **Rapid declared deviations (record in the protocol if method is `rapid`):**
 
-The following are design choices of this mode; they are not attributed to
-Cartaxo et al.:
+A written protocol is mandatory for `rapid` (Cartaxo et al. 2018, A4b, Table 1
+"Must have a document formalizing the protocol"). The following procedural
+shortcuts are design choices of this mode; they are not attributed to Cartaxo et al.:
 1. No snowballing.
 2. Single-pass screening (title and abstract in one pass, or combined).
 3. Confidence ceiling — high confidence is not achievable with simplified
    procedures; stated explicitly as a limitation in the output.
 
 **Known-item check (D24) — order:**
-1. Ask the author to name 3–5 instruments or sources they expect to find — from
-   prior work, an upstream artefact, or domain knowledge. Record in the protocol.
+1. Ask the author to name 3–5 items (sources or instruments) they expect to find —
+   from prior work, an upstream artefact, or domain knowledge. Record in the protocol.
 2. The first identification pass (Anchor 3) doubles as the known-item check. After
-   that pass, verify whether each named instrument or practice was found in any
-   retrieved source. A different but equivalent source for the same instrument
-   counts as found.
-3. Any named instrument not found: widen the search strings before screening begins.
+   that pass, verify whether each named item was returned by any identification
+   search. An item is "found" when it is returned by an identification search,
+   regardless of whether the full text is subsequently retrieved. A different but
+   equivalent source for the same instrument counts as found.
+3. Any named item not found: widen the search strings before screening begins.
    Log the widened strings as new identification rows; record the check outcome in
    the protocol.
 4. No identification search runs before the protocol is agreed (OVR-20). The first
@@ -296,7 +305,7 @@ For each search:
 | [identification / snowballing / retrieval / probe] | [query string] | [database / site] | [date] | [n or "not reported by tool"] | [n] |
 
 **Search log conventions:**
-- **Purpose** values: `identification` (new records entering PRISMA) · `snowballing` (citation iteration, see §3.5) · `retrieval` (locating full text of a known record — not an identification search) · `probe` (pre-protocol availability test — excluded from PRISMA counts).
+- **Purpose** values: `identification` (new records entering PRISMA) · `snowballing` (citation iteration, see §3.5) · `retrieval` (locating full text of a known record — not an identification search) · `verification` (post-protocol lookup to confirm a known item was returned by a previous identification search; adds no new records; excluded from PRISMA counts) · `probe` (pre-protocol availability test — excluded from PRISMA counts).
 - **Hits reported**: use "not reported by tool" when the search tool does not give a total count. For effort-bounded stops (Garousi Guideline 8), note the reported total and the cap in a brief note.
 - **Records taken**: the number of records that entered PRISMA from this search after any cap.
 
@@ -312,6 +321,10 @@ Remove duplicate records before screening.
 3. Same content under a different host or title (retitled/republished): deduplicate
    by content; record as duplicate; keep the original or most accessible copy.
 4. Record the count of duplicates removed (feeds the PRISMA Identification stage).
+5. Cross-column duplicates: when the same record appears in both the database
+   column and the other-methods column, count it in the column where it was first
+   identified. The copy in the other column is noted as a duplicate; it may be
+   retained as a retrieval host.
 
 ### 3.3 Screen
 
@@ -333,6 +346,14 @@ review**, not by venue or search channel.
   review letters, conference abstracts without a full paper. Screen out as
   "not literature" at title screen; count separately at PRISMA Identification.
 
+**Classification edge cases:**
+- **Magazine columns** (e.g. IEEE Software editorial departments): grey tier 1.
+  Published in a peer-reviewed venue as a column, not as a research paper; not
+  independently peer-reviewed.
+- **Workshop papers**: academic if the workshop proceedings are peer-reviewed.
+  Check the CFP or proceedings notes when peer-review status is unclear; default
+  to grey tier 1 if still unclear.
+
 A database (OpenAlex, arXiv) may return sources from any class; classify by
 type, not by which database returned them.
 
@@ -341,7 +362,13 @@ type, not by which database returned them.
 - Record a reason for each exclusion (feeds PRISMA Screening stage).
 - Author confirms or overrides screening decisions before proceeding.
 
-**Screen 2 — Full text:**
+**For `slr` — supplemental grey at screening:**
+Grey sources from an `slr` supplemental search that pass screen 1 are recorded
+with rubric status "not scored (slr supplemental)" in Appendix B. They are
+not scored at Anchor 4; they appear as context only in synthesis (Anchor 5)
+and are excluded from confidence scoring (Anchor 6).
+
+**Screen 2 — Full text (`mlr`, `slr`, `rapid`):**
 - For sources passing screen 1, retrieve the full text.
 - Apply eligibility assessment against criteria.
 - Record reason for each exclusion (feeds PRISMA Eligibility stage).
@@ -351,12 +378,31 @@ type, not by which database returned them.
   DOI alone does not substitute for accessible text.
 - Never fabricate a source. A citation with no accessible text is excluded.
 
+**Screen 2 — Classification (`mapping`, D34):**
+- For sources passing screen 1, retrieve the full text when possible.
+- A record whose abstract is accessible (from database API, abstract page, or
+  similar) may be classified without full text. Record "abstract only" in the
+  "Text opened at" column of Appendix B. Full text is preferred; abstract-only
+  is acceptable when the abstract yields sufficient keywords for classification
+  (Petersen et al. 2008, A5b, §2.4).
+- Abstract-only records appear in box G (reports assessed for eligibility), not
+  box F (not retrieved). A record with no accessible text at all appears in box F.
+- The map summary (§6M or §7) states how many included sources were classified
+  from abstract only vs full text.
+- If > 50 % of sought records (box E) had no accessible text at all (box F),
+  the map summary notes the retrieval gap as a limitation.
+- Never fabricate a source. A record with no accessible text at all is excluded.
+
 ### 3.4 PRISMA 2020 flow — Identification, Screening, Included (A6)
 
-Counts at every stage must reconcile with the search log. For `mlr`: split
-academic and grey-literature records at Identification and at Included.
-Classify by source type (see §3.3), not by which database or route returned
-the record.
+Counts at every stage must reconcile with the search log.
+
+| Method | PRISMA notes |
+|---|---|
+| `mlr` | Split academic and grey-literature records at Identification and Included; classify by source type (§3.3), not by search channel |
+| `slr` | Academic records in DB column; supplemental grey in OTHER column if used. Academic vs grey split is optional — mandatory for `mlr` only |
+| `rapid` | Boxes C and D = single-pass screening: title and abstract reviewed together in one combined pass; no separate title-only sub-step |
+| `mapping` | Abstract-only records appear in box G (assessed for eligibility), not box F (not retrieved); the abstract-only distinction is recorded in Appendix B |
 
 Present the PRISMA flow as a filled mermaid block in Appendix C. Paste counts
 into the body (§3 of the output template).
@@ -400,7 +446,7 @@ For `mapping`: snowballing per Wohlin 2014.
 2. Deduplication count recorded.
 3. Screen 1 and screen 2 decisions recorded with reasons.
 4. PRISMA 2020 flow counts reconcile at every stage.
-5. For `mlr`: academic vs grey split shown at Identification and Included.
+5. For `mlr`: academic vs grey split shown at Identification and Included. For `slr`: supplemental grey sources (if any) listed in OTHER column; not counted in academic vs grey split.
 6. Author has confirmed or overridden all screening decisions.
 7. Snowballing complete (mlr/slr/mapping), declared as truncated with iteration count (mlr, time-boxed), or not applicable (rapid).
 
@@ -430,6 +476,13 @@ Claude proposes a score for each criterion. The author confirms or overrides.
 Provide a brief justification for each proposed score.
 
 ### 4.2 Criterion mapping
+
+**Grey-source quality treatment by method:**
+
+| Aspect | `mlr` | `slr` | `rapid` |
+|---|---|---|---|
+| Grey sources scored? | Yes — Garousi rubric (§4.2) | No — supplemental grey not scored; Appendix B status = "not scored (slr supplemental)" | Yes, if any grey sources included — Garousi rubric (§4.2) |
+| Grey quality informs confidence? | Yes — via worst-of and deduction triggers (Anchor 6) | No — excluded from confidence triggers; context only | Yes — same as `mlr` |
 
 This mapping is the mode's adaptation of hve-core/Garousi. Garousi's original
 uses a 20-question additive 0–1 checklist; Kitchenham's uses grouping-level
@@ -581,6 +634,12 @@ Every claim in the synthesis cites `SRC-NN`:
 Do not vote-count. The number of sources reporting a finding does not
 substitute for an assessment of evidence strength.
 
+**For `slr`:** grey supplemental sources (rubric status "not scored (slr
+supplemental)") may be referenced in synthesis as background context. They are
+not counted as supporting sources for INS-NN confidence scoring (Anchor 6).
+Reference them explicitly as "context only", separate from the supporting
+academic sources.
+
 **Drill-in triggers:**
 
 | If they say... | Ask... |
@@ -649,6 +708,10 @@ named `BusinessGoals.*` term or Workflow ID and there is a consuming mode or
 OVR that would implement it. Fit is **low** when the connection to a
 BusinessGoals term is indirect, the consuming mode is undefined, or
 implementation would require a new governance artefact.
+
+**SLR confidence:** for `slr`, grey supplemental sources are excluded from all
+confidence deduction triggers (§6.2 table above). Confidence scoring uses
+academic sources only.
 
 **Rapid confidence ceiling:** `rapid` verdicts are capped at **moderate**
 confidence. High confidence is not achievable with simplified procedures.
@@ -904,7 +967,10 @@ flowchart TD
 
 *Replace every `n=` placeholder with the count from the search log (Appendix E.1).*
 *For `mlr`: add academic and grey-literature subtotals at Identification and Included.*
-*The OTHER subgraph is omitted for `slr` if no other-method sources were used.*
+*For `slr`: supplemental grey appears in the OTHER column if used; academic vs grey split is optional.*
+*The OTHER subgraph is omitted for `slr` and `rapid` if no other-method sources were used.*
+*For `rapid`: boxes C and D = single-pass screening (title + abstract reviewed in one combined pass).*
+*For `mapping`: abstract-only records appear in box G (not box F); note in Appendix B "Text opened at" = "abstract only".*
 *Declared PRISMA extension: dedup and title-screen counts added to box P — the*
 *standard template has no "Records screened" box in the other-methods column.*
 
@@ -1001,7 +1067,9 @@ question per gap identified above (D14).
 
 ## 8. Recommendations / Next Steps
 
-1. [Actionable recommendation citing INS-NN and evidence]
+*(`mlr`, `slr`, `rapid`)* 1. [Actionable recommendation citing INS-NN and evidence]
+
+*(`mapping`)* 1. [Follow-up `systematic-literature-review` per gap from §6M — state the scoped question and reference the gap ID.]
 
 ---
 
@@ -1058,6 +1126,7 @@ control, or adversarial ML). If no security surface:
 | SRC-01 | | | [host URL if different from Link; "same" if identical] | academic / grey | 1 / 2 / 3 / N/A | COVERED / CAUTION / RISK | included / included — override / excluded — reason |
 
 *For `mapping`: "Rubric status" = N/A (no quality assessment per A5b §3.2).
+"Text opened at" = "full text" or "abstract only" (D34).
 "Disposition" = included / excluded (screening decisions still apply).*
 
 ---
@@ -1079,8 +1148,8 @@ None. *(List any open items as a numbered list when present.)*
 
 ## Appendix E — Review Records
 
-Excluded from the page budget (OVR-12). Applies to methods that use OVR-22
-(mlr, slr, rapid).
+Excluded from the page budget (OVR-12). Applies to all methods; E.3 is stated
+as n/a for `mapping` (no quality assessment, A5b §3.2).
 
 ### E.1 Search log
 
@@ -1103,7 +1172,7 @@ logged here.
 
 ### E.3 Per-criterion rubric scores
 
-Applies to: `mlr`, `slr`, `rapid`. Not applicable for `mapping` — quality
+Applies to: `mlr`, `slr`, `rapid`. For `mapping`, write "None — not applicable for mapping" — quality
 assessment is not performed in mapping studies (Petersen et al. 2008, A5b, §3.2).
 
 One block per assessed source (SRC-NN). Grey: 8 criteria (Garousi Table 7, A1).
@@ -1120,7 +1189,7 @@ For `mapping` — one classification record per included source (SRC-NN → face
 values). Every included source must appear in this table; counts must match the
 PRISMA included total.
 
-| SRC-NN | Research-type facet | Topic facet(s) |
+| SRC-NN | Research-type facet | Topic facet |
 |---|---|---|
 | SRC-01 | [validation research / evaluation research / solution proposal / philosophical paper / opinion paper / experience paper] | [topic category] |
 
@@ -1138,7 +1207,7 @@ gap before finalising.
 | 3 | OVR-06 | Handoff block present, all fields populated | Yes |
 | 4 | OVR-12 | Body (Metadata through Handoff) + Appendices A and D + diagrams (1 page each) within budget: mlr/slr ≤ 8 · rapid ≤ 4 · mapping ≤ 5 pages; Appendices B, C and E excluded from count | Yes |
 | 5 | OVR-13 | Grilled review pass offered before finalising. For worked examples without a live author: record as offered to and accepted/declined by the author proxy | Yes |
-| 6 | OVR-16 | Appendices A B C D present and in order; none omitted — "None" stated explicitly when empty; Appendix E (review records) also present for this mode; for `mapping` E.3 is omitted (n/a) and E.4 holds classification records | Yes |
+| 6 | OVR-16 | Appendices A B C D present and in order; none omitted — "None" stated explicitly when empty; Appendix E (review records) also present for this mode; for `mapping` E.3 states "None — not applicable for mapping" and E.4 holds classification records | Yes |
 | 7 | OVR-17 | Every claim cites a `SRC-NN`; every `SRC-NN` has a row in Appendix B | Yes |
 | 8 | OVR-18 | Short sentences; numbered lists; no prose paragraph > 4 lines outside rationale | Yes |
 | 9 | OVR-20 | Protocol recorded: PICOC, search strings, sources, inclusion/exclusion criteria, review method | Yes |
@@ -1147,7 +1216,7 @@ gap before finalising.
 | 12 | OVR-23 | Every `INS-NN` has adopt/adapt/reject + confidence; rapid verdicts capped at moderate | mlr / slr / rapid |
 | 13 | OVR-24 | Classification scheme present (research-type and topic facets, keywording per A5b §2.4); every included source classified on every facet (SRC-NN → facet values in Appendix E.4); frequency table and cross-tab of two facets present; cross-tab counts sum to included count; gaps and clusters stated; no adoption verdicts | mapping |
 | 14 | OVR-25 | ACM SIGSOFT 8 Essential attributes self-check complete; rapid lists declared deviations | Yes |
-| 15 | OVR-26 | Every `SRC-NN` has a retrievable link or DOI; every PRISMA count traces to the search log. A source with no accessible full text is recorded as "not retrieved" and receives no SRC-NN | Yes |
+| 15 | OVR-26 | For `mlr`/`slr`/`rapid`: accessible full text required; a source without full text is "not retrieved" and receives no SRC-NN. For `mapping`: full text or opened abstract; abstract-only records are retrieved and receive SRC-NNs (D34). Every PRISMA count traces to the search log | Yes |
 
 **ACM SIGSOFT "Systematic Reviews" self-check — 8 Essential attributes (A7,
 verbatim from Ralph et al. 2021):**
@@ -1181,17 +1250,13 @@ Note: PRISMA 2020 flow (OVR-21) and quality assessment (OVR-22) are
    SRC-02 agree…".
 5. Confidence levels are not grades. A "low" confidence verdict is an honest
    statement about the evidence, not a failure.
-6. For `rapid`: state the declared deviations in §2 Protocol and §7
+6. For `slr`: grey supplemental sources appear in synthesis as "context only";
+   mark them explicitly as "context only — not quality-assessed" when citing them.
+7. For `rapid`: state the declared deviations in §2 Protocol and §7
    Limitations. Never suppress them.
-7. For `mapping`: present §3 (PRISMA flow) and §6M (Classification Map); omit
+8. For `mapping`: present §3 (PRISMA flow) and §6M (Classification Map); omit
    §4 Quality Summary, §5 Synthesis, and §6 Adoption Verdicts. OVR-22 and
    OVR-23 do not apply; OVR-24 applies (Anchor 6M).
-8. Canonical terms come from `_context/governance-canonical.md` — never
+9. Canonical terms come from `_context/governance-canonical.md` — never
    invented.
 
----
-
-> **Step 7 placeholder:**
-> **SLR and rapid variant detail (step 7):** full end-to-end paths for
-> `slr` (grey literature as supplementary, not first-class) and `rapid`
-> (time-box, reduced sources, single-pass screening) are defined in step 7.

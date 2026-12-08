@@ -216,7 +216,8 @@ output_validation_rules:
   - id: OVR-22
     description: >
       Every source reaching quality assessment has a 0–3 rubric score per
-      criterion; sources excluded at full text on IC/EC grounds are not scored.
+      criterion; sources excluded at full text on IC/EC grounds are not scored, nor
+      are slr supplemental grey sources (not quality-assessed by design).
       Worst-of over statuses (RISK/CAUTION/COVERED; scores 2–3 both = COVERED;
       Impact scored 1 "unknown" excluded from worst-of). Academic blocking when
       score < 2 on Design or Conclusions; grey sources have no blocking criteria
@@ -264,11 +265,14 @@ output_validation_rules:
 
   - id: OVR-26
     description: >
-      Every SRC-NN in Appendix B has accessible full text opened before
-      inclusion; a link or DOI alone does not suffice. A record without
-      accessible full text is counted as "not retrieved" in PRISMA and
-      receives no SRC-NN; every PRISMA count at every stage traces to a
-      corresponding entry in the search log. Applies to all four methods.
+      For mlr/slr/rapid: every SRC-NN in Appendix B has accessible full text
+      opened before inclusion; a link or DOI alone does not suffice; a record
+      without accessible full text is counted as "not retrieved" in PRISMA and
+      receives no SRC-NN. For mapping: full text or opened abstract; a record
+      whose abstract is opened is counted as retrieved and receives a SRC-NN;
+      abstract-only disposition is recorded in Appendix B "Text opened at"
+      column (D34). Every PRISMA count at every stage traces to a corresponding
+      entry in the search log.
     applies_to: [systematic-literature-review]
     methods: [mlr, slr, rapid, mapping]
 

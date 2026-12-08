@@ -60,6 +60,8 @@ conflicts resolve by taking main's copy (CI rebuilds).
 | D31 | Order: protocol fixed → first identification pass doubles as known-item check → widen strings if needed | Run 2 F8 |
 | D32 | Standard mlr exclusion criteria in the protocol template: derivative content; no identifiable author or title | Run 2 F9: tier-3 noise forced mid-review EC6/EC7 |
 | D33 | Run-2 wording findings F2, F4, F7, F10–F13, F15–F17 fixed in place | Run 2 |
+| D34 | Mapping may classify from an opened abstract (Petersen et al. 2008 keywording of abstracts), marked `abstract only` in Appendix B; OVR-26 requires full text for mlr/slr/rapid, full text or abstract for mapping. the map summary states the abstract-only vs full-text split, and notes a retrieval gap if > 50% of sought records had no accessible text | Mapping demo F1: full-text rule excluded 70% (2026-12-08) |
+| D35 | Mapping fixes: grey literature allowed (F2); time-box limitations cover mapping (F3); known-item check finds sources, "found" = returned by search (F4); E.4 header singular (F9); Appendix E scope + E.3 "n/a" wording (F10); no INS-NN in mapping §8 (F11); PICOC Comparison optional for mapping (F12); magazine columns / workshop papers classified (F13) | Mapping demo findings |
 
 ### New OVR rules (all `applies_to: [systematic-literature-review]`)
 
@@ -134,10 +136,13 @@ S1 YAML parses · S2 `git diff <base> -- config.yml` is additive to existing ent
 - Short mapping run on a scoped topic (e.g. one family from the survey).
 - **Done when:** OVR-20/21/24/25/26 pass; no verdicts present.
 
-### Step 7 — SLR + rapid variants
+### Step 7 — SLR + rapid variants; mapping fixes (D34, D35); mapping re-score [web]
 - **File:** mode file.
 - `slr`: grey literature may supplement the search but is not a first-class evidence stream and is not systematically quality-assessed; academic quality rubric applies to included sources. `rapid`: time box, reduced sources; rapid keeps a written protocol per Cartaxo (2018, EASE); no snowballing, single-pass screening, and confidence ceiling are this mode's declared deviations, not attributed to Cartaxo.
 - **Done when:** both paths readable end to end; S1–S6 pass.
+
+- Apply D34 and D35 to the mode file and config OVR-26 (wording for this mode only).
+- Re-score `docs/research/slr-architecture-decision-records-mapping.md`: fetch abstracts (no new searches) for not-retrieved records, classify those that pass screening, append a "Re-score under D34" section with updated PRISMA, cross-tab and gaps.
 
 ### Step 8 — Activate
 - **Files:** `config.yml` (`status: active`, D15, `version: "0.10"`); `README.md` (mode 12 row + tree line only); `docs/prodwiki/architecture.md` (mode + OVR-20..26 rows only).
