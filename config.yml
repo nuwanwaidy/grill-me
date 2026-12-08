@@ -66,12 +66,12 @@ output_validation_rules:
   - id: OVR-01
     description: "At least one BusinessGoals.* term named"
     applies_to: [default-brief, default-epic, default-user-story, default-investigation,
-        default-srs]
+        default-srs, systematic-literature-review]
 
   - id: OVR-02
     description: "At least one Workflow ID named"
     applies_to: [default-brief, default-epic, default-user-story, default-investigation,
-                 default-srs]
+                 default-srs, systematic-literature-review]
 
   - id: OVR-03
     description: "At least one Security policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*)"
@@ -89,7 +89,7 @@ output_validation_rules:
     description: "Handoff block present with all fields populated"
     applies_to: [default-brief, default-user-story, default-epic, default-feature, default-srs,
                  default-srs-analytics, default-tech-story, default-release-note,
-                 default-white-paper, default-investigation]
+                 default-white-paper, default-investigation, systematic-literature-review]
 
   - id: OVR-07
     description: "Sequence diagram present"
@@ -128,11 +128,15 @@ output_validation_rules:
         default-investigation ≤ 5 pages
         default-release-note  ≤ 3 page
         default-white-paper   ≤ 5 pages
+        systematic-literature-review (mlr/slr) ≤ 8 pages  body only; Appendices B and C excluded from count
+        systematic-literature-review (rapid)   ≤ 4 pages  body only; Appendices B and C excluded from count
+        systematic-literature-review (mapping) ≤ 5 pages  body only; Appendices B and C excluded from count
       If the draft exceeds the budget: tighten prose, move detail to appendix,
       or split into multiple artefacts. Do NOT exceed the limit silently.
     applies_to: [default-brief, default-epic, default-feature, default-srs,
                  default-srs-analytics, default-user-story, default-tech-story,
-                 default-release-note, default-white-paper, default-investigation]
+                 default-release-note, default-white-paper, default-investigation,
+                 systematic-literature-review]
 
   - id: OVR-13
     description: >
@@ -142,7 +146,8 @@ output_validation_rules:
       (Replaces the former `review` review-mode.)
     applies_to: [default-brief, default-epic, default-feature, default-srs,
                  default-srs-analytics, default-user-story, default-tech-story,
-                 default-release-note, default-white-paper, default-investigation]
+                 default-release-note, default-white-paper, default-investigation,
+                 systematic-literature-review]
 
   - id: OVR-14
     description: >
@@ -165,14 +170,14 @@ output_validation_rules:
       Appendices present and in order: A Terms & Definitions · B References ·
       C Diagram Scripts · D TODO List. An appendix with no content states "None"
       explicitly rather than being omitted.
-    applies_to: [default-epic, default-srs]
+    applies_to: [default-epic, default-srs, systematic-literature-review]
 
   - id: OVR-17
     description: >
       Every claim resting on an external source cites it in Appendix B. An
       uncited assertion that depends on a standard, a sibling spec, a repo or a
       ClickUp document is a gap, not a style preference.
-    applies_to: [default-epic, default-srs, default-feature, default-srs-analytics]
+    applies_to: [default-epic, default-srs, default-feature, default-srs-analytics, systematic-literature-review]
 
   - id: OVR-18
     description: >
@@ -181,7 +186,8 @@ output_validation_rules:
       longer than four lines outside Purpose and Product Scope.
     applies_to: [default-brief, default-epic, default-feature, default-srs,
                  default-srs-analytics, default-user-story, default-tech-story,
-                 default-release-note, default-white-paper, default-investigation]
+                 default-release-note, default-white-paper, default-investigation,
+                 systematic-literature-review]
 
   - id: OVR-19
     description: >
@@ -195,6 +201,59 @@ output_validation_rules:
       Protocol recorded before any search runs: PICOC, search strings, sources,
       inclusion/exclusion criteria, and review method.
     applies_to: [systematic-literature-review]
+
+  - id: OVR-21
+    description: >
+      PRISMA 2020 flow present with counts at every stage; counts reconcile
+      against the search log at every stage; for mlr: academic vs grey split
+      shown at Identification and Included stages. This mode requires the PRISMA
+      2020 flow for all methods — the ACM SIGSOFT Empirical Standard classifies
+      the flow diagram as Desirable (not Essential) and cites PRISMA 2009; this
+      mode's requirement goes beyond SIGSOFT.
+    applies_to: [systematic-literature-review]
+    methods: [mlr, slr, rapid, mapping]
+
+  - id: OVR-22
+    description: >
+      Every included source has a 0–3 rubric score per criterion; worst-of over
+      statuses (RISK/CAUTION/COVERED; scores 2–3 both = COVERED); blocking when
+      score < 2 on the mode-defined blocking subset (Methodology for grey;
+      Design and Conclusions for academic); disposition
+      recorded for every source. Applies to mlr, slr, and rapid; not to mapping
+      (mapping does not quality-assess sources per Petersen et al. 2008).
+    applies_to: [systematic-literature-review]
+    methods: [mlr, slr, rapid]
+
+  - id: OVR-23
+    description: >
+      Every INS-NN has an adopt/adapt/reject verdict plus a confidence level
+      (high/moderate/low/very low). Confidence levels are adapted from
+      GRADE-CERQual (Lewin et al. 2018), which rates individual review findings;
+      this mode applies the same four levels to adoption verdicts — a CERQual
+      adaptation. Rapid verdicts are capped at moderate confidence — a declared
+      deviation of this mode. Applies to mlr, slr, and rapid; not to mapping.
+    applies_to: [systematic-literature-review]
+    methods: [mlr, slr, rapid]
+
+  - id: OVR-25
+    description: >
+      ACM SIGSOFT Empirical Standards "Systematic Reviews" self-check on the
+      8 Essential attributes (Ralph et al. 2021, arXiv:2010.03525). All 8 must
+      be checked; failing attributes are gaps, not style issues. For rapid:
+      declared deviations must be listed alongside the self-check. The 8
+      Essential attributes are verified in docs/research/verified-references.md
+      A7. Applies to all four methods.
+    applies_to: [systematic-literature-review]
+    methods: [mlr, slr, rapid, mapping]
+
+  - id: OVR-26
+    description: >
+      Every SRC-NN in Appendix B has a retrievable link or DOI verified before
+      inclusion; every PRISMA count at every stage traces to a corresponding
+      entry in the search log. A source without a retrievable link/DOI is
+      excluded from the review. Applies to all four methods.
+    applies_to: [systematic-literature-review]
+    methods: [mlr, slr, rapid, mapping]
 
 # Note: default-review is deliberately absent from every rule
 # above. It is a reviewer due-diligence interview, not an authored artefact —

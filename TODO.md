@@ -55,7 +55,7 @@ conflicts resolve by taking main's copy (CI rebuilds).
 |---|---|---|
 | OVR-20 | Protocol recorded: PICOC, search strings, sources, inclusion/exclusion criteria, review method | all |
 | OVR-21 | PRISMA 2020 flow present (this mode's requirement; SIGSOFT standard classifies flow as Desirable, cites PRISMA 2009); counts reconcile at every stage; academic vs grey split (mlr) | all |
-| OVR-22 | Every included source has a 0–3 rubric score; worst-of over statuses (RISK/CAUTION/COVERED; scores 2–3 both = COVERED); blocking when score < 2 on necessary/unambiguous/singular/verifiable; disposition recorded | mlr, slr, rapid |
+| OVR-22 | Every included source has a 0–3 rubric score per criterion; worst-of over statuses (RISK/CAUTION/COVERED; scores 2–3 both = COVERED); blocking when score < 2 on the mode-defined blocking subset (Methodology for grey; Design and Conclusions for academic); disposition recorded | mlr, slr, rapid |
 | OVR-23 | Every `INS-NN` has adopt/adapt/reject + confidence (high/moderate/low/very low, adapted from GRADE-CERQual, which rates review findings; this mode applies the same levels to adoption verdicts) | mlr, slr, rapid |
 | OVR-24 | Classification scheme + map present; no adoption verdicts | mapping |
 | OVR-25 | ACM SIGSOFT "Systematic Reviews" self-check on 8 Essential attributes (verified-references A7); rapid lists declared deviations | all |

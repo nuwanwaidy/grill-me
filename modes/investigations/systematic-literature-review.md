@@ -240,23 +240,638 @@ No search may begin until all five are present.
 
 ---
 
-## Anchors 3–6 and output — added in later steps
+## Anchor 3 — Search and screening
 
-This skeleton covers Opening, Anchor 1, and Anchor 2 only. Status is
-`coming_soon`. The following are defined in later implementation steps:
+Applies to: `mlr`, `slr`, `rapid`, `mapping`.
 
-- **Anchor 3 — Search and screening:** execute searches, record the search log,
-  apply PRISMA 2020 flow stages (Identification, Screening, Included), screen
-  to included studies.
-- **Anchor 4 — Quality assessment:** score each included source on the 0–3
-  evidence rubric (absent / implied / explicit / traceable), adapted from the
-  hve-core ISO 29148 quality gate; mapping from Garousi and Kitchenham quality
-  criteria onto 0–3; blocking subset per D5.
-- **Anchor 5 — Extraction and synthesis:** extract findings to `INS-NN`
-  instruments; synthesise across sources.
-- **Anchor 6 — Adoption verdict (`mlr`/`slr`/`rapid`) or Mapping (`mapping`):**
-  evidence × Madgicx fit × adoption cost; confidence (high/moderate/low/very
-  low); or classification scheme and map for `mapping`.
-- **Output template:** metadata (including review method and originating request),
-  body sections, PRISMA 2020 flow, Handoff, Appendices (B = `SRC-NN` table,
-  C = diagram scripts), Output Schema citing OVR ids, tone guidance.
+### 3.1 Execute searches
+
+Claude executes every search specified in the protocol. No search is run before
+the protocol is agreed and OVR-20 is satisfied.
+
+**If web search is unavailable:** state this plainly. Stop here. Do not
+proceed to Anchor 3.
+
+For each search:
+1. Run the query exactly as recorded in the protocol.
+2. Log it immediately in the **search log** (one row per search):
+
+| Query | Source | Date (YYYY-MM-DD) | Hit count |
+|---|---|---|---|
+| [query string] | [database / site] | [date] | [n] |
+
+3. Never add sources not in the protocol without returning to Anchor 2.
+
+### 3.2 Deduplicate
+
+Remove duplicate records before screening.
+1. Exact DOI or URL duplicates: remove the second occurrence.
+2. Same title + same author across sources: flag for manual review.
+3. Record the count of duplicates removed (feeds the PRISMA Identification stage).
+
+### 3.3 Screen
+
+**Screen 1 — Title and abstract:**
+- Apply inclusion/exclusion criteria from the protocol.
+- Record a reason for each exclusion (feeds PRISMA Screening stage).
+- Author confirms or overrides screening decisions before proceeding.
+
+**Screen 2 — Full text:**
+- For sources passing screen 1, retrieve the full text.
+- Apply eligibility assessment against criteria.
+- Record reason for each exclusion (feeds PRISMA Eligibility stage).
+- Sources without a retrievable link/DOI are excluded and recorded as "not
+  retrieved".
+- Never fabricate a source. A citation with no accessible text is excluded.
+
+### 3.4 PRISMA 2020 flow — Identification, Screening, Included (A6)
+
+Counts at every stage must reconcile with the search log. For `mlr`: split
+academic and grey-literature records at Identification and at Included.
+
+Present the PRISMA flow as a filled mermaid block in Appendix C. Paste counts
+into the body (§3 of the output template).
+
+### 3.5 Snowballing (per Wohlin 2014, A3)
+
+Apply after the initial search is complete and included studies are confirmed.
+
+1. **Backward snowballing:** scan reference lists of included studies. Screen
+   found papers on title, venue, authors, then citing context, then abstract.
+2. **Forward snowballing:** find papers citing included studies (via Google
+   Scholar or equivalent). Screen on Scholar info, then abstract, then full text.
+3. Each iteration is logged separately in the search log.
+4. Stop rule (Wohlin 2014, §3.3): "Once no new papers are found in the
+   iterations using both backward and forward snowballing, the loop is ended."
+5. Each new paper identified in snowballing re-enters PRISMA at Identification.
+
+For `slr`: snowballing per Wohlin 2014 (optional; record if used).
+For `rapid`: no snowballing — declared deviation of this mode (see Anchor 2).
+For `mapping`: snowballing per Wohlin 2014.
+
+**Drill-in triggers:**
+
+| If they say... | Ask... |
+|---|---|
+| A source has no accessible link | "Can you retrieve the full text via another route — preprint server, author page, DOI redirect? If not, it is excluded; record it as 'not retrieved'." |
+| Counts do not reconcile | "Walk the PRISMA stages from search log to included: Identification total minus duplicates minus excluded at screening must equal the included count." |
+| Author overrides an exclusion without a reason | "State the reason so the screening log is complete — the protocol requires it." |
+| MLR grey-literature count is missing | "Report the grey-literature hits separately; MLR tracks academic and grey streams throughout PRISMA." |
+
+**Satisfied when (OVR-21, OVR-26):**
+1. Search log is complete — every query, source, date, and hit count recorded.
+2. Deduplication count recorded.
+3. Screen 1 and screen 2 decisions recorded with reasons.
+4. PRISMA 2020 flow counts reconcile at every stage.
+5. For `mlr`: academic vs grey split shown at Identification and Included.
+6. Author has confirmed or overridden all screening decisions.
+7. Snowballing complete (mlr) or declared as not applicable (rapid).
+
+---
+
+## Anchor 4 — Quality assessment (evidence rubric)
+
+Applies to: `mlr`, `slr`, `rapid`. Not to `mapping` (mapping does not
+quality-assess sources — Petersen et al. 2008).
+
+### 4.1 Scale
+
+The evidence rubric is 0–3, adapted from the hve-core ISO 29148 quality gate
+(A9, commit a4769a0), per ADR-0001. This is a reviewer rubric applied by
+Claude to each source — not a rating scale asked of the user.
+
+| Score | Label | Status |
+|---|---|---|
+| 0 | Absent | RISK |
+| 1 | Implied | CAUTION |
+| 2 | Explicit | COVERED |
+| 3 | Traceable | COVERED |
+
+Scores 2 and 3 both map to COVERED (per A9 wording).
+
+Claude proposes a score for each criterion. The author confirms or overrides.
+Provide a brief justification for each proposed score.
+
+### 4.2 Criterion mapping
+
+This mapping is the mode's adaptation. Garousi's original uses a 20-question
+additive 0–1 checklist; Kitchenham's uses grouping-level questions. Neither
+uses a 0–3 worst-of scale. The 0–3 scale and worst-of aggregation come from
+hve-core (A9).
+
+**Grey literature — Garousi Table 7 criteria (A1, verbatim criterion names):**
+
+| Criterion | 0 Absent (RISK) | 1 Implied (CAUTION) | 2 Explicit (COVERED) | 3 Traceable (COVERED) |
+|---|---|---|---|---|
+| Authority of the producer | No org affiliation or author attribution present | Author named; org implied or absent | Org named and author role stated | Org independently verifiable; author's other publications confirmed in the field |
+| Methodology | No stated aim or method | Aim present; method absent or vague | Stated aim, methodology, and limits | Methodology stated with cited references; limits and scope explicit |
+| Objectivity | Conclusions unsupported; obvious vested interest | Minor bias; conclusions mostly supported | Balanced presentation; conclusions follow from data | Interests declared; data-to-conclusion chain explicit and checkable |
+| Date | No date | Date inferable from context (e.g. URL) | Date clearly stated | Date in a versioned or archived source |
+| Position w.r.t. related sources | No related sources cited | Related work mentioned in passing | Key related sources cited | Linked to both grey and formal related sources |
+| Novelty | Repeats others with no addition | Slight addition to existing position | Enriches or refutes a current position | Original finding or claim clearly distinct from prior work |
+| Impact | No impact metrics available | Low signals only (e.g. page views) | Measurable impact (citations, backlinks) | Aggregated impact metrics available and reported |
+| Outlet type | 3rd tier: blogs, emails, tweets | 2nd tier: news articles, presentations, wiki | 1st tier: books, theses, gov reports, white papers, standards | Academic peer-reviewed venue |
+
+**Academic literature — Kitchenham & Charters groupings (A2, §6.3.2):**
+
+Kitchenham & Charters (2007) group quality questions as Design / Conduct /
+Analysis / Conclusions. The full checklist text is not reproduced in
+docs/research/verified-references.md A2; this mapping uses the groupings.
+Authors advise selecting questions fit for the research question (A2, §6.3.2).
+
+| Criterion | 0 Absent (RISK) | 1 Implied (CAUTION) | 2 Explicit (COVERED) | 3 Traceable (COVERED) |
+|---|---|---|---|---|
+| Design | Study design absent or opaque | Study type inferable; design not stated | Study design stated; bias minimisation described | Design detailed with explicit validity controls cited |
+| Conduct | Conduct not described | Conduct partially described | Conduct described; threats to validity named | Protocol adherence described; deviations reported |
+| Analysis | Analytical method absent | Method named but not justified | Method appropriate and transparently applied | Replication data, code, or analysis script available |
+| Conclusions | Conclusions absent or unrelated to data | Conclusions loosely supported | Conclusions follow from data; limitations stated | Chain from raw data to conclusion independently verifiable |
+
+### 4.3 Aggregation
+
+For each source:
+1. Score every applicable criterion (grey: 8 criteria; academic: 4 criteria).
+2. Convert each score to a status: 0 = RISK, 1 = CAUTION, 2 or 3 = COVERED.
+3. Source status = worst-of across all criterion statuses (per A9: "The
+   row-level status is the worst status across the nine characteristic
+   statuses").
+4. Source-level statuses: RISK, CAUTION, COVERED.
+
+### 4.4 Blocking subset
+
+The following criteria block a source from inclusion when scored < 2.
+This is the mode's adaptation — not from hve-core or Garousi/Kitchenham directly.
+
+| Criterion | Applies to | Rule |
+|---|---|---|
+| Methodology | grey | Blocks when score < 2 (no stated aim or method) |
+| Design | academic | Blocks when score < 2 (no stated study design) |
+| Conclusions | academic | Blocks when score < 2 (conclusions do not follow from data) |
+
+Additionally: **Outlet type score 0** (3rd tier: blogs, emails, tweets) is an
+unconditional exclusion. Apply at screening (Anchor 3), not at quality
+assessment. Sources that reach quality assessment after passing inclusion
+criteria are, by definition, not 3rd-tier.
+
+Record disposition for every source: **included** (passed blocking and author
+confirms) or **excluded** (blocking criterion triggered or author overrides
+to exclude), with reason.
+
+**Drill-in triggers:**
+
+| If they say... | Ask... |
+|---|---|
+| A grey source has no stated aim | "Score Methodology 0 — that blocks it. Does the author want to override? If so, state the reason in the disposition." |
+| All sources score COVERED | "Walk the Methodology criterion for the grey sources and Design for the academic ones — are those genuinely explicit, or are they implied?" |
+| Author disagrees with a proposed score | "State the reason; I'll update the rubric entry. The author's confirmation is recorded in the disposition." |
+
+**Satisfied when (OVR-22):**
+1. Every included source has a 0–3 score per applicable criterion.
+2. Source-level status is computed (worst-of).
+3. Blocking sources are excluded and disposition is recorded.
+4. Author has confirmed or overridden all proposed scores.
+
+---
+
+## Anchor 5 — Extraction and synthesis
+
+Applies to: `mlr`, `slr`, `rapid`. Not to `mapping`.
+
+### 5.1 Extraction form
+
+For each included source, fill one extraction record:
+
+| Field | Content |
+|---|---|
+| `SRC-NN` | Assigned identifier |
+| Title / Authors / Year | As in Appendix B |
+| Source type | academic / grey (tier 1 / 2) |
+| Key findings related to PICOC | Verbatim or close paraphrase with page/section ref |
+| Instruments / approaches identified | List; assign `INS-NN` to each distinct one |
+| Limitations noted by the source | Verbatim or close paraphrase |
+
+An `INS-NN` is assigned to each distinct instrument, tool, technique, or
+approach identified across sources. The same instrument appearing in multiple
+sources gets the same `INS-NN`.
+
+### 5.2 Synthesis
+
+Group extracted findings by `INS-NN`. For each instrument:
+1. State what multiple sources say about it.
+2. Note agreements across sources.
+3. Note disagreements or contradictions — state them explicitly.
+4. Note gaps (no source addresses a dimension of the PICOC).
+
+Every claim in the synthesis cites `SRC-NN`:
+- Single source: "SRC-01 reports…"
+- Multiple sources in agreement: "SRC-01, SRC-02, and SRC-03 report…"
+- Disagreement: "SRC-01 reports X; SRC-04 reports Y."
+
+Do not vote-count. The number of sources reporting a finding does not
+substitute for an assessment of evidence strength.
+
+**Drill-in triggers:**
+
+| If they say... | Ask... |
+|---|---|
+| A synthesis claim has no SRC-NN citation | "Every claim needs a source. Which SRC-NN supports that?" |
+| Two instruments are merged into one INS-NN | "Are these the same technique or two related ones? If they differ in mechanism or outcome, give each its own INS-NN." |
+| "Most sources agree…" without citing them | "Name the sources — SRC-NN references, not counts." |
+
+**Satisfied when:**
+1. Every included source has an extraction record.
+2. Every distinct instrument or approach has an `INS-NN` identifier.
+3. Synthesis is written and every claim cites at least one `SRC-NN`.
+4. Disagreements and gaps are stated explicitly.
+
+---
+
+## Anchor 6 — Adoption verdict
+
+Applies to: `mlr`, `slr`, `rapid`. For `mapping`, see the placeholder at the
+end of this section.
+
+### 6.1 Verdict per INS-NN
+
+For each `INS-NN`, assign one verdict:
+
+| Verdict | Meaning |
+|---|---|
+| **adopt** | Adopt the instrument or approach as described in the evidence |
+| **adapt** | Adopt with modifications for the Madgicx context — state what changes |
+| **reject** | Do not adopt — state reasons |
+
+Verdict basis — assess all three dimensions together:
+1. **Evidence strength** — from quality scores and synthesis (Anchors 4 and 5).
+2. **Madgicx fit** — alignment with `BusinessGoals.*` terms and Workflow IDs
+   from `_context/governance-canonical.md`. Use canonical terms; never invent.
+3. **Adoption cost** — estimated implementation effort, risk, and dependency.
+
+### 6.2 Confidence
+
+Confidence levels are adapted from GRADE-CERQual (Lewin et al. 2018, A8),
+which rates individual review findings. This mode applies the same four levels
+to adoption verdicts — a declared adaptation.
+
+| Confidence | CERQual wording (A8, Table 3) | Mode application |
+|---|---|---|
+| **High** | "It is highly likely that the review finding is a reasonable representation of the phenomenon of interest" | Strong, consistent evidence; Madgicx fit well-established |
+| **Moderate** | "It is likely …" | Mostly consistent evidence; some uncertainty in fit or cost |
+| **Low** | "It is possible …" | Limited or mixed evidence; significant uncertainty |
+| **Very low** | "It is not clear whether …" | Very limited evidence; verdict is provisional |
+
+**Rapid confidence ceiling:** `rapid` verdicts are capped at **moderate**
+confidence. High confidence is not achievable with simplified procedures.
+This is a declared deviation of this mode — not attributed to Cartaxo et al.
+State this ceiling in the protocol (Anchor 2) and in §7 Limitations.
+
+### 6.3 ARB-06
+
+If a verdict recommends a materially different path from the one proposed in
+the originating request, ARB-06 fires (config.yml: "A Spike or Investigation
+recommends a materially different path from the one proposed"). Record the
+trigger in the output's Limitations or Recommendations section.
+
+**Drill-in triggers:**
+
+| If they say... | Ask... |
+|---|---|
+| Evidence is mixed across sources | "Which INS-NN does the stronger evidence support? Separate the instruments rather than giving one verdict for the cluster." |
+| Madgicx fit is unclear | "Which `BusinessGoals.*` term or Workflow ID does this instrument serve? Use the canonical; don't invent one." |
+| Author proposes 'adopt' at high confidence for rapid | "Rapid confidence is capped at moderate — a declared deviation. Set confidence to moderate and record it in Limitations." |
+| Verdict rationale has no SRC-NN references | "Name the sources that support this verdict." |
+
+**Satisfied when (OVR-23):**
+1. Every `INS-NN` has a verdict (adopt/adapt/reject) and a confidence level.
+2. Verdict rationale states evidence strength, Madgicx fit, and adoption cost.
+3. Each verdict cites the supporting `SRC-NN` references.
+4. Rapid confidence ceiling applied and noted in §7 Limitations.
+
+---
+
+> **Mapping anchor (step 6):** The classification scheme, map, and OVR-24
+> checks for `mapping` are defined in step 6. No adoption verdicts are
+> produced for the `mapping` review method.
+
+---
+
+## Output: The Systematic Literature Review Document
+
+Once all applicable anchors are satisfied, say:
+> *"Here's the Systematic Literature Review — review it and tell me what to
+> adjust."*
+
+Produce the document below as a `.md` artefact named
+`slr-[topic-slug]-[method]-v[N].md`.
+
+---
+
+# Systematic Literature Review: [Topic]
+
+## Metadata
+
+| Field | Value |
+|---|---|
+| Review method | [mlr / slr / rapid / mapping] |
+| Time box | [duration] |
+| Origin | [spike / approach check / standalone] |
+| Originating request | [verbatim ID or link — do not normalise, D16] |
+| BusinessGoals | `BusinessGoals.[term]` |
+| Workflow ID | [Workflow ID from canonical] |
+| Date | [YYYY-MM-DD] |
+| Author | [name] |
+
+---
+
+## 1. Research Question & PICOC
+
+**Research question:** [stated question]
+
+| PICOC component | Statement |
+|---|---|
+| Population | |
+| Intervention | |
+| Comparison | |
+| Outcome | |
+| Context | |
+
+---
+
+## 2. Protocol
+
+**Review method:** [mlr / slr / rapid / mapping]
+
+**Search strings:**
+1. [string]
+
+**Sources searched:**
+1. [database / site name]
+
+**Inclusion criteria:**
+1. [criterion]
+
+**Exclusion criteria:**
+1. [criterion]
+
+**Rapid declared deviations** *(rapid only — omit for other methods)*:
+1. No snowballing.
+2. Single-pass screening.
+3. Confidence ceiling: verdicts capped at moderate.
+
+---
+
+## 3. PRISMA 2020 Flow
+
+PRISMA 2020 (Page et al. 2021, A6). Counts come from the search log. See
+Appendix C for the mermaid script.
+
+```mermaid
+flowchart TD
+  subgraph DB ["Via databases and registers"]
+    A["Records identified\nDatabases n= · Registers n="]
+    B["Records removed before screening\nDuplicates n= · Other n="]
+    C["Records screened n="]
+    D["Records excluded n="]
+    E["Reports sought for retrieval n="]
+    F["Reports not retrieved n="]
+    G["Reports assessed for eligibility n="]
+    H["Reports excluded\nReason 1 n=\nReason 2 n="]
+  end
+  subgraph OTHER ["Via other methods (grey / snowballing)"]
+    P["Records from other sources\nWebsites n= · Citation searching n="]
+    Q["Reports sought n="]
+    R["Reports not retrieved n="]
+    S["Reports assessed n="]
+    T["Reports excluded n="]
+  end
+  A --> B --> C
+  C --> D
+  C --> E
+  E --> F
+  E --> G
+  G --> H
+  G --> incl["Studies included n=\nReports of included studies n="]
+  P --> Q --> R
+  Q --> S --> T
+  S --> incl
+```
+
+*Replace every `n=` placeholder with the count from the search log.*
+*For `mlr`: add academic and grey-literature subtotals at Identification and Included.*
+*The OTHER subgraph is omitted for `slr` if no other-method sources were used.*
+
+---
+
+## 4. Quality Summary
+
+*(Omit for `mapping`.)*
+
+| SRC-NN | Title (short) | Type | Rubric status | Disposition |
+|---|---|---|---|---|
+| SRC-01 | | academic / grey (tier) | RISK / CAUTION / COVERED | included / excluded — reason |
+
+---
+
+## 5. Synthesis
+
+*(Omit for `mapping`.)*
+
+[Grouped by `INS-NN`. Every claim cites `SRC-NN`. No vote-counting. State
+agreements, disagreements, and gaps explicitly.]
+
+---
+
+## 6. Adoption Verdicts
+
+*(Omit for `mapping`. See §6 Limitations for rapid confidence ceiling.)*
+
+| INS-NN | Instrument / approach | Verdict | Confidence | Rationale | SRC refs |
+|---|---|---|---|---|---|
+| INS-01 | | adopt / adapt / reject | high / moderate / low / very low | | SRC-01, SRC-02 |
+
+---
+
+## 7. Limitations & Threats to Validity
+
+1. [Limitation — e.g. time-box constraint, search coverage, language restriction]
+
+**For `rapid`:** state declared deviations here:
+- No snowballing: may miss relevant studies not in the initial search.
+- Single-pass screening: higher risk of relevant-study exclusion.
+- Confidence ceiling: verdicts capped at moderate — a declared deviation.
+
+---
+
+## 8. Recommendations / Next Steps
+
+1. [Actionable recommendation citing INS-NN and evidence]
+
+---
+
+## Security Policy Reference (F5)
+
+Contextual. Cite `SEC-*` terms only if the research topic has a security
+surface (e.g. the instrument handles authentication, data privacy, access
+control, or adversarial ML). If no security surface:
+
+> "No security surface identified for this research topic. OVR-03 does not
+> apply to this mode."
+
+---
+
+## Handoff
+
+| Field | Value |
+|---|---|
+| Artefact | Systematic Literature Review |
+| Title | |
+| Review method | [mlr / slr / rapid / mapping] |
+| Origin | [spike / approach check / standalone] |
+| Originating request | [verbatim ID or link, D16] |
+| BusinessGoals | `BusinessGoals.[term]` |
+| Workflow ID | |
+| Verdict summary | [one-line summary of key adoption verdicts — or "classification map" for mapping] |
+| Upstream provided | [document ID / link, or "none"] |
+| Produces | [next mode(s) from handoff_produces] |
+| ClickUp URL | [set by PVR-07 after publishing, or "not published"] |
+| Canonical version | [version of governance-canonical.md used] |
+| Status | Draft |
+
+---
+
+## Appendix A — Terms & Definitions
+
+| Term | Definition |
+|---|---|
+| `SRC-NN` | Source identifier — assigned on inclusion in the review |
+| `INS-NN` | Instrument or approach identifier — assigned on extraction |
+| PICOC | Population · Intervention · Comparison · Outcome · Context — framing structure for research questions (Kitchenham & Charters 2007, A2, §5.3; attributed to Petticrew & Roberts) |
+| Search log | Record of every search actually executed: query, source, date, hit count |
+| Grey literature | Sources not peer-reviewed: practitioner books, company engineering blogs, white papers, standards, vendor documentation, talks. Documents from standards bodies (ISO, IEEE, etc.) are classified as tier-1 grey literature — a local rule; Garousi's tiers do not list standards explicitly |
+| PRISMA 2020 | Reporting standard (checklist + flow diagram) every review method follows. Page et al. (2021), DOI 10.1136/bmj.n71 |
+
+---
+
+## Appendix B — References (SRC-NN)
+
+| SRC-NN | Full reference | Link / DOI | Type | Tier (grey) | Rubric status | Disposition |
+|---|---|---|---|---|---|---|
+| SRC-01 | | | academic / grey | 1 / 2 / 3 / N/A | COVERED / CAUTION / RISK | included / excluded — reason |
+
+---
+
+## Appendix C — Diagram Scripts
+
+### PRISMA 2020 Flow
+
+*(Copy the filled mermaid from §3 here for archival. Update counts if §3 is revised.)*
+
+```mermaid
+flowchart TD
+  %% Replace every n= with the count from the search log.
+  subgraph DB ["Via databases and registers"]
+    A["Records identified\nDatabases n= · Registers n="]
+    B["Records removed before screening\nDuplicates n= · Other n="]
+    C["Records screened n="]
+    D["Records excluded n="]
+    E["Reports sought for retrieval n="]
+    F["Reports not retrieved n="]
+    G["Reports assessed for eligibility n="]
+    H["Reports excluded\nReason 1 n=\nReason 2 n="]
+  end
+  subgraph OTHER ["Via other methods"]
+    P["Records from other sources\nWebsites n= · Citation searching n="]
+    Q["Reports sought n="]
+    R["Reports not retrieved n="]
+    S["Reports assessed n="]
+    T["Reports excluded n="]
+  end
+  A --> B --> C
+  C --> D
+  C --> E
+  E --> F
+  E --> G
+  G --> H
+  G --> incl["Studies included n=\nReports n="]
+  P --> Q --> R
+  Q --> S --> T
+  S --> incl
+```
+
+---
+
+## Appendix D — TODO List
+
+None. *(List any open items as a numbered list when present.)*
+
+---
+
+## Output Schema (F7)
+
+Before presenting the final output, validate all checks below. Resolve any
+gap before finalising.
+
+| # | Rule | Check | Required |
+|---|---|---|---|
+| 1 | OVR-01 | ≥1 `BusinessGoals.*` term named | Yes |
+| 2 | OVR-02 | ≥1 Workflow ID named | Yes |
+| 3 | OVR-06 | Handoff block present, all fields populated | Yes |
+| 4 | OVR-12 | Body within page budget: mlr/slr ≤ 8 · rapid ≤ 4 · mapping ≤ 5 pages; Appendices B and C excluded from count | Yes |
+| 5 | OVR-13 | Grilled review pass offered before finalising | Yes |
+| 6 | OVR-16 | Appendices A B C D present and in order; none omitted — "None" stated explicitly when empty | Yes |
+| 7 | OVR-17 | Every claim cites a `SRC-NN`; every `SRC-NN` has a row in Appendix B | Yes |
+| 8 | OVR-18 | Short sentences; numbered lists; no prose paragraph > 4 lines outside rationale | Yes |
+| 9 | OVR-20 | Protocol recorded: PICOC, search strings, sources, inclusion/exclusion criteria, review method | Yes |
+| 10 | OVR-21 | PRISMA 2020 flow present with counts at every stage; for mlr: academic vs grey split | Yes |
+| 11 | OVR-22 | Every included source scored 0–3 per criterion; source status computed (worst-of); blocking sources excluded; disposition recorded | mlr / slr / rapid |
+| 12 | OVR-23 | Every `INS-NN` has adopt/adapt/reject + confidence; rapid verdicts capped at moderate | mlr / slr / rapid |
+| 13 | OVR-24 | Classification scheme + map present; no adoption verdicts | mapping — added in step 6 |
+| 14 | OVR-25 | ACM SIGSOFT 8 Essential attributes self-check complete; rapid lists declared deviations | Yes |
+| 15 | OVR-26 | Every `SRC-NN` has a retrievable link/DOI; every PRISMA count traces to the search log | Yes |
+
+**ACM SIGSOFT "Systematic Reviews" self-check — 8 Essential attributes (A7,
+verbatim from Ralph et al. 2021):**
+
+| # | Essential attribute | Present? |
+|---|---|---|
+| 1 | identifies type of review (e.g. case survey, critical review, meta-analysis, meta-synthesis, scoping review) | [ ] |
+| 2 | presents step-by-step, systematic, replicable description of search process including search terms | [ ] |
+| 3 | defines clear selection criteria | [ ] |
+| 4 | specifies the data extracted from each primary study; explains relationships to research questions | [ ] |
+| 5 | describes in detail how data were extracted and synthesized (can be qualitative or quantitative) | [ ] |
+| 6 | describes coding scheme(s) and their use | [ ] |
+| 7 | clear chain of evidence from the extracted data to the answers to the research question(s) | [ ] |
+| 8 | presents conclusions or recommendations for practitioners/non-specialists | [ ] |
+
+Note: PRISMA 2020 flow (OVR-21) and quality assessment (OVR-22) are
+**Desirable**, not Essential, per SIGSOFT (A7). The standard cites PRISMA
+2009. This mode requires both — a declared extension beyond SIGSOFT.
+
+---
+
+## Tone and output guidance
+
+1. Write for a technical lead and the engineering team: precise,
+   evidence-grounded, free of marketing language.
+2. Never state a count, score, or citation not present in the search log or
+   in a verified source.
+3. Distinguish explicitly: included source vs excluded source; adopted
+   instrument vs rejected instrument.
+4. Every synthesis claim names the source: "SRC-01 reports…", "SRC-01 and
+   SRC-02 agree…".
+5. Confidence levels are not grades. A "low" confidence verdict is an honest
+   statement about the evidence, not a failure.
+6. For `rapid`: state the declared deviations in §2 Protocol and §7
+   Limitations. Never suppress them.
+7. For `mapping`: the output ends at §3 (PRISMA flow) plus the classification
+   map. Sections 4–8 and OVR-22/23 do not apply; OVR-24 is added in step 6.
+8. Canonical terms come from `_context/governance-canonical.md` — never
+   invented.
+
+---
+
+> **Step 6 and step 7 placeholders:**
+> - **Mapping anchor (step 6):** classification scheme, map, and OVR-24
+>   checks are defined in step 6. OVR-24 is not yet in config.yml.
+> - **SLR and rapid variant detail (step 7):** full end-to-end paths for
+>   `slr` (grey literature as supplementary, not first-class) and `rapid`
+>   (time-box, reduced sources, single-pass screening) are defined in step 7.
