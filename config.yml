@@ -2,7 +2,7 @@
 # config.yml — Grill Me Mode Registry
 # Repository: github.com/nuwanwaidya/grill-me-engdocs
 # Future:     github.com/madgicx/skills
-# Version:    0.9
+# Version:    0.10
 #
 # Single source of truth for all available grill-me-engdocs modes.
 # SKILL.md reads this file to build the menu and route to the correct

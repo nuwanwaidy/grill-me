@@ -7,7 +7,7 @@ throughout — never invent a Madgicx concept.
 
 Pull specifically:
 
-- **Value streams** and the **Business Goals** this use case serves
+- **Value streams** and the **Business Objectives** (`BusinessObjective.*`) this use case serves
 - **Data Warehouse Architecture** — the domain IDs (`operx_warehouse.*`,
   `customerx_warehouse.*` etc.) the input and output models sit in
 - **Data Sources** — the registered upstream sources, so a source named here
@@ -189,7 +189,7 @@ hierarchy in Anchor 6.
 | "Increase accuracy" | "From what to what, measured on which dataset?" |
 | A target with no baseline | "What is it today? Without that, there's nothing to improve from" |
 | A date with no measurement window | "Measured over what period — a day, a month, a full cycle?" |
-| An objective that serves no named BusinessGoal | Offer the canonical term UI; if nothing fits, say so plainly rather than forcing a match |
+| An objective that serves no named `BusinessObjective.*` term | Offer the canonical term UI; if nothing fits, say so plainly rather than forcing a match |
 
 **Satisfied when:** each objective has all five SMART dimensions answered and
 a cited `BusinessObjective.*` term.
