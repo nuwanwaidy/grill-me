@@ -18,13 +18,13 @@ SKILL_INCLUDES := \
 	SKILL.md \
 	config.yml \
 	_context/ \
-	modes/
+	modes/ \
+	surveys/
 
 # Files and folders excluded (dev-only — not needed by Claude at runtime)
 SKILL_EXCLUDES := \
 	docs/ \
 	tests/ \
-	surveys/ \
 	dist/ \
 	.git/ \
 	.gitignore \

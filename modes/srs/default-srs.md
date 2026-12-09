@@ -1,4 +1,4 @@
-# Grill Mode: System Specifications (Spec)
+# Grill Mode: System Requirements Specification (SRS)
 
 ## Before you begin — load and actively use org context
 
@@ -47,16 +47,16 @@ are pre-populated: [list]. I'll only grill on what's missing or needs elaboratio
 - Reference TrustX trust contract clauses for security/governance NFRs
 - Confirm GCP budget envelope if relevant ($50K/month ceiling)
 
-**During S-Anchor 1 (SSQS — Spec Quality Score):**
+**During S-Anchor 1 (SSQS — SRS Quality Score):**
 - Score all four dimensions explicitly on 1–5 before finalising
 - Define each scale inline before asking
 - Gate: SSQS composite ≥ 3.5, all dimensions ≥ 3
 
 ---
 
-## What is a Spec?
+## What is an SRS?
 
-A Spec is an IEEE SRS-style system specification document that defines
+An SRS is an IEEE 29148-style system requirements specification document that defines
 what a system must do and the constraints under which it must operate —
 precisely enough for engineers to build it and testers to verify it.
 
@@ -70,10 +70,10 @@ Use this mode when:
 
 **Lifecycle position:**
 ```
-Brief → PRD → [Spec] → Epic → Feature → Stories → Release Note
+Brief → PRD → [SRS] → Epic → Feature → Stories → Release Note
 ```
 
-A Spec is NOT:
+An SRS is NOT:
 - A design document (it says what, not how)
 - A user-facing PRD (it addresses system behaviour, not product value)
 - A Brief (it assumes the initiative is already approved)
@@ -230,7 +230,7 @@ Stimulus/Response, and ≥1 verifiable REQ using "The system shall..." phrasing.
 2. **Availability** — uptime target (e.g. 99.9%); degraded-mode behaviour;
    recovery time objective (RTO) and recovery point objective (RPO)
 3. **Security** — authentication/authorisation model, PII handling, encryption
-   at rest/in transit; reference TrustX trust contract and SIEM policies
+   at rest/in transit; reference TrustX trust contract and Security policies
 4. **Data Retention & Lifecycle** — how long data is kept, archival policy,
    deletion triggers, GCS lifecycle rules
 5. **Cost** — GCP budget envelope; egress cost limits; confirm against
@@ -243,18 +243,18 @@ Stimulus/Response, and ≥1 verifiable REQ using "The system shall..." phrasing.
 | If they say... | Ask... |
 |---|---|
 | No latency numbers | "What's the acceptable end-to-end latency — start from the Data Fabric SLA table as a baseline." |
-| "It's secure" | "Which SIEM policy applies — SEC-POL, SEC-STD, or SEC-SOP? Name the specific term." |
+| "It's secure" | "Which Security policy applies — SEC-POL, SEC-STD, or SEC-SOP? Name the specific term." |
 | "Standard retention" | "Standard means what — 30 days, 90 days, 2 years? Who owns the deletion trigger?" |
 | No cost constraint | "Does this stay within the $50K/month GCP envelope — or does it need a separate budget line?" |
 | Agentic system | "For in-flight MCP tool calls — is the dispatched_at/confirmed_at two-timestamp audit pattern in scope?" |
 
 **Satisfied when:** ≥1 quantified SLA (latency or availability), security
-model named with SIEM policy reference, retention policy defined, cost
+model named with Security policy reference, retention policy defined, cost
 envelope confirmed.
 
 ---
 
-## S-Anchor 1 — Spec Quality Score (SSQS)
+## S-Anchor 1 — SRS Quality Score (SSQS)
 
 This is the specification quality gate. It replaces Wiegers and RICE — which
 measure initiative value. SSQS measures document quality: is this specification
@@ -268,7 +268,7 @@ Ask one at a time. Define the scale before asking.
 | Dimension | What it measures | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
 | **Completeness** | All sections populated; NFRs present; SLA table present; no silent gaps | Most sections empty or missing | Key sections sketched only | Core sections present; some NFRs missing | All sections present; minor TBDs named and owned | All sections complete; every TBD has an owner and resolution path |
-| **Verifiability** | Every REQ has a measurable acceptance criterion — no vague adjectives | Most REQs unverifiable ("fast", "reliable") | Some quantified; many vague | Half quantified with P-targets or thresholds | Most quantified; a few edge cases not measurable | Every REQ is independently verifiable; testers can write tests directly from the spec |
+| **Verifiability** | Every REQ has a measurable acceptance criterion — no vague adjectives | Most REQs unverifiable ("fast", "reliable") | Some quantified; many vague | Half quantified with P-targets or thresholds | Most quantified; a few edge cases not measurable | Every REQ is independently verifiable; testers can write tests directly from the SRS |
 | **Traceability** | Each feature traces to a domain/workflow; dependencies to upstream systems named; REQ IDs present | No IDs; no links to domains or systems | Some REQ IDs; domains named but not linked | REQ IDs present; domains linked; upstream deps partially named | Full REQ IDs; all domains linked; all upstream deps named with owners | Full traceability forward (REQ → acceptance test) and backward (REQ → workflow/domain/Brief) |
 | **Consistency** | No contradictions between functional REQs and NFRs; canonical terms used throughout; scope boundary respected | Contradictions present; non-canonical terms throughout | Some conflicts; some canonical drift | Minor conflicts; canonical terms mostly used | No contradictions; canonical terms throughout; one scope ambiguity | Fully consistent; canonical terms exact; scope boundary airtight |
 
@@ -288,26 +288,80 @@ Once all anchors are strong and SSQS gate passes, say:
 
 ---
 
-# Spec: [System Name]
+# SRS: [System Name]
+
+*Parent page. Sections 1.0, 2.0, 4.0 and the appendices live here. Each §3.N
+feature publishes as its own child page (PVR-02).*
 
 ## Revision History
 
-| Version | Date | Author | Description |
+| Documented By | Date | Version | Reason for change |
 |---|---|---|---|
-| 0.1 | [today] | [author] | Initial draft |
+| [name] | [YYYY-MM-DD] | V0.1.0 | Initial draft |
 
-| Field | Value |
-|---|---|
-| System | [system name] |
-| Component | [PRISM · θCortex · AgentForge · DataHub — which] |
-| Value Stream | [CustomerX / OperX / TrustX] |
-| Domain(s) | [`domain_id` from governance-canonical] |
-| Workflow(s) | [`workflow_id` from governance-canonical Workflows table] |
-| Business Objective | `BusinessGoals.[objective]` |
-| SSQS | Completeness: [1–5] · Verifiability: [1–5] · Traceability: [1–5] · Consistency: [1–5] · Composite: [avg] |
-| Lifecycle Stage | PLANNING |
-| Status | Draft |
-| Date | [today's date] |
+---
+
+## Introduction
+
+### Purpose
+
+*One paragraph. What this system is, what it replaces, and what it certifies or
+delivers. Name the governed outcome, not the implementation.*
+
+| Dependency hierarchy | Component | Description | Version |
+|---|---|---|---|
+| Application | [application] | [description] | [vX.Y] |
+| Service | [service] | [description] | [vX.Y] |
+| System | [system] | [description] | [vX.Y] |
+| Subsystem | [this system] | [description] | [vX.Y] |
+
+**Value Stream:** `ValueStreams.[CustomerX / OperX / TrustX]`
+
+**Business Objectives:**
+1. `BusinessGoals.[objective]` (primary)
+2. `BusinessGoals.[objective]` (secondary)
+
+**Domain(s):**
+1. `[domain_id from the canonical Domain Taxonomy]`
+
+**Workflow(s):** `Workflows.[Name]` `[short_code]`
+**Architecture Components:** [PRISM · θCortex · AgentForge · DataHub — which]
+**SSQS:** Completeness: [1–5] · Verifiability: [1–5] · Traceability: [1–5] · Consistency: [1–5] · Composite: [avg]
+**Lifecycle Stage:** PLANNING
+**Status:** Draft
+**Companion Brief:** [ClickUp reference, or "Not provided"]
+
+### Intended Audience
+
+*See 1.0 Overall Description for the full team breakdown.*
+
+This document describes:
+
+1. Overall description and scope of the system
+2. Architecture — supporting storage, orchestration, and metadata infrastructure
+3. Functional requirements — use cases and contract specifications
+4. Non-functional requirements — latency, availability, quality, security, auditability
+5. Basis for downstream epics and feature specifications
+
+### Product Scope
+
+*What the system is, stated in two or three short paragraphs. Name the phase
+boundary explicitly — what Phase 1 covers and what is deferred, with the reason
+the deferral is safe.*
+
+### Relevant Benefits
+
+1. [benefit — what this eliminates, prevents or makes auditable]
+2. [benefit]
+
+### Goals & Objectives
+
+**Phase 1 success criteria:**
+
+1. **[Criterion name]:** [quantified target over a stated window]
+2. **[Criterion name]:** [quantified target over a stated window]
+
+*Each criterion is measurable and time-bound. "Improve X" is not a criterion.*
 
 ---
 
@@ -389,9 +443,13 @@ High-level system diagram as a bullet list: named components and directional arr
 
 #### Stimulus / Response Sequences
 
-| # | Stimulus | System Response |
+| ID | Stimulus | System Response |
 |---|---|---|
-| 1 | [event: file arrival / API call / RabbitMQ message / cron / Temporal trigger] | [system action + output] |
+| `SEQ-[ID]-01` | [event: file arrival / API call / message / cron / Temporal trigger] | [system action + output] |
+| `SEQ-[ID]-02` | ... | ... |
+
+*SEQ-IDs are unique and sequential within this `3.N` section (OVR-13). A REQ that
+implements a sequence cites its SEQ-ID.*
 
 #### Functional Requirements
 
@@ -446,36 +504,57 @@ High-level system diagram as a bullet list: named components and directional arr
 
 ---
 
-## Open Items / TBDs
+## Appendix A — Terms & Definitions
 
-| # | Item | Owner | Resolution Path | Target Date |
-|---|---|---|---|---|
-| TBD-01 | [open item] | [owner] | [how it will be resolved] | [date or sprint] |
-
----
-
-## Appendix A — Glossary of Terms
-
-| Term / Abbreviation | Description |
+| Term / Abbreviation | Definition |
 |---|---|
-| [term] | [definition — use governance-canonical terms; never invent] |
-| SSQS | Spec Quality Score — ISO/IEC/IEEE 29148-derived composite score (Completeness · Verifiability · Traceability · Consistency) |
+| [term] | [definition — canonical terms only; never invented] |
+| SSQS | SRS Quality Score — ISO/IEC/IEEE 29148-derived composite (Completeness · Verifiability · Traceability · Consistency) |
+
+*Every abbreviation used anywhere in this SRS appears here. An undefined
+abbreviation is a gap.*
 
 ---
 
 ## Appendix B — References
 
-| # | Reference | URL / Location |
-|---|---|---|
-| 1 | governance-canonical.md | `_context/governance-canonical.md` |
-| 2 | Data Fabric SysSpec v0.1.3 | ClickUp: θCortex Automation System > Data Fabric |
-| 3 | [upstream Brief or PRD] | [ClickUp URL] |
+| # | Reference | Type | URL / Location |
+|---|---|---|---|
+| R1 | governance-canonical.md | Canonical | `_context/governance-canonical.md` |
+| R2 | [upstream Brief] | ClickUp | [URL] |
+| R3 | [sibling specification] | ClickUp | [URL] |
+| R4 | [repository] | Repo | [URL] |
+| R5 | [standard or literature] | External | [citation] |
+
+*Cited inline as [R1], [R2] … Every claim resting on an external source carries
+a citation (OVR-15).*
 
 ---
 
-## SIEM Policy Reference (F5)
+## Appendix C — Diagram Scripts
 
-Every Spec output must cite at least one applicable SIEM policy term.
+*Editable source for every diagram in this SRS. A delivered image without its
+source here is incomplete.*
+
+```mermaid
+%% [Diagram name] — referenced from §[section]
+```
+
+---
+
+## Appendix D — TODO List
+
+| # | Item | Owner | Resolution Path | Priority | Target Date |
+|---|---|---|---|---|---|
+| TBD-01 | [open item] | [owner] | [how it will be resolved] | Critical / High / Medium | [date or sprint] |
+
+*State "None" explicitly if empty. Every TBD referenced from the body links here.*
+
+---
+
+## Security Policy Reference (F5)
+
+Every SRS output must cite at least one applicable security policy term.
 Reference from `canonical/siem/`:
 
 | Term ID | Name | Why applicable |
@@ -488,7 +567,7 @@ Reference from `canonical/siem/`:
 
 | Field | Value |
 |---|---|
-| Artefact | Spec |
+| Artefact | SRS |
 | Title | [system name] |
 | Initiative | [initiative name — from parent Brief/PRD if uploaded] |
 | Value Stream | [CustomerX / OperX / TrustX] |
@@ -512,20 +591,27 @@ If any check fails, resolve the gap before finalising the output.
 
 | # | Check | Required |
 |---|---|---|
-| 1 | Metadata table present with all fields populated (TBD allowed) | Yes |
-| 2 | Revision History table present | Yes |
-| 3 | All four sections present: 1.0 Overall Description, 2.0 External Interfaces, 3.0 System Features, 4.0 Non-functional Requirements | Yes |
-| 4 | ≥3 named system features in Section 3, each with Description+Priority, Stimulus/Response, and ≥1 REQ | Yes |
-| 5 | REQ table has exactly two columns: ID and Requirement (no Status column) | Yes |
-| 6 | Every REQ uses "The system shall..." phrasing | Yes |
-| 7 | Section 4.0 covers: Performance/SLA, Security, Data Retention, Cost | Yes |
-| 8 | Open Items table present (may be empty — state "None" explicitly) | Yes |
-| 9 | Appendix A (Glossary) present with ≥1 term | Yes |
-| 10 | At least one `BusinessGoals.*` term named | Yes |
-| 11 | At least one Workflow ID named | Yes |
-| 12 | At least one SIEM policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
-| 13 | SSQS composite ≥ 3.5 and all four dimensions ≥ 3 | Yes |
-| 14 | Handoff block present with all fields populated | Yes |
+| 1 | Revision History present — Documented By, Date, Version, Reason for change | Yes |
+| 2 | Introduction complete: Purpose, dependency-hierarchy table, Value Stream, Business Objectives, Domains, Workflows, SSQS, Lifecycle Stage, Status, Companion Brief | Yes |
+| 3 | Intended Audience, Product Scope, Relevant Benefits, Goals & Objectives all present | Yes |
+| 4 | Goals & Objectives criteria are quantified and time-bound | Yes |
+| 5 | All four sections present: 1.0 Overall Description (1.1–1.7), 2.0 External Interfaces, 3.0 System Features, 4.0 Non-functional Requirements | Yes |
+| 6 | §1.0 covers 1.1 Product Perspective through 1.7 Assumptions and Dependencies, including 1.7.1 and 1.7.2 | Yes |
+| 7 | ≥3 named system features in §3.0, each a numbered `3.N` with Description+Priority, Stimulus/Response, and ≥1 REQ | Yes |
+| 8 | Every stimulus/response row carries a `SEQ-[ID]-NN`; REQ table has exactly two columns, ID and Requirement | Yes |
+| 9 | REQ-IDs and SEQ-IDs unique and sequential within their `3.N` | Yes |
+| 10 | Every REQ uses "The system shall..." phrasing | Yes |
+| 11 | §4.0 covers Performance/SLA, Security, Data Retention, Cost | Yes |
+| 12 | Appendices A, B, C, D all present — "None" stated explicitly where empty | Yes |
+| 13 | Every abbreviation used in the body is defined in Appendix A | Yes |
+| 14 | Every externally-sourced claim carries an Appendix B citation | Yes |
+| 15 | Every diagram has its editable source in Appendix C | Yes |
+| 16 | At least one `BusinessGoals.*` term named | Yes |
+| 17 | At least one Workflow ID named | Yes |
+| 18 | At least one Security policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*) | Yes |
+| 19 | SSQS composite ≥ 3.5 and all four dimensions ≥ 3 | Yes |
+| 20 | Handoff block present with all fields populated | Yes |
+| 21 | Review pass offered before finalising (OVR-11) | Yes |
 
 ---
 
@@ -544,4 +630,12 @@ If any check fails, resolve the gap before finalising the output.
 - dbt is never referenced — all L0→L3 transformations run via Temporal sagas
 - TBD used honestly — every TBD gets an owner and a resolution path
 - REQ table: two columns only, "The system shall..." phrasing, no Status column
-- SSQS score must appear in both the metadata table and the Handoff block
+- SSQS score appears in both the Introduction and the Handoff block
+- Short sentences. Numbered and sub-numbered lists in place of prose wherever a
+  list carries the same meaning (OVR-16)
+- Cite a reference whenever a claim rests on one — [R1], [R2] against Appendix B.
+  An uncited external assertion is a gap, not a style choice (OVR-15)
+- When published across pages, every page title carries its number —
+  `1.0 Overall Description`, `3.1 <Feature>`, `Appendix B — References` (OVR-17)
+- Publishing is approval-gated (PVR-08). Produce the .md, let the author read it,
+  publish only on explicit approval

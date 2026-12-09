@@ -69,8 +69,9 @@ modes/<folder>/default-<name>.md
 
 Use an existing active mode file as a reference. The closest structural match:
 - Narrative artefact (brief, release note) → copy `modes/briefs/default-brief.md`
-- Functional spec with REQs → copy `modes/features/default-feature.md`
-- System specification → copy `modes/specs/default-spec.md`
+- Feature section of an SRS (`3.N`) → copy `modes/srs/default-feature.md`
+- System requirements specification → copy `modes/srs/default-srs.md`
+- Analytics/evaluation specification → copy `modes/srs/default-srs-analytics.md`
 - Investigation/spike → copy `modes/investigations/default-investigation.md` (coming soon)
 
 ### Required sections (in order)
@@ -89,7 +90,7 @@ Every mode file must contain these sections:
 ## [Rating anchor] — [RICE / Wiegers / SSQS]
 ## Output: The [Artefact] Document
 # [Artefact]: [Name]          ← output template starts here
-## SIEM Policy Reference (F5)
+## Security Policy Reference
 ## Handoff
 ## Output Schema (F7)
 ## Tone and output guidance
@@ -135,7 +136,7 @@ include a row for every OVR rule that applies to this mode. Use this template:
 | … | … | Yes |
 | N | At least one BusinessGoals.* term named (OVR-01) | Yes |
 | N | At least one Workflow ID named (OVR-02) | Yes |
-| N | At least one SIEM policy term cited (OVR-03) | Yes |
+| N | At least one Security policy term cited (OVR-03) | Yes |
 | N | [rating method check — OVR-04/05/09] | Yes |
 | N | Handoff block present (OVR-06) | Yes |
 | N | [sequence diagram check — OVR-07, if applicable] | Yes |

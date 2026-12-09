@@ -31,16 +31,19 @@ If `review_mode_prompt: true` in config.yml, ask before presenting the menu:
 
 ---
 
-**How would you like to work through this?**
+**How would you like to write the engineering document?**
 
 | Mode | Description |
 |---|---|
-| **guided** | One question at a time — I recommend content, you confirm or correct (best for first time or high-stakes playbooks) |
+| **guided** | One question at a time — I recommend content, you confirm or correct (best for first time or high-stakes documents) |
 | **express** | I ask all questions at once — you fill in the answers, I generate the output |
-| **auto** | Give me one strong opening statement — I construct the playbook with no back-and-forth |
-| **review** | Full guided session → output generated → I walk through each section for your final confirm or revise |
+| **auto** | Give me one strong opening statement — I construct the document with no back-and-forth |
 
 Type the mode name or just press enter for **guided** (default).
+
+Every mode ends with the same offer: a section-by-section review pass before
+the document is finalised (OVR-11, Step 8). Choosing `express` or `auto` does
+not skip it.
 
 ---
 
@@ -65,16 +68,25 @@ Type the number or name to begin.
 
 ---
 
-## Step 4: Lifecycle gate (F1 — enforce Brief-first)
+## Step 4: Input gate (IVR — enforce prerequisites)
 
-**CRITICAL: Epic and Feature modes require a Brief before anchoring can begin.**
+**CRITICAL: this gate is driven by `input_validation_rules`, never by a menu
+number and never by prose in this file.**
 
-When the user selects Epic (3) or Feature (4):
+After routing, evaluate every rule in `config.yml`'s `input_validation_rules`
+whose `applies_to` names the selected mode. Each rule states what must exist,
+how it is verified, and what to offer when it is not met. Reordering or
+renumbering the menu cannot drop a gate, because no gate is keyed to a number.
 
-1. Immediately ask:
-   > *"Epics and Features require a Brief as upstream context. Do you have one?*
-   > *— Paste the ClickUp URL, or upload the Brief .md file.*
-   > *If you haven't written a Brief yet, start with mode 1 (Brief) first."*
+`requires_brief` and `requires_srs` are retained as backward-compatible hints
+only. The IVR rule is the authority.
+
+When a rule applies:
+
+1. Immediately ask for what it `requires`:
+   > *"[Mode label] requires a [doc_type] as upstream context. Do you have one?*
+   > *— Paste the ClickUp URL, or upload the .md file.*
+   > *If not, start with the mode that produces it first."*
 
 2. If **ClickUp URL provided**:
    - Use the `clickup-doc-structurer` skill to fetch and hydrate the Brief
@@ -88,12 +100,15 @@ When the user selects Epic (3) or Feature (4):
    - Extract all Handoff fields and pre-populate matching anchors
    - Tell the user which fields were loaded
 
-4. If user has no Brief:
-   - Do not proceed. Say:
-     > *"Start with mode 1 (Brief) — it's the first gate of the InitiativeLifecycle.
-     > A 15-minute Brief session now will make the Epic much faster."*
+4. If the required input does not exist:
+   - **`enforcement: hard_block` means stop.** Do not proceed, and do not offer
+     a standalone fallback artefact. Apply the rule's `fallback`:
+     `offer_to_create` — name the mode that produces the missing input and
+     offer to start it.
+   - Example, IVR-02: an SRS Feature with no parent SRS is not authored as a
+     standalone feature document. The SRS is authored first.
 
-Brief mode (1) is exempt from this gate — it is the first artefact in the chain.
+Modes named by no IVR rule proceed straight to anchoring.
 
 ---
 
@@ -107,23 +122,23 @@ Match the user's input against the `triggers` list for each mode in
 
 If no match is found, say:
 > *"I don't have a grill mode for that yet — but you can add one by
-> creating a .md file in the folder defined in `config.yml` (`playbooks_root`) and adding an entry to
+> creating a .md file in the folder defined in `config.yml` (`modes_root`) and adding an entry to
 > config.yml. Want me to draft the skeleton?"*
 
 ## Step 6: Handle uploads
 
-### Prior playbook upload (`supports_upload: prior_playbook`)
+### Prior artefact upload (`supports_upload: prior_artefact`)
 If the user uploads a `.md` file before or at the start of the session:
 1. Read the file and locate the `## Handoff` table
 2. Check `handoff_accepts` in config.yml for the current mode — confirm the
-   uploaded playbook type is accepted
+   uploaded artefact type is accepted
 3. If accepted: extract all Handoff fields and pre-populate matching anchors
-   Tell the user: "I've loaded context from your [playbook type]: [title].
+   Tell the user: "I've loaded context from your [artefact type]: [title].
    Pre-populated: [list of fields]. I'll only grill on what's missing."
-4. If it's a correction loop (e.g. Epic uploaded into Feature session):
+4. If it's a correction loop (e.g. Epic uploaded into an SRS-Feature session):
    Open with: "I can see this is a correction from a [Epic/Feature].
-   Let me understand what changed and how this playbook needs to update."
-5. If the playbook type is not in `handoff_accepts`: flag it and ask the
+   Let me understand what changed and how this document needs to update."
+5. If the artefact type is not in `handoff_accepts`: flag it and ask the
    user to confirm they want to proceed anyway
 
 ### Rating table upload (`supports_upload: rating_table`)
@@ -139,20 +154,23 @@ If the mode has `supports_upload: [rating_table]` in config.yml:
 ## Step 7: Canonical term suggestion UI (F6)
 
 Whenever the grilling session requires the user to reference a bounded
-canonical category — SIEM policies, Workflows, Platform Capabilities,
+canonical category — Security policies, Workflows, Platform Capabilities,
 Business Objectives, Domains — do NOT expect the user to recall terms
 from memory. Always offer:
 
-> *"Which [SIEM policy / Workflow / Platform Capability] applies here?*
+> *"Which [Security policy / Workflow / Platform Capability] applies here?*
 > *— **A** List all available terms*
 > *— **B** Suggest based on what you've told me so far*
 > *— **C** I'll type it myself"*
 
-**If A selected:** List all terms from `_context/governance-canonical.md`
-for that category. For SIEM: SEC-POL-001..003, SEC-STD-001..003,
-SEC-RB-001..002, SEC-SOP-001..003 with one-line descriptions.
-For Workflows: list all workflow IDs with names.
-For Platform Capabilities: list PLAT-CAP-01..28 grouped by category.
+**If A selected:** List all terms for that category by reading
+`_context/governance-canonical.md` at run time. Never hard-code the set or its
+size here — the canonical is the only authority, and it grows.
+For Security: every `SEC-POL-*`, `SEC-STD-*`, `SEC-RB-*` and `SEC-SOP-*` the
+file defines, with one-line descriptions.
+For Workflows: every workflow ID with its name.
+For Platform Capabilities: every `PlatformCapabilities.*` entry, grouped by the
+categories the canonical itself defines, carrying through its TrustX markers.
 
 **If B selected:** Based on the value stream, domain, and system already
 established in the session, suggest the 2–3 most relevant terms with
@@ -164,37 +182,76 @@ canonical term, flag it:
 > Using an unrecognised term will fail the output schema check."*
 
 Apply this UI at minimum for:
-- SIEM policy terms (F5 requirement — every output needs ≥1)
+- Security policy terms (F5 requirement — every output needs ≥1)
 - Workflow IDs (at Opening and Anchor 1)
 - Platform Capabilities (when architecture components are being confirmed)
 - Business Objectives (at Anchor 2)
 
-## Step 8: Run the grilling session
+## Step 8: Run the grilling session, then offer the review pass (OVR-11)
 
 Follow the sub-skill file exactly. It defines the questions, adaptive logic,
 and output format. Do not improvise the structure.
 
-In **review** mode: after generating the output, walk through each section
-sequentially asking "confirm or revise?" before producing the final version.
+Once the draft is complete and before finalising, **always offer a review
+pass** — in every review mode, including `express` and `auto`:
+
+> *"Draft's ready. Want me to walk it section by section — confirm or revise
+> each one — or take it as it stands?"*
+
+- **If they accept:** walk each section in order. For each, state what it
+  says in one line, then ask confirm-or-revise. Apply revisions as you go.
+  Re-run Step 9 after the walk.
+- **If they decline:** finalise as-is. Record nothing; declining is not a gap.
+
+The offer is mandatory. Accepting it is the author's choice. Never finalise
+silently on the first draft.
 
 ## Step 9: Output schema validation (F7)
 
 Before presenting the final output, validate it against the output schema
-defined in the playbook's `## Output Schema` section. Check:
+defined in the mode's `## Output Schema` section, and against every
+`output_validation_rule` in `config.yml` whose `applies_to` names this mode.
+
+Check at minimum, for the modes each rule actually lists:
 
 1. All required sections are present
 2. All required fields in the metadata table are populated (no blanks except explicit TBD)
-3. At least one SIEM policy term is cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*)
-4. At least one `BusinessGoals.*` term is named
-5. At least one Workflow ID is named
-6. Handoff block is present and all fields populated
+3. At least one Security policy term is cited (OVR-03)
+4. At least one `BusinessGoals.*` term is named (OVR-01)
+5. At least one Workflow ID is named (OVR-02)
+6. Handoff block is present and all fields populated (OVR-06)
+7. Page budget not exceeded (OVR-10)
+8. The review pass was offered (OVR-11)
+9. Structural rules for this mode — `3.N` sections, `SEQ-[ID]-NN` and
+   `REQ-[ID]-NN` uniqueness, appendices, citations, page-title numbering
+   (OVR-12 … OVR-17), for the modes those rules name
 
-If any check fails, do NOT present the output. Instead:
+**A rule applies only to the modes in its `applies_to` list.** Never apply a
+rule to a mode it does not name — `all` is not a valid value, and a mode's
+absence from a list is a deliberate scoping decision, not an oversight.
+
+If any applicable check fails, do NOT present the output. Instead:
 > *"Output schema check failed:*
 > *— [list of failed checks]*
 > *Let me fill these gaps before we finalise."*
 
 Then ask the minimum questions needed to resolve the gaps, then re-validate.
+
+## Step 10: Publication (PVR) — approval-gated
+
+Passing Step 9 does **not** authorise publishing.
+
+1. Deliver the finished document as a `.md` artefact and say so plainly.
+2. The author or reviewer reads it.
+3. Publish only on explicit approval, and only then evaluate the
+   `publication_validation_rules` whose `applies_to` names this mode:
+   resolve and read the target first (PVR-01), respect the parent/child shape
+   (PVR-02), update or version rather than duplicate (PVR-03), never write into
+   a document this mode does not own (PVR-04), re-read and confirm afterwards
+   (PVR-05), report failure honestly (PVR-06), and record the published URL in
+   the Handoff block (PVR-07).
+4. If approval is not given, the `.md` is the deliverable. That is a complete
+   outcome, not an incomplete one.
 
 ## General grilling principles (apply to all modes)
 

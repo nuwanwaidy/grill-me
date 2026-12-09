@@ -2,7 +2,7 @@
 # config.yml — Grill Me Mode Registry
 # Repository: github.com/nuwanwaidya/grill-me-engdocs
 # Future:     github.com/madgicx/skills
-# Version:    0.5
+# Version:    0.9
 #
 # Single source of truth for all available grill-me-engdocs modes.
 # SKILL.md reads this file to build the menu and route to the correct
@@ -13,17 +13,17 @@
 #   2. Add an entry here — done
 #
 # Naming convention:
-#   All mode files use default- prefix: default-brief.md, default-prd.md etc.
-#   Domain-specific variants follow the same pattern: data-prd.md, ai-brief.md etc.
+#   All mode files use default- prefix: default-brief.md, default-srs.md etc.
+#   Domain-specific variants follow the same pattern: data-srs.md, ai-brief.md etc.
 #
 # Mode folder conventions:
 #   briefs/          Concept notes for leadership sign-off
-#   prd/             Product Requirements Documents (default + domain-specific)
 #   epics/           Grouped deliverable components for sprints
-#   features/        Concrete capabilities with functional spec
 #   stories/         User stories and tech stories
 #   investigations/  Spike and investigation documents
-#   specs/           System Specifications (IEEE SRS-style) for Data/ML systems
+#   srs/             System Requirements Specifications (IEEE 29148-style),
+#                    their feature sections, evaluation designs, and the
+#                    requirement review mode
 #
 # Fields:
 #   id                   Unique mode identifier
@@ -38,13 +38,13 @@
 #   handoff_accepts      Prior artefact(s) this mode can receive as upload context
 #                        [] = first in chain, no prior artefact expected
 #   handoff_produces     Next artefact(s) this mode hands off to
-#   review_modes         guided | express | auto | review
+#   review_modes         guided | express | auto
 #   default_review_mode  Default if user doesn't specify
-#   rating_methods       rice | wiegers | moscow | ssqs
+#   rating_methods       rice | wiegers | moscow | ssqs | fkgl (Flesch-Kincaid Grade Level)
 #   supports_upload      prior_artefact | rating_table
 # =============================================================================
 
-version: "0.5"
+version: "0.9"
 context: "_context/governance-canonical.md"
 modes_root: "modes"  # SSOT — change here to rename the folder
 review_mode_prompt: true
@@ -53,81 +53,411 @@ review_mode_prompt: true
 # Lifecycle enforcement (F1)
 # ---------------------------------------------------------------------------
 # Modes with requires_brief: true cannot begin anchoring without a Brief.
-# The skill must ask for a ClickUp URL or .md upload before proceeding.
+# SKILL.md Step 4 reads this flag — it is never hardcoded against a menu
+# number, so adding or reordering modes cannot silently drop the gate.
 # ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------
 # Output validation rules (F5 + F7)
-# All active modes must satisfy these before output is finalised.
+# Every rule declares an explicit applies_to. `all` is not a valid value.
 # ---------------------------------------------------------------------------
 output_validation_rules:
 
   - id: OVR-01
     description: "At least one BusinessGoals.* term named"
-    applies_to: all
+    applies_to: [default-brief, default-epic, default-user-story, default-investigation,
+        default-srs]
 
   - id: OVR-02
     description: "At least one Workflow ID named"
-    applies_to: all
+    applies_to: [default-brief, default-epic, default-user-story, default-investigation,
+                 default-srs]
 
   - id: OVR-03
-    description: "At least one SIEM policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*)"
-    applies_to: all
+    description: "At least one Security policy term cited (SEC-POL-* · SEC-STD-* · SEC-RB-* · SEC-SOP-*)"
+    applies_to: [default-srs, default-tech-story, default-investigation]
 
   - id: OVR-04
     description: "RICE score computed with all four components (Reach · Impact · Confidence · Effort)"
-    applies_to: [default-brief, default-prd, default-epic, default-feature]
+    applies_to: [default-brief, default-epic]
 
   - id: OVR-05
     description: "Wiegers value score computed on 1-5 scale with all four dimensions (Benefit · Penalty · Cost · Risk)"
-    applies_to: [default-brief, default-prd, default-epic, default-feature, default-investigation]
+    applies_to: [default-brief, default-epic]
 
   - id: OVR-06
     description: "Handoff block present with all fields populated"
-    applies_to: all
+    applies_to: [default-brief, default-user-story, default-epic, default-feature, default-srs,
+                 default-srs-analytics, default-tech-story, default-release-note,
+                 default-white-paper, default-investigation]
 
   - id: OVR-07
     description: "Sequence diagram present"
-    applies_to: [default-epic, default-feature]
+    applies_to: [default-epic, default-feature, default-srs]
 
   - id: OVR-08
-    description: "Upstream Brief loaded (via ClickUp URL or upload) before anchoring"
-    applies_to: [default-epic, default-feature, default-spec]
+    description: "Use Case diagram present"
+    applies_to: [default-srs]
 
   - id: OVR-09
-    description: "SSQS composite ≥ 3.5 and all four dimensions (Completeness · Verifiability · Traceability · Consistency) each ≥ 3"
-    applies_to: [default-spec]
+    description: "Class diagram present"
+    applies_to: [default-srs, default-feature]
 
   - id: OVR-10
+    description: "Upstream Brief loaded (via ClickUp URL or upload) before anchoring"
+    applies_to: [default-srs]
+    note: >
+      Epic is gated at the door by IVR-01 and does not need an exit check as
+      well. This remains as a backstop for SRS alongside IVR-03.
+
+  - id: OVR-11
+    description: "SSQS composite ≥ 3.5 and all four dimensions (Completeness · Verifiability · Traceability · Consistency) each ≥ 3"
+    applies_to: [default-srs]
+
+  - id: OVR-12
     description: >
       Output length must not exceed the page budget for the artefact type.
       Page budget (A4, ~500 words/page, diagrams count as 1 page each):
-        default-brief         ≤ 2 pages
-        default-epic          ≤ 3 pages  (including sequence diagram)
-        default-feature       ≤ 3 pages  (including sequence diagram)
-        default-prd           ≤ 5 pages
-        default-spec          ≤ 15 pages
+        default-brief        ≤ 2 pages
+        default-epic         ≤ 3 pages  (including sequence diagram)
+        default-feature      ≤ 3 pages  (including sequence diagram)
+        default-srs          ≤ 20 pages
+        default-srs-analytics ≤ 6 pages  (including process flow diagram)
         default-user-story    ≤ 1 page
         default-tech-story    ≤ 1 page
-        default-investigation ≤ 3 pages
-        default-release-note  ≤ 1 page
-        default-white-paper   ≤ 10 pages
+        default-investigation ≤ 5 pages
+        default-release-note  ≤ 3 page
+        default-white-paper   ≤ 5 pages
       If the draft exceeds the budget: tighten prose, move detail to appendix,
       or split into multiple artefacts. Do NOT exceed the limit silently.
-    applies_to: all
+    applies_to: [default-brief, default-epic, default-feature, default-srs,
+                 default-srs-analytics, default-user-story, default-tech-story,
+                 default-release-note, default-white-paper, default-investigation]
+
+  - id: OVR-13
+    description: >
+      Before finalising, offer the author a grilled review pass — walk each
+      section and ask confirm-or-revise. The offer is mandatory; accepting it
+      is the author's choice. Never finalise silently on the first draft.
+      (Replaces the former `review` review-mode.)
+    applies_to: [default-brief, default-epic, default-feature, default-srs,
+                 default-srs-analytics, default-user-story, default-tech-story,
+                 default-release-note, default-white-paper, default-investigation]
+
+  - id: OVR-14
+    description: >
+      SRS §3.0 structure. Every system feature is a numbered `### 3.N` subsection
+      carrying all three blocks: Description and Priority, a Stimulus/Response
+      Sequences **table** with columns ID · Stimulus · System Response, every row
+      identified `SEQ-[ID]-NN`; and a Functional Requirements **table** with
+      columns ID · Requirement and at least one `REQ-[ID]-NN`. Both are tables,
+      never prose.
+    applies_to: [default-srs, default-feature]
+
+  - id: OVR-15
+    description: >
+      REQ-IDs and SEQ-IDs are unique and sequential within their `3.N` section.
+      No gaps, no reuse across sections.
+    applies_to: [default-srs, default-feature]
+
+  - id: OVR-16
+    description: >
+      Appendices present and in order: A Terms & Definitions · B References ·
+      C Diagram Scripts · D TODO List. An appendix with no content states "None"
+      explicitly rather than being omitted.
+    applies_to: [default-epic, default-srs]
+
+  - id: OVR-17
+    description: >
+      Every claim resting on an external source cites it in Appendix B. An
+      uncited assertion that depends on a standard, a sibling spec, a repo or a
+      ClickUp document is a gap, not a style preference.
+    applies_to: [default-epic, default-srs, default-feature, default-srs-analytics]
+
+  - id: OVR-18
+    description: >
+      Writing style. Short sentences. Numbered and sub-numbered lists in place of
+      prose paragraphs wherever a list carries the same meaning. No paragraph
+      longer than four lines outside Purpose and Product Scope.
+    applies_to: [default-brief, default-epic, default-feature, default-srs,
+                 default-srs-analytics, default-user-story, default-tech-story,
+                 default-release-note, default-white-paper, default-investigation]
+
+  - id: OVR-19
+    description: >
+      A document published across multiple pages carries a numbering scheme in
+      every page title (`1.0 Overall Description`, `3.1 <Feature>`,
+      `Appendix B — References`), so page order and hierarchy survive the split.
+    applies_to: [default-srs, default-srs-analytics]
+
+# Note: default-review is deliberately absent from every rule
+# above. It is a reviewer due-diligence interview, not an authored artefact —
+# it names no BusinessGoals term, cites no security policy, and carries its own
+# Output Schema (F7). This is exactly the scoping that explicit applies_to
+# lists exist to make possible.
+
+# ---------------------------------------------------------------------------
+# Input validation rules (IVR)
+# What must exist before a mode may begin anchoring. Supersedes the
+# `requires_brief` flag, which is retained only for backward compatibility.
+# SKILL.md Step 4 evaluates this block — never a menu number.
+# ---------------------------------------------------------------------------
+input_validation_rules:
+
+  - id: IVR-01
+    applies_to: [default-epic]
+    requires:
+      - doc_type: brief
+        source: internal_skill_artefact
+    verification: exists
+    enforcement: hard_block
+    fallback: offer_to_create
+    description: "An Epic cannot begin without a Brief as upstream context."
+
+  - id: IVR-02
+    applies_to: [default-feature]
+    requires:
+      - doc_type: srs
+        source: internal_skill_artefact
+    verification: exists
+    enforcement: hard_block
+    fallback: offer_to_create
+    description: >
+      An SRS Feature is a §3.N section of an existing SRS. If no SRS exists for
+      the system, the SRS is authored first — a feature is never authored
+      standalone.
+
+  - id: IVR-03
+    applies_to: [default-srs]
+    requires:
+      - doc_type: brief
+        source: internal_skill_artefact
+    verification: exists
+    enforcement: hard_block
+    fallback: offer_to_create
+    description: >
+      An SRS anchors on an approved Brief. Gating at the door rather than only
+      at the Output Schema means the author is not asked to complete the whole
+      interview before being told the Brief was missing. The author must name the target SRS and the section number
+      being added or replaced.
+
+
+# ---------------------------------------------------------------------------
+# Publication validation rules (PVR)
+# What must be true of what was published. IVR gates the input, OVR gates the
+# artefact, PVR gates the result.
+# ---------------------------------------------------------------------------
+publication_validation_rules:
+
+  - id: PVR-01
+    description: "Resolve and read the destination document and parent page before any write. Never invent a link."
+    applies_to: [default-srs, default-feature, default-srs-analytics, default-review]
+    enforcement: hard_block
+
+  - id: PVR-02
+    description: >
+      An SRS publishes as one parent page plus one child page per §3.N feature.
+      Sections 1.0, 2.0, 4.0 and the appendices stay on the parent.
+    applies_to: [default-srs]
+    enforcement: hard_block
+
+  - id: PVR-03
+    description: "A re-run updates the existing page or versions it by convention. It never silently duplicates."
+    applies_to: [default-srs, default-feature, default-srs-analytics, default-review]
+    enforcement: hard_block
+
+  - id: PVR-04
+    description: "A mode never writes into a document it does not own."
+    applies_to: [default-srs, default-feature, default-srs-analytics, default-review]
+    enforcement: hard_block
+
+  - id: PVR-05
+    description: "After writing, re-read the target. Confirm the child is listed and the parent is unchanged."
+    applies_to: [default-srs, default-feature, default-srs-analytics, default-review]
+    enforcement: hard_block
+
+  - id: PVR-06
+    description: "If the destination is unavailable, say so and skip. Never claim a write that did not happen."
+    applies_to: [default-srs, default-feature, default-srs-analytics, default-review]
+    enforcement: hard_block
+
+  - id: PVR-07
+    description: "Record the published URL and the canonical version in the artefact's Handoff block."
+    applies_to: [default-srs, default-feature, default-srs-analytics, default-review]
+    enforcement: hard_block
+
+  - id: PVR-08
+    description: >
+      Publishing is approval-gated. Produce the document as a .md artefact, the
+      author or reviewer reads it, and publishing is a separate step taken only
+      on explicit approval. Passing the Output Schema is not approval.
+    applies_to: [default-srs, default-feature, default-srs-analytics, default-review]
+    enforcement: hard_block
+
+# =============================================================================
+# ARB ESCALATION TRIGGERS
+#
+# Any trigger firing routes the artefact to the Architecture Review Board before
+# it is accepted. Triggers are evaluated, not voted on — one is enough.
+#
+# ARB-02 and ARB-03 share one two-step question. Step 1 narrows the catalogue;
+# step 2 is the answer ARB reads. Category and capability names are
+# authoritative in _context/governance-canonical.md (PlatformCapabilities.*).
+# Never invent a category or a capability, and never offer one that file does
+# not define — there is no Security category; security is covered by ARB-05.
+# =============================================================================
+
+arb_escalation_triggers:
+
+  - id: ARB-01
+    description: "A new architecture component is proposed."
+
+  - id: ARB-02
+    description: >
+      TrustX capability impact. Ask the two-step capability question below, then
+      escalate when any capability named in step 2 carries the TrustX flag. The
+      author names the capabilities; never infer them from the prose.
+    step_1:
+      prompt: "Which platform capability categories does this impact? Pick all that apply (e.g. 1, 2, 5)."
+      input: "comma-separated category numbers"
+      categories:
+        - number: 1
+          name: Orchestration
+          capabilities: [AgentForge, TemporalOrchestration, KongAPIGateway, MCPTool,
+                         Fetcher, ActionExecutor, DataFabric, CDC, ReverseETL]
+        - number: 2
+          name: AIIntelligence
+          capabilities: [AICopilot, ClaudeSkills, PredictiveModels, PrescriptiveModels,
+                         DescriptiveModels, DiagnosticModels, LangfuseTracing,
+                         KnowledgeRetrieval, AIEvaluation]
+        - number: 3
+          name: Serving
+          capabilities: [SupersetAnalytics, FEWidget, DataAPI, AlertingAndNotification,
+                         Omnichannel]
+        - number: 4
+          name: DataStorage
+          capabilities: [DataWarehouse, DataMart, FeatureStore, SemanticLayer]
+        - number: 5
+          name: Governance
+          capabilities: [DataHubGovernance, DataQualityEngine, PolicyTagEnforcement,
+                         AdminControlPlane]
+    step_2:
+      prompt: >
+        Within those categories, name the top 3 capabilities where the build
+        effort lands — new code, significant revision, or enhancement. Rank them
+        most-impacted first. Fewer than 3 is a valid answer.
+      scope: "capabilities belonging to the categories selected in step 1 only"
+      min: 1
+      max: 3
+      note: >
+        Fewer than three is not a gap. Effort landing in one capability is a
+        contained change; forcing a third would invent risk that is not there.
+    trustx_flagged:
+      source: _context/governance-canonical.md
+      rule: >
+        Every capability the canonical marks with the TrustX flag. Read the
+        markers at run time and never maintain a copy of the list here — the
+        catalogue grows, and a stale copy makes this trigger silently stop
+        firing on newly flagged capabilities.
+    escalate_when: "any capability named in step 2 carries the canonical's TrustX flag"
+    record: >
+      Record the selected categories and the ranked capabilities in the output,
+      under the ARB assessment. The ranking is what ARB reads.
+
+  - id: ARB-03
+    description: >
+      Cross-cutting effort. Escalate when the capabilities named in ARB-02 step 2
+      span more than one category. Effort crossing, for example, Orchestration
+      and DataStorage is a cross-cutting change regardless of its size.
+    depends_on: ARB-02
+    escalate_when: "capabilities named in ARB-02 step 2 span more than one category"
+
+  - id: ARB-04
+    description: >
+      Value stream impact. Read the value streams from the document's own
+      metadata — do not ask the author, and do not infer them from the prose.
+      Escalate when more than one is named.
+    source: "document metadata (Value Stream field)"
+    options: [TrustX, CustomerX, OperX]
+    escalate_when: "more than one value stream named"
+    on_missing: >
+      If the document names no value stream, ARB-04 cannot be evaluated. Record
+      it as a document gap rather than passing or escalating the trigger.
+
+  - id: ARB-05
+    description: "A security policy concern fires (OVR-03)."
+
+  - id: ARB-06
+    description: "A Spike or Investigation recommends a materially different path from the one proposed."
+
+  - id: ARB-07
+    description: "Repeated Needs-revision verdicts on Feasibility or Architecture-Fit."
+
 
 modes:
+
+  # ---------------------------------------------------------------------------
+  # INVESTIGATIONS — reduce uncertainty before anything is committed
+  # ---------------------------------------------------------------------------
+
+  - id: default-investigation
+    menu_number: 1
+    label: "Investigation"
+    description: "A time-boxed spike to reduce uncertainty before committing to a solution"
+    triggers:
+      - "1"
+      - "investigation"
+      - "spike"
+      - "discovery"
+      - "default investigation"
+    path: "modes/investigations/default-investigation.md"
+    status: coming_soon
+    folder: investigations
+    lifecycle_stage: IDEATION
+    handoff_accepts: []
+    handoff_produces: [default-srs, default-feature]
+    review_modes: [guided, express, auto]
+    default_review_mode: guided
+    rating_methods: [wiegers]
+    supports_upload: [prior_artefact, rating_table]
+
+  # ---------------------------------------------------------------------------
+  # REVIEW — reviewer due diligence on any upstream document
+  # ---------------------------------------------------------------------------
+
+  - id: default-review
+    menu_number: 2
+    label: "Review PRD"
+    description: "Grills the reviewing architect/tech lead on any upstream document — initiative, milestone, PRD, brief, epic, SRS — before a verdict is recorded: context loading, comprehension check, unresolved gaps"
+    triggers:
+      - "2"
+      - "review"
+      - "review requirement"
+      - "requirement review"
+      - "doc review"
+      - "comprehension check"
+    path: "modes/srs/default-prd-comprehension-check.md"
+    status: active
+    folder: srs
+    lifecycle_stage: PLANNING
+    handoff_accepts: []
+    handoff_produces: [default-srs, default-epic, default-feature, default-investigation,
+          default-tech-story]
+    review_modes: [guided, express]
+    default_review_mode: guided
+    rating_methods: [fkgl]
+    supports_upload: []
 
   # ---------------------------------------------------------------------------
   # BRIEFS — Concept notes for leadership sign-off
   # ---------------------------------------------------------------------------
 
   - id: default-brief
-    menu_number: 1
+    menu_number: 3
     label: "Brief"
     description: "A concept note for leadership to accept/reject — first gate of the initiative lifecycle"
     triggers:
-      - "1"
+      - "3"
       - "brief"
       - "concept note"
       - "product brief"
@@ -136,96 +466,23 @@ modes:
     status: active
     folder: briefs
     lifecycle_stage: IDEATION
-    handoff_accepts: []
-    handoff_produces: [default-prd]
-    review_modes: [guided, express, auto, review]
+    handoff_accepts: [default-investigation]
+    handoff_produces: [default-epic, default-feature, default-srs]
+    review_modes: [guided, express, auto]
     default_review_mode: guided
-    rating_methods: [wiegers]
+    rating_methods: [wiegers, fkgl]
     supports_upload: [rating_table]
 
   # ---------------------------------------------------------------------------
-  # PRD — Product Requirements Documents
-  # ---------------------------------------------------------------------------
-
-  - id: default-prd
-    menu_number: 2
-    label: "PRD"
-    description: "Use cases, process flows, and requirements bound to architecture — second gate"
-    triggers:
-      - "2"
-      - "prd"
-      - "product requirements"
-      - "default prd"
-    path: "modes/prd/default-prd.md"
-    status: coming_soon
-    folder: prd
-    lifecycle_stage: PLANNING
-    handoff_accepts: [default-brief]
-    handoff_produces: [default-epic, default-feature]
-    review_modes: [guided, express, auto, review]
-    default_review_mode: guided
-    rating_methods: [rice, wiegers, moscow]
-    supports_upload: [prior_artefact, rating_table]
-
-  # ---------------------------------------------------------------------------
-  # EPICS — Grouped deliverable components for sprints
-  # ---------------------------------------------------------------------------
-
-  - id: default-epic
-    menu_number: 3
-    label: "Epic"
-    description: "A large outcome-oriented initiative decomposed into deliverable sprint components"
-    triggers:
-      - "3"
-      - "epic"
-      - "default epic"
-    path: "modes/epics/default-epic.md"
-    status: active
-    requires_brief: true
-    folder: epics
-    lifecycle_stage: PLANNING
-    handoff_accepts: [default-prd, default-brief]
-    handoff_produces: [default-user-story, default-tech-story]
-    review_modes: [guided, express, auto, review]
-    default_review_mode: guided
-    rating_methods: [rice, wiegers, moscow]
-    supports_upload: [prior_artefact, rating_table]
-
-  # ---------------------------------------------------------------------------
-  # FEATURES — Concrete capabilities with functional spec
-  # ---------------------------------------------------------------------------
-
-  - id: default-feature
-    menu_number: 4
-    label: "Feature"
-    description: "A concrete capability with full functional specification (IEEE SRS-style)"
-    triggers:
-      - "4"
-      - "feature"
-      - "feature spec"
-      - "default feature"
-    path: "modes/features/default-feature.md"
-    status: active
-    requires_brief: true
-    folder: features
-    lifecycle_stage: PLANNING
-    handoff_accepts: [default-prd, default-brief]
-    handoff_produces: [default-epic, default-user-story]
-    review_modes: [guided, express, auto, review]
-    default_review_mode: guided
-    rating_methods: [rice, wiegers]
-    supports_upload: [prior_artefact, rating_table]
-
-  # ---------------------------------------------------------------------------
-  # STORIES — User stories and tech stories
+  # STORIES — User stories
   # ---------------------------------------------------------------------------
 
   - id: default-user-story
-    menu_number: 5
+    menu_number: 4
     label: "User Story"
     description: "A user story scoped to a single user need within a feature or epic"
     triggers:
-      - "5"
+      - "4"
       - "user story"
       - "story"
       - "default user story"
@@ -233,19 +490,123 @@ modes:
     status: coming_soon
     folder: stories
     lifecycle_stage: IN_PROGRESS
-    handoff_accepts: [default-feature, default-epic]
-    handoff_produces: [default-release-note]
-    review_modes: [guided, express, auto, review]
+    handoff_accepts: [default-brief, default-epic]
+    handoff_produces: [default-feature, default-epic]
+    review_modes: [guided, express, auto]
     default_review_mode: guided
-    rating_methods: [rice]
+    rating_methods: [rice, fkgl]
     supports_upload: [prior_artefact, rating_table]
 
-  - id: default-tech-story
+  # ---------------------------------------------------------------------------
+  # EPICS — Grouped deliverable components for sprints
+  # ---------------------------------------------------------------------------
+
+  - id: default-epic
+    menu_number: 5
+    label: "Epic"
+    description: "A large outcome-oriented initiative decomposed into deliverable sprint components"
+    triggers:
+      - "5"
+      - "epic"
+      - "default epic"
+    path: "modes/epics/default-epic.md"
+    status: active
+    requires_brief: true
+    folder: epics
+    lifecycle_stage: PLANNING
+    handoff_accepts: [default-brief]
+    handoff_produces: [default-user-story]
+    review_modes: [guided, express, auto]
+    default_review_mode: guided
+    rating_methods: [rice, wiegers, moscow]
+    supports_upload: [prior_artefact, rating_table]
+
+  # ---------------------------------------------------------------------------
+  # SRS — Specifications, their feature sections, and evaluation designs
+  # ---------------------------------------------------------------------------
+
+  - id: default-srs
     menu_number: 6
+    label: "SRS-Full"
+    description: "A complete IEEE 29148-style System Requirements Specification — product context, interfaces, system features (3.N), NFRs, and quality gate"
+    triggers:
+      - "6"
+      - "srs"
+      - "srs-full"
+      - "srs full"
+      - "new-full"
+      - "new full"
+      - "default-full"
+      - "default full"
+    path: "modes/srs/default-srs.md"
+    status: active
+    requires_brief: true
+    folder: srs
+    lifecycle_stage: PLANNING
+    handoff_accepts: [default-brief, default-review]
+    handoff_produces: [default-epic, default-feature]
+    review_modes: [guided, express, auto]
+    default_review_mode: guided
+    rating_methods: [ssqs, fkgl]
+    supports_upload: [prior_artefact]
+
+  - id: default-feature
+    menu_number: 7
+    label: "SRS-Feature"
+    description: "A single system feature with full functional specification — description and priority, stimulus/response sequences, and a REQ-[ID]-NN table"
+    triggers:
+      - "7"
+      - "srs-feature"
+      - "srs feature"
+      - "new-feature"
+      - "new feature"
+      - "default-feature"
+      - "feature"
+    path: "modes/srs/default-feature.md"
+    status: active
+    requires_srs: true   # enforced by IVR-02
+    folder: srs
+    lifecycle_stage: PLANNING
+    handoff_accepts: [default-srs]
+    handoff_produces: [default-epic, default-user-story]
+    review_modes: [guided, express, auto]
+    default_review_mode: guided
+    rating_methods: [rice, wiegers, moscow]
+    supports_upload: [prior_artefact, rating_table]
+
+  - id: default-srs-analytics
+    menu_number: 8
+    label: "SRS-Analytics"
+    description: "An analytics/ML use case design and evaluation plan — SMART objectives, impact KPIs, planned activities, data preparation, and AI/ML design"
+    triggers:
+      - "8"
+      - "srs-analytics"
+      - "srs analytics"
+      - "evaluation"
+      - "analytics evaluation"
+      - "ml use case"
+      - "analytics use case"
+    path: "modes/srs/default-srs-analytics.md"
+    status: active
+    folder: srs
+    lifecycle_stage: PLANNING
+    handoff_accepts: [default-brief, default-srs, default-investigation]
+    handoff_produces: [default-epic, default-feature]
+    review_modes: [guided, express, auto]
+    default_review_mode: guided
+    rating_methods: [rice, moscow, fkgl]
+    supports_upload: [prior_artefact]
+
+  # ---------------------------------------------------------------------------
+  # TECH STORIES
+  # ---------------------------------------------------------------------------
+
+  - id: default-tech-story
+    menu_number: 9
     label: "Tech Story"
     description: "A technical enabler story — infrastructure, refactoring, or platform work"
     triggers:
-      - "6"
+      - "9"
       - "tech story"
       - "technical story"
       - "enabler"
@@ -256,9 +617,9 @@ modes:
     lifecycle_stage: IN_PROGRESS
     handoff_accepts: [default-feature, default-epic]
     handoff_produces: [default-release-note]
-    review_modes: [guided, express, auto, review]
+    review_modes: [guided, express, auto]
     default_review_mode: guided
-    rating_methods: [rice]
+    rating_methods: [rice, moscow]
     supports_upload: [prior_artefact, rating_table]
 
   # ---------------------------------------------------------------------------
@@ -266,11 +627,11 @@ modes:
   # ---------------------------------------------------------------------------
 
   - id: default-release-note
-    menu_number: 7
+    menu_number: 10
     label: "Release Note"
     description: "A governed release note documenting what was delivered and why"
     triggers:
-      - "7"
+      - "10"
       - "release note"
       - "release"
       - "default release note"
@@ -280,17 +641,17 @@ modes:
     lifecycle_stage: REVIEW
     handoff_accepts: [default-user-story, default-tech-story, default-feature]
     handoff_produces: [default-white-paper]
-    review_modes: [guided, express, auto, review]
+    review_modes: [guided, express, auto]
     default_review_mode: guided
     rating_methods: []
     supports_upload: [prior_artefact]
 
   - id: default-white-paper
-    menu_number: 8
+    menu_number: 11
     label: "White-paper"
     description: "A strategic or technical position document assembled from completed artefacts"
     triggers:
-      - "8"
+      - "11"
       - "white-paper"
       - "whitepaper"
       - "position paper"
@@ -299,60 +660,9 @@ modes:
     status: coming_soon
     folder: briefs
     lifecycle_stage: COMPLETED
-    handoff_accepts: [default-release-note, default-prd]
+    handoff_accepts: [default-release-note, default-srs, default-srs-analytics]
     handoff_produces: []
-    review_modes: [guided, express, auto, review]
+    review_modes: [guided, express, auto]
     default_review_mode: guided
-    rating_methods: []
-    supports_upload: [prior_artefact]
-
-  # ---------------------------------------------------------------------------
-  # INVESTIGATIONS
-  # ---------------------------------------------------------------------------
-
-  - id: default-investigation
-    menu_number: 9
-    label: "Investigation"
-    description: "A time-boxed spike to reduce uncertainty before committing to a solution"
-    triggers:
-      - "9"
-      - "investigation"
-      - "spike"
-      - "discovery"
-      - "default investigation"
-    path: "modes/investigations/default-investigation.md"
-    status: coming_soon
-    folder: investigations
-    lifecycle_stage: IDEATION
-    handoff_accepts: [default-brief, default-prd]
-    handoff_produces: [default-prd, default-feature]
-    review_modes: [guided, express, auto, review]
-    default_review_mode: guided
-    rating_methods: [wiegers]
-    supports_upload: [prior_artefact, rating_table]
-
-  # ---------------------------------------------------------------------------
-  # SPECS — System Specifications (IEEE SRS-style) for Data/ML systems
-  # ---------------------------------------------------------------------------
-
-  - id: default-spec
-    menu_number: 10
-    label: "Spec"
-    description: "An IEEE SRS-style specification for a Data/ML system — product context, interfaces, features, NFRs, and quality gate"
-    triggers:
-      - "10"
-      - "spec"
-      - "specs"
-      - "default spec"
-      - "default specs"
-    path: "modes/specs/default-spec.md"
-    status: active
-    requires_brief: true
-    folder: specs
-    lifecycle_stage: PLANNING
-    handoff_accepts: [default-brief, default-prd]
-    handoff_produces: [default-epic, default-feature]
-    review_modes: [guided, express, auto, review]
-    default_review_mode: guided
-    rating_methods: [ssqs]
+    rating_methods: [fkgl]
     supports_upload: [prior_artefact]
