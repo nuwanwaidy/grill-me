@@ -12,22 +12,30 @@ Those changes never require touching `SKILL.md`. See
 
 ## What SKILL.md controls
 
-`SKILL.md` implements the nine steps that run for every session:
+`SKILL.md` implements the ten steps that run for every session:
 
 | Step | Behaviour | Feature flag |
 |---|---|---|
 | 1 | Load `config.yml` and `_context/governance-canonical.md` | — |
 | 2 | Ask the user for a review mode | `review_mode_prompt` in config.yml |
 | 3 | Present the mode menu (built from `config.yml`) | — |
-| 4 | Enforce lifecycle gate — require Brief for gated modes | F1 |
+| 4 | Enforce the input gate — every `input_validation_rules` entry whose `applies_to` names the mode | F1 |
 | 4 | Hydrate Brief from ClickUp URL or `.md` upload | F2 |
-| 5 | Route to the correct mode file via `config.yml → path` | — |
+| 5 | Route to the correct mode file via `config.yml → path`; a `coming_soon` mode is refused and the menu shown again | — |
 | 6 | Handle prior artefact uploads | — |
 | 7 | Apply canonical term suggestion UI at bounded-category questions | F6 |
-| 8 | Run the grilling session per the mode file | — |
+| 8 | Run the grilling session per the mode file, then offer the review pass (OVR-13) | — |
 | 9 | Validate output against OVR rules before presenting | F7 |
+| 10 | Publish only on explicit approval, under the PVR rules that name the mode | — |
 
 Changes to `SKILL.md` affect all of these steps for all modes.
+
+The general grilling principles at the end of `SKILL.md` also apply to every
+mode. One of them carries a carve-out: rating scales the user is asked to give
+are always 1–5, but a mode may define an evidence rubric (a scale applied to
+sources, not asked of the user) with its own range, declared inline in the mode
+file. See [ADR-0001](../adr/0001-evidence-rubric-scale-carve-out.md). Narrowing
+or widening that carve-out changes every mode.
 
 ---
 
@@ -74,7 +82,8 @@ unconditionally, before any user input is processed.
 The routing reads `config.yml → path` to find the mode file. If routing
 logic changes, verify:
 - Every `status: active` mode resolves to a real file path under `modes/`
-- `status: coming_soon` modes are still presented as greyed-out (not routed)
+- `status: coming_soon` modes are still presented as greyed-out, and a typed
+  trigger for one returns to the menu instead of routing
 - Trigger matching handles partial strings (e.g. "brief" matches "default-brief")
 
 **Changing Step 9 — OVR enforcement**

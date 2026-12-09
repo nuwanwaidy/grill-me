@@ -123,6 +123,13 @@ Rules currently in effect:
 both RICE and Wiegers for the Spec mode because a specification is not being
 prioritised for investment — it is being evaluated for document quality.
 
+**Evidence rubric (not a rating method).** The Systematic Literature Review
+mode scores each source 0–3 per criterion (0 absent · 1 implied · 2 explicit ·
+3 traceable), aggregated worst-of. The reviewer applies it to sources; the user
+is never asked for it, so it is exempt from the 1–5 rule for user ratings. See
+[ADR-0001](../adr/0001-evidence-rubric-scale-carve-out.md). The mode's
+`rating_methods` list stays empty.
+
 ---
 
 ## Modes
